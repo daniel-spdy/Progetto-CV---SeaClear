@@ -1,0 +1,4 @@
+sample_id,path,group_id,split,source_url,license,label_path
+DA_SOSTITUIRE_001,data/images/campione_001.jpg,scena_001,train,,,
+DA_SOSTITUIRE_002,data/images/campione_002.jpg,scena_002,val,,,
+DA_SOSTITUIRE_003,data/images/campione_003.jpg,scena_003,test,,,

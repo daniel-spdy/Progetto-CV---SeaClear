@@ -1,2 +1,20 @@
-./.tmp.driveupload/*
-./.tmp.drivedownload/*
+# File generati da Google Drive Desktop
+*.tmp
+*.gdoc
+*.gsheet
+*.gslides
+*.gdraw
+*.gtable
+*.gform
+.tmp.driveupload/
+.tmp.drivedownload/
+
+# File di sistema e temporanei di Windows / Office
+desktop.ini
+Thumbs.db
+ehthumbs.db
+~$*
+*.~*
+
+# Dataset
+Seaclear Marine Debris Dataset/*
