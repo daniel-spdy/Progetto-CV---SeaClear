@@ -1,0 +1,76 @@
+# Struttura tecnica e riproducibilità
+
+Questa è una struttura da adottare man mano che i moduli servono. Partite da un percorso piccolo, dal manifest alla metrica. Aggiungete i file per fusione, affidabilità e demo quando entrano nel piano. Per responsabilità e regole sperimentali, vedere il [piano operativo](piano-operativo.md) e il [protocollo sperimentale](protocollo-sperimentale.md).
+
+## Struttura proposta
+
+```text
+README.md                       # istruzioni di avvio e indice
+SeaClear.md                     # specifica scientifica
+docs/                           # piano, protocollo, decisioni e scheda dati
+configs/                        # profilo, mapping, configurazioni delle corse
+manifests/                      # CSV selezionati e relative impronte
+src/seaclear/
+  data.py                       # lettura manifest e annotazioni, maschere
+  enhancement.py                # White Balance e CLAHE
+  model.py                      # segmentatore e loss
+  train.py                      # training, checkpoint e ripresa
+  predict.py                    # inferenza da un checkpoint
+  evaluate.py                   # metriche e tabelle dai file di predizione
+  fusion.py                     # se si attiva Q2
+  reliability.py                # se si attiva Q3
+notebooks/
+  seaclear_colab.ipynb           # setup, inferenza, valutazione ed eventuale training
+data/                           # derivati locali, separati dagli originali
+outputs/                        # checkpoint, predizioni, metriche, log e figure
+app/                            # eventuale dimostratore
+```
+
+Il dataset già presente resta nella sua cartella. Passate la radice dei materiali come parametro o configurazione locale. Versionate codice, configurazioni, manifest, mapping e documentazione. Prima del primo commit con artefatti, verificate le esclusioni per immagini, archivi, cache e checkpoint. Per maschere e pesi grandi, predisponete un pacchetto o un link accessibile ai destinatari, con le licenze pertinenti. Tenete le metriche e le figure finali esportate insieme alle istruzioni per rigenerarle.
+
+## Contratti tra dati, modello e valutazione
+
+| Oggetto | Formato proposto e controllo alla consegna |
+|---|---|
+| **Manifest** | CSV UTF-8. Colonne del corso `sample_id,path,group_id,split,source_url,license,label_path`, con `label_path` facoltativa nello schema. Aggiungere `site,camera,source_image_id,dataset_version,mask_path,valid_path` per questo progetto e `train_role` se si riservano gruppi per Q2. `sample_id` univoco. Percorsi relativi alla radice dichiarata, con `/`. Se `label_path` indica il JSON condiviso, `source_image_id` identifica il record. Verificare esistenza, corrispondenze e gruppi. |
+| **Riferimento** | RGB e PNG lossless a un canale per target e validità, con valori 0 e 1. Salvare separatamente i negativi osservabili `bio` e `robot` e, quando utili, i riferimenti alle istanze originali. Nel target 1 indica `debris`. Nella validità 1 indica un pixel incluso nel calcolo. Applicare la stessa trasformazione geometrica a immagine e maschere, con interpolazione nearest neighbor sulle maschere discrete. |
+| **Ingresso modello** | Immagine RGB e maschere allineate quando servono al training. Salvare regola di resize, eventuale padding, normalizzazione e risoluzione effettiva. Per un frame nuovo basta l'RGB e la configurazione di inferenza. |
+| **Predizioni** | Una mappa di probabilità `debris` in `float32` tra 0 e 1 per immagine e metodo, per esempio un array `.npy` per campione. Salvare alla risoluzione del modello e registrare forma originale, resize e padding. Il valutatore rimuove il padding, riproietta le probabilità e applica la soglia nella geometria di valutazione. Allegare un indice con `sample_id`, metodo, split, checkpoint, soglia e percorsi. Per C conservare RAW e Enhanced e, quando previste, probabilità fusa, mappa dei pesi e incertezza. |
+| **Risultati** | CSV o JSON con ID della corsa, metodo, split, gruppo di aggregazione, conteggi, denominatori e metriche. Il valutatore collega predizioni e target con `sample_id` e verifica completezza, dimensioni e valori ammessi. Se un confronto usa un sottoinsieme, indicare gli ID o il criterio e i conteggi. |
+
+Per Colab, confezionate il materiale con `manifest.csv` e `data/` alla radice dello ZIP se usate l'importatore del notebook comune. Verificate i percorsi relativi dopo la copia. Usate un pacchetto di sviluppo con train e validation e un pacchetto di test separato da aprire nella fase finale. Registrate l'hash del manifest completo e la relazione con i due manifest di trasporto, mantenendo gli stessi ID. Riferimento: [avvio operativo del corso](../Progetti%20Computer%20Vision/Avvio_operativo.md).
+
+Prima delle corse complete, misurate lo spazio occupato da immagini, maschere, predizioni e checkpoint su un piccolo lotto. Una sola mappa `float32` per ciascuna di 500 immagini a 1920 × 1080 occupa circa 3,9 GiB. La stessa quantità di mappe a 512 × 512 occupa circa 0,49 GiB. Riproiettate un'immagine per volta durante il calcolo delle metriche e salvate a piena risoluzione gli overlay della galleria. Per i metodi C, confrontate entropia e disaccordo nella stessa geometria di valutazione e fissate la sequenza di riproiezione, fusione e calcolo dell'incertezza nel protocollo.
+
+## Informazioni da salvare con ogni corsa
+
+- ID univoco, domanda sperimentale, responsabile, commit del codice, configurazione effettiva, seed, profilo, percorso al manifest e SHA-256.
+- Versioni Python e dipendenze, dispositivo realmente usato, memoria, durata, fonte e licenza dei pesi iniziali. In Colab conservate anche le informazioni sul runtime e la versione della coppia PyTorch/torchvision.
+- Dati e trasformazioni effettive, epoche previste ed eseguite, numero di aggiornamenti, criterio di checkpoint, soglia scelta e risultati di Slano.
+- Checkpoint migliore per inferenza, ultimo checkpoint per ripresa con stato dell'ottimizzatore e dello scheduler se usato, epoca e stato necessario a riprendere la stessa sequenza. Loggate interruzioni, variazioni del runtime e stato finale della corsa.
+- Predizioni, metriche, figure e il comando o la sequenza di celle che le rigenera. Registrate una convenzione unica per individuare gli artefatti a partire dall'ID della corsa.
+
+Il notebook di consegna richiama gli stessi moduli usati in locale. Prevedete celle distinte per setup e verifica del dispositivo, preparazione dei percorsi, caricamento dei pesi, inferenza e valutazione. L'eventuale training va tenuto in celle esplicitamente selezionabili. Il percorso normale di valutazione parte dai pesi forniti o dalle predizioni salvate.
+
+## Verifiche prima della consegna
+
+| Controllo | Evidenza richiesta |
+|---|---|
+| **Dati** | Verifica automatica di ID, file, gruppi e split. Un caso annotato, uno con maschera vuota e uno con area ignorata confermano manualmente le regole del loader. Registro dei 40 overlay di sviluppo. |
+| **Modello e correzione** | Prima inferenza su frame reale, maschera della forma attesa, probabilità finite. RAW ed Enhanced hanno la stessa geometria. Un resize con padding permette di verificare che la maschera rimanga allineata dopo la riproiezione. |
+| **Metriche** | Almeno un esempio con TP, FP e FN calcolati a mano, uno con pixel ignorati e uno con denominatore nullo. Confrontare stessi ID e maschere A/B. Se si attiva la fusione, verificare che pesi 0, 1 e 0,5 riproducano RAW, Enhanced e media. |
+| **Ripresa** | Riapertura di un processo o runtime e caricamento del checkpoint. Registrare epoca e stato ripristinati e verificare che la corsa continui dal punto previsto. |
+| **Riesecuzione senza training** | Da un clone pulito e dai materiali consegnati, Daniel verifica che il valutatore ricalcoli metriche e figure da predizioni salvate. Emilio verifica che il notebook carichi i pesi e produca predizioni su un campione di sviluppo. Concordare in anticipo quali valori confrontare e la tolleranza numerica quando cambia l'hardware. |
+| **Pacchetto finale** | README operativo, notebook Colab e codice, versioni, manifest, configurazioni, riferimenti e licenze, maschere derivate, pesi o link, metriche CSV/JSON, figure replicabili e galleria degli errori. Aggiungere relazione di 6–8 pagine, demo di circa tre minuti e nota di mezza pagina a persona. Verificare che entrambe le persone possano accedere agli asset e spiegare l'intero esperimento. |
+
+### Nota breve per ogni decisione importante
+
+```text
+Giorno e responsabili
+Decisione presa
+Evidenza e alternative considerate
+Commit, config, manifest o artefatto interessato
+Effetto su confronti e scadenze
+```
+
+Tenete traccia almeno di scelta del profilo CPU/Colab, regola per annotazioni ambigue, gruppi interni, corse disponibili e congelamento finale. Per ogni prova annotate se è sintetica, di sviluppo o parte della campagna finale. Questa traccia permette di ricostruire risultati e contributi individuali quando scrivete la relazione.
