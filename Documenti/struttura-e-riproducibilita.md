@@ -7,7 +7,7 @@ Questa è una struttura da adottare man mano che i moduli servono. Partite da un
 ```text
 README.md                       # istruzioni di avvio e indice
 SeaClear.md                     # specifica scientifica
-docs/                           # piano, protocollo, decisioni e scheda dati
+Documenti/                      # piano, protocollo, decisioni e scheda dati
 configs/                        # profilo, mapping, configurazioni delle corse
 manifests/                      # CSV selezionati e relative impronte
 src/seaclear/
