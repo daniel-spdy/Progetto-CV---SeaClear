@@ -93,18 +93,20 @@ L'accesso di Emilio alla cartella Drive resta da attestare. Zero corse consumate
 
 **Emilio**
 
-- [x] Preparare e rendere disponibile il pacchetto pilota con manifest e maschere verificate. ZIP pronto nella copia di Emilio; trasferimento e ricezione ancora da attestare.
-- [ ] Confermare la ricezione del pacchetto da parte di Daniel.
+- [x] Preparare e rendere disponibile il pacchetto pilota con manifest e maschere verificate. ZIP originale condiviso tramite Git nel commit `23a6e40`.
+- [x] Confermare la ricezione del pacchetto da parte di Daniel. SHA-256, CRC e 125 hash interni verificati sullo ZIP originale.
 - [x] Completare il controllo dei 20 esempi. Ispezione assistita documentata con tavole e note per immagine.
 - [x] Preparare gli overlay di annotazioni e validità e verificare il programma di valutazione.
 - [ ] Preparare il pannello con la predizione e calcolare una prima metrica sull'output reale di Daniel.
 
 **Daniel**
 
-- [ ] Leggere il manifest pilota.
-- [ ] Eseguire pochi aggiornamenti su Bistrina.
-- [ ] Restituire in giornata predizioni su pochi campioni di Slano.
-- [ ] Misurare tempi e memoria su CPU e, se disponibile, GPU Colab.
+- [x] Leggere il manifest pilota e verificare batch reale, geometria e loss.
+- [x] Eseguire pochi aggiornamenti su Bistrina. Nuova corsa `daniel-day2-pilot-002`, sei aggiornamenti CPU.
+- [x] Preparare le predizioni di tutti gli otto campioni Slano, checkpoint e pacchetto verificato per Emilio.
+- [ ] Confermare trasferimento e ricezione del pacchetto delle predizioni da parte di Emilio.
+- [x] Misurare tempi e memoria del pilota su CPU.
+- [x] Misurare il profilo del pilota su GPU Colab. Tesla T4, batch 2 a 256 px, forward/loss/backward senza Adam.step; archivio originale e 51 hash verificati. Non costituisce un training GPU completo.
 
 **Verifica congiunta della giornata**
 
@@ -113,9 +115,28 @@ L'accesso di Emilio alla cartella Drive resta da attestare. Zero corse consumate
 Evidenze di Emilio, 2026-12-14 nel [rapporto del pilota](evidenze/emilio/giorno-02-pilota-e-maschere.md).
 Pronti 12 campioni Bistrina/train e 8 Slano/val, con rasterizzazione COCO e
 validità limitata ai poligoni annotati non ambigui. Nessun aggiornamento dei pesi
-eseguito qui. La prima metrica reale e il pannello con predizione rimangono in
-attesa di Daniel. Pacchetto, hash e formato di restituzione nella
+eseguito qui. La metrica reale e i pannelli sono stati prodotti da Daniel con
+il codice di Emilio; restano da verificare nella copia di Emilio.
+Pacchetto, hash e formato di restituzione nella
 [consegna per Daniel](evidenze/emilio/giorno-02-consegna-daniel.md).
+
+Evidenze di Daniel: [pilota sullo ZIP originale](evidenze/daniel/giorno-02-pilota-originale.json)
+e [consegna a Emilio](evidenze/daniel/giorno-02-consegna-emilio.md). Pacchetto
+originale ricevuto e verificato; dipendenze integrate senza modificare PyTorch.
+Batch reale, sei aggiornamenti e inferenza su Slano completati. Probabilità e
+maschere identiche dopo ricarica del checkpoint in un processo nuovo. Valutatore
+di Emilio eseguito nella copia di Daniel e otto pannelli ispezionati con Codex.
+Esiti e limiti nel registro. Budget complessivo consumato: due corse su sei.
+La consegna materiale a Emilio e la sua revisione restano aperte;
+nessuna spunta aggiunta alla verifica congiunta del giorno 2.
+
+Predisposto il notebook `notebooks/seaclear_pilota_colab.ipynb` per misurare il
+pilota reale dai pesi esistenti, con forward/loss/backward senza aggiornamenti.
+Esecuzione reale T4 completata e archivio importato: [evidenza GPU](evidenze/daniel/giorno-02-colab-t4.json).
+Media forward/loss/backward 0,045325 s/batch dopo due batch iniziali, esportazione
+Slano 1,151703 s; nessun aggiornamento e pesi invariati. ZIP e SHA-256 in
+`outputs/colab/`, ammessi nel prossimo commit per Emilio. Rimangono da fissare
+profilo definitivo A/B e ripresa del training al giorno 3.
 
 ### Giorno 3
 

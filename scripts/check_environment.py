@@ -48,7 +48,7 @@ def main():
     }
     
     # Utilità facoltative in locale: le registriamo per riprodurre le integrazioni Colab.
-    for package in ("ipython", "jedi", "parso"):
+    for package in ("ipython", "jedi", "parso", "pycocotools"):
         try:
             report["runtime_utilities"][package] = metadata.version(package)
         except metadata.PackageNotFoundError:

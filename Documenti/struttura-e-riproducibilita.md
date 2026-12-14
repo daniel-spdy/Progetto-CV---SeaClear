@@ -13,7 +13,7 @@ Documenti/                      # piano, protocollo, decisioni e scheda dati
     daniel/                    # evidenze prodotte da Daniel
     emilio/                    # evidenze prodotte da Emilio
 requirements-cpu.txt            # dipendenze fissate per Windows CPU
-requirements-colab.txt          # integrazioni del runtime Colab (Jedi)
+requirements-colab.txt          # integrazioni del runtime Colab (Jedi e pycocotools)
 requirements-data.txt           # ambiente dati isolato di Emilio, con pycocotools
 scripts/
   check_environment.py          # verifica ripetibile dell'ambiente
@@ -23,6 +23,11 @@ scripts/
   prepare_pilot.py              # pacchetto reale del giorno 2 e tavole annotate
   check_pilot.py                # integrità, maschere e geometria del pilota
   evaluate_pilot.py             # metriche e pannelli dalle predizioni di Slano
+  receive_pilot.py              # ricezione e verifica dello ZIP originale di Emilio
+  run_pilot.py                  # pilota CPU o sola inferenza dal checkpoint
+  package_pilot.py              # archivio verificato da consegnare a Emilio
+  prepare_colab_day2.py         # snapshot verificato per Colab prima del commit
+  profile_pilot.py              # tempi del pilota reale senza aggiornare i pesi
 configs/                        # profilo, mapping, configurazioni delle corse
 manifests/                      # CSV selezionati e relative impronte
 src/seaclear/
@@ -36,7 +41,8 @@ src/seaclear/
   fusion.py                     # se si attiva Q2
   reliability.py                # se si attiva Q3
 notebooks/
-  seaclear_colab.ipynb           # setup, inferenza, valutazione ed eventuale training
+  seaclear_colab.ipynb           # ambiente e prova sintetica del giorno 1
+  seaclear_pilota_colab.ipynb    # profilo reale GPU e salvataggio verificato su Drive
 data/                           # derivati locali, separati dagli originali
 outputs/                        # checkpoint, predizioni, metriche, log e figure
 app/                            # eventuale dimostratore

@@ -8,7 +8,16 @@ Sono pronti 12 campioni Bistrina/train e 8 Slano/val, con le maschere e gli ID d
 - SHA-256 `bbdbe1643299ec07412d19be1480fbf034ea6c821d8d089b2902d22291336ca8`.
 - [Configurazione del pilota](../../../configs/pilot_day2.json), codice `data.py`, `check_pilot.py`, `evaluate.py` e `evaluate_pilot.py` nello stesso incremento Git.
 
-Lo ZIP è un artefatto locale in `outputs/`, una cartella esclusa da Git. Emilio deve allegare lo ZIP al messaggio o caricarlo in una cartella Drive accessibile a Daniel. Dopo averlo ricevuto, Daniel può confrontare lo SHA-256 con quello riportato sopra ed estrarlo in `outputs/pilota-ricevuto/`, come previsto dal comando di verifica qui sotto. Alla radice dovrà trovare `manifest.csv`, `data/`, `pilot.json`, `taxonomy.json`, `ATTRIBUZIONE.txt` e `receipt.json`. Conserva gli ID e i percorsi relativi.
+Codice, manifest e maschere documentate appartengono all'incremento `6ff5a9a`;
+lo ZIP originale è stato aggiunto nel successivo commit `23a6e40`.
+
+Lo ZIP è stato condiviso nel commit `23a6e40` ed è tracciato da Git come eccezione
+alla regola generale che esclude `outputs/`. Dopo aver aggiornato il repository,
+Daniel lo trova nel percorso indicato sopra; un eventuale trasferimento via Drive
+deve conservare lo stesso SHA-256. Verifica l'hash prima di estrarlo nella cartella
+nuova `outputs/pilota-ricevuto/`. Alla radice devono trovarsi `manifest.csv`,
+`data/`, `pilot.json`, `taxonomy.json`, `ATTRIBUZIONE.txt` e `receipt.json`.
+Conserva gli ID e i percorsi relativi; non modificare lo ZIP tracciato.
 
 ## Lettura e controllo
 

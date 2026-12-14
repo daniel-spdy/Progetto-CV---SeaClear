@@ -1,3 +1,6 @@
 # Integrazioni del runtime Colab: mantenere torch e torchvision preinstallati.
 # Versione verificata nel rapporto install-jedi.json della seconda prova Colab.
 jedi==0.20.2
+
+# Controlli delle annotazioni COCO e lettura del pilota reale di Emilio.
+pycocotools==2.0.11

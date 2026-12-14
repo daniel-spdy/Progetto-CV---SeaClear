@@ -87,7 +87,8 @@ si rigenerano senza trasferimenti separati.
 
 Il notebook richiama gli stessi script usati in locale; non installa dipendenze
 del profilo Windows CPU. La cella C03b installa le sole integrazioni dichiarate in
-[requirements-colab.txt](../../requirements-colab.txt), attualmente `jedi==0.20.2`,
+[requirements-colab.txt](../../requirements-colab.txt), con `jedi==0.20.2` e
+`pycocotools==2.0.11` per i controlli del pilota reale,
 conservando PyTorch/torchvision preinstallati. Salva `runtime-install.json` e il
 log dell'installazione; C04 registra anche le versioni di IPython, Jedi e Parso
 nel campo `runtime_utilities`. La versione di Jedi è fissata in base al rapporto
@@ -177,9 +178,10 @@ preesistenti e rifiuta output interni al dataset originale. La copia COCO e il
 mapping devono coincidere con gli hash registrati. I 20 ID sono in
 [pilot_day2.json](../../configs/pilot_day2.json).
 
-Il pacchetto `outputs/giorno-02-pilota/pacchetto-pilota.zip` è pronto per essere
-condiviso con Daniel insieme al relativo `.sha256` e al codice dell'incremento.
-Gli output e `.venv-data` sono esclusi da Git. Le copie di consultazione dei
+Il pacchetto `outputs/giorno-02-pilota/pacchetto-pilota.zip` è condiviso tramite
+Git dal commit `23a6e40`, come eccezione per questo specifico artefatto. Sono
+inclusi anche la consegna di Daniel e l'intera cartella `outputs/colab/`;
+gli altri output e `.venv-data` restano esclusi da Git. Le copie di consultazione dei
 metadati, le tavole e gli esiti delle verifiche sono nella cartella personale
 di Emilio. L'esecuzione deve usare il manifest contenuto nel pacchetto.
 
@@ -187,4 +189,125 @@ Il [rapporto del giorno 2](emilio/giorno-02-pilota-e-maschere.md) descrive regol
 supporto delle maschere e limiti. La [consegna per Daniel](emilio/giorno-02-consegna-daniel.md)
 specifica come leggere il pilota e restituire gli otto file di probabilità di
 Slano. Alla loro ricezione, `scripts/evaluate_pilot.py` genererà metriche e figure
-con i percorsi indicati nella consegna. L'output reale del modello resta da acquisire.
+con i percorsi indicati nella consegna. Le predizioni reali di Daniel sono ora
+preparate; il trasferimento e la ricezione da parte di Emilio restano da attestare.
+
+## Giorno 2 di Daniel, ricezione e pilota reale
+
+Il profilo locale usa `requirements-cpu.txt` per il modello e
+[requirements-data.txt](../../requirements-data.txt) per il lettore reale. Nella
+`.venv` già verificata di Daniel, NumPy e Pillow hanno le stesse versioni del file
+dati: l'integrazione aggiunge solo pycocotools. Non occorre creare `.venv-data`.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-data.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe scripts/receive_pilot.py
+.\.venv\Scripts\python.exe scripts/check_pilot.py --root outputs/pilota-ricevuto --report outputs/verifiche/pilota-ricevuto.json
+```
+
+`receive_pilot.py` verifica lo ZIP originale e i 125 hash condivisi da Emilio
+prima di estrarlo. La cartella `outputs/pilota-ricevuto/` deve essere nuova; se
+il pacchetto è già stato ricevuto e verificato, saltare l'estrazione. Non
+ricostruire o sovrascrivere lo ZIP tracciato. La verifica del pacchetto può essere
+ripetuta senza aggiornare alcun peso.
+
+### Training del pilota
+
+La configurazione [pilot_train_day2.json](../../configs/pilot_train_day2.json)
+spiega lo scopo della corsa e fissa manifest, seed, dimensione, batch, loss,
+ottimizzatore e limite di aggiornamenti. L'ID `daniel-day2-pilot-002` identifica
+il pilota tecnico sul pacchetto originale. Il comando seguente è già stato
+eseguito: non rilanciarlo
+per riprodurre le predizioni. La cartella esistente ne impedisce la sovrascrittura.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_pilot.py
+```
+
+Il programma verifica il batch reale prima dell'ottimizzazione, poi esegue al
+massimo sei aggiornamenti CPU su Bistrina. Salva log, configurazione effettiva,
+snapshot del codice, checkpoint con ottimizzatore e stati casuali, probabilità
+NPY e maschere PNG di Slano. Slano non sceglie checkpoint, durata o soglia.
+Le inizializzazioni restano casuali e l'encoder congelato per questa prova tecnica;
+i pesi preaddestrati e la configurazione definitiva A/B saranno fissati al giorno 3.
+
+### Inferenza e valutazione senza training
+
+Da un processo nuovo, ricaricare il checkpoint e scegliere una cartella di output
+nuova. Le probabilità rimangono a 256 × 256 con padding; le maschere PNG 0/1 sono
+riproiettate alla geometria originale prima della soglia 0,5.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_pilot.py --checkpoint outputs/daniel-day2-pilot-002/checkpoint_last.pt --output outputs/verifica-checkpoint-002
+.\.venv\Scripts\python.exe scripts/evaluate_pilot.py --root outputs/pilota-ricevuto --predictions-index outputs/daniel-day2-pilot-002/index.csv --output outputs/verifica-metriche-002 --size 256 --threshold 0.5
+```
+
+La modalità `--checkpoint` esegue soltanto inferenza: non aggiunge una corsa al
+budget. La ricarica dei pesi non prova ancora la ripresa del training; quella
+verifica resta nella scaletta del giorno 3.
+
+### Consegna a Emilio
+
+`scripts/package_pilot.py` raccoglie checkpoint, indice, probabilità, maschere,
+log, codice effettivo, configurazione, metriche, figure e attribuzione. Verifica
+lo ZIP dopo averlo scritto e produce il relativo SHA-256. La cartella e lo ZIP
+di destinazione devono essere nuovi. I percorsi predefiniti corrispondono alla
+corsa 002 e alle sue cartelle di valutazione e riproduzione.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/package_pilot.py
+```
+
+Il pacchetto `outputs/consegna-emilio-day2-pilot-002.zip` e il suo file
+`.zip.sha256` sono ammessi da un'eccezione in `.gitignore`: includerli nel commit
+da condividere con Emilio. Gli altri output generati restano esclusi.
+La [nota di consegna](daniel/giorno-02-consegna-emilio.md) contiene
+percorso, hash, formato dei file e comandi di verifica. Gli esiti sono nel
+[registro](registro-esperimenti.md) e nell'evidenza personale di Daniel.
+
+## Giorno 2 di Daniel: profilo reale su Colab
+
+Aprire [seaclear_pilota_colab.ipynb](../../notebooks/seaclear_pilota_colab.ipynb)
+da File → Carica notebook in Colab e selezionare un runtime GPU. Questo notebook
+usa lo snapshot della copia di lavoro, quindi permette la verifica prima del
+commit finale. Il notebook del giorno 1 resta dedicato alla prova sintetica.
+
+Il pacchetto viene preparato dal seguente comando, che verifica anche i due ZIP
+originali e conserva commit di base, stato della copia di lavoro e hash dei sorgenti:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_colab_day2.py
+```
+
+In Colab eseguire le cinque celle in ordine. Alla prima richiesta selezionare
+insieme `outputs/colab/avvio-giorno02.zip` e il suo `.zip.sha256`. Autorizzare
+il montaggio di Drive. Non installare il profilo CPU: il notebook aggiunge
+soltanto le dipendenze Colab e richiede un `pip check` senza conflitti.
+
+Il profilo usa il checkpoint locale già verificato e lo stesso manifest.
+Misura due batch iniziali e sei batch reali Bistrina con forward, loss e backward,
+senza eseguire `Adam.step`. Verifica che pesi e buffer restino identici, poi
+esporta gli otto campioni Slano e calcola le metriche. Registra GPU, memoria,
+versioni, caricamento, trasferimento, tempi di calcolo, inferenza, salvataggio
+locale e copia verificata su Drive. Non attesta un training GPU completo né la
+ripresa dell'ottimizzatore; il tempo di aggiornamento Adam non è incluso.
+Non consuma un'altra corsa e non sostituisce la configurazione definitiva A/B.
+
+Il risultato atteso è `COLAB_REAL_PROFILE_PASSED`. Scaricare lo ZIP
+`day2-colab-profile-...zip` e il relativo `.sha256` in `outputs/colab/`.
+Gli stessi file rimangono in `MyDrive/SeaClear/outputs/`. Prima di spuntare la
+voce GPU importare e verificare localmente l'archivio, salvare l'evidenza nella
+cartella di Daniel e aggiornare registro e piano. Un eventuale errore non va
+risolto riavviando il training: il notebook non esegue aggiornamenti.
+
+La sessione reale T4 del 14 dicembre 2026 è stata importata e verificata:
+[evidenza completa](daniel/giorno-02-colab-t4.json). Il suo ZIP originale
+`outputs/colab/day2-colab-profile-20261214T215628Z-b0432d47.zip` e il relativo
+SHA-256 sono ammessi nel prossimo commit per Emilio. Per questa verifica
+non è necessario ripetere l'esecuzione.
+
+Per la riproduzione da parte di Emilio è ammessa nel prossimo commit l'intera
+cartella `outputs/colab/`, compresi pacchetto di avvio e archivio del giorno 1.
+Dopo l'aggiornamento Git, Emilio può usare direttamente i file condivisi e il
+notebook aggiornato seguendo i passaggi sopra, senza rigenerare il pacchetto.

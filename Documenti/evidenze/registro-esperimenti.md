@@ -327,3 +327,186 @@ finale e verifica congiunta del giorno 2 ancora aperti. Il
 artefatti; la [consegna per Daniel](emilio/giorno-02-consegna-daniel.md) definisce
 lettura e restituzione. Istruzioni nella
 [guida comune](guida-avvio.md#giorno-2-di-emilio-pacchetto-pilota).
+
+## 2026-12-14 — Nuovo pilota di Daniel sullo ZIP originale
+
+**Responsabile:** Daniel Spedicato. Nuova corsa da zero scelta esplicitamente da
+Daniel dopo la ricezione dello ZIP originale. ID `daniel-day2-pilot-002`.
+Commit di base `fe8be6bd88dcaaf82b1d217bb0af3f0cb939287e`; i moduli nuovi sono
+nella copia di lavoro, con hash e snapshot nell'output della corsa. Condividere
+anche il commit di questo incremento prima della riproduzione da parte di Emilio.
+
+- Configurazione: [pilot_train_day2.json](../../configs/pilot_train_day2.json),
+  con descrizione del suo uso. CPU, seed 42, batch 2, 256 px, una epoca,
+  massimo sei aggiornamenti, Adam a `0.001`, CE + Dice con peso 1 e smoothing
+  `1e-6`, encoder congelato e pesi iniziali casuali. Soglia iniziale 0,5.
+- Input: ZIP originale da 5.199.789 byte, SHA-256
+  `bbdbe1643299ec07412d19be1480fbf034ea6c821d8d089b2902d22291336ca8`.
+  Verificati CRC, ricevuta dei 125 file e manifest; estratto senza sovrascritture
+  in `outputs/pilota-ricevuto/`.
+- Ricezione e risultati completi: [evidenza unica](daniel/giorno-02-pilota-originale.json).
+  Include installazione, ambiente, batch, training, checkpoint, metriche,
+  riproduzione e ricevuta della consegna. Tutti gli input sono Bistrina/Slano.
+- Ambiente: Python 3.13.14, PyTorch 2.15.0+cpu, torchvision 0.29.2+cpu,
+  NumPy 2.5.4, Pillow 13.0.0, pycocotools 2.0.11. Installata solo la dipendenza
+  mancante dal file `requirements-data.txt`; `pip check` superato. Requisito
+  aggiunto anche al file Colab, senza imporre le versioni CPU a quel runtime.
+
+**Esito tecnico:** `PASSED`. Il batch reale produce logits `[2,2,256,256]`,
+target `torch.int64`, validità `torch.bool` e loss finita. Eseguiti sei aggiornamenti,
+nessun batch saltato, senza consultare Slano per scegliere pesi, durata o soglia.
+Conservati pesi, stato Adam e stati casuali. I parametri e le statistiche
+dell'encoder coincidono con l'inizializzazione congelata.
+
+Otto probabilità NPY `float32` 256 × 256 con padding e otto maschere PNG 0/1
+1080 × 1920, riproiettate prima della soglia. `index.csv` contiene tutte e sole
+le otto righe richieste. Una nuova inferenza da checkpoint, in un processo
+separato e senza aggiornamenti, ha riprodotto identicamente tutti i file.
+La ricarica dimostra l'inferenza dai pesi; non prova ancora la ripresa del training.
+
+### Valutazione preliminare con il codice di Emilio
+
+Il valutatore è stato eseguito da Daniel e ha prodotto gli otto pannelli,
+ispezionati con Codex. La revisione congiunta con Emilio rimane aperta.
+
+| Quantità | Valore |
+|---|---:|
+| TP / FP / FN / TN | 0 / 0 / 687.746 / 48.691 |
+| IoU / Dice / recall | 0 / 0 / 0 |
+| Precision | `null`, nessun pixel predetto positivo |
+| Pixel validi Slano | 736.437 |
+| Training, caricamento batch e checkpoint | 1,5411 s |
+| Inferenza ed esportazione degli otto campioni | 1,3205 s |
+| Picco di memoria del processo Python | 464.433.152 byte |
+
+Le maschere sono vuote alla soglia iniziale. Il risultato negativo è mantenuto:
+non è stata prolungata la corsa o abbassata la soglia per migliorarla. I pesi
+casuali e sei passi servono alla prima verifica del percorso reale, non sono
+la baseline definitiva preaddestrata. Le metriche riguardano soltanto i pixel
+annotati non ambigui: il 93,4% dei pixel validi Slano è debris. Il supporto robot
+è nullo; il relativo tasso di falsi positivi rimane `null`.
+
+I tempi provengono dal piccolo pilota CPU, includono le operazioni indicate e
+non sono stime delle corse complete. La memoria riguarda l'intero processo,
+non soltanto i tensori. Il profilo GPU del pilota non è stato eseguito.
+
+### Consegna pronta e attività aperte
+
+Pacchetto `outputs/consegna-emilio-day2-pilot-002.zip`, 14.349.696 byte,
+SHA-256 `96372a334cb9645cdfa2cab0bdee399e48089c47806d285c8ad862adbbd88efb`.
+Verificati CRC e 59 hash interni. Contiene pesi, configurazione, codice, log,
+probabilità, maschere, metriche, pannelli e attribuzione. Dettagli e comandi di
+verifica nella [consegna a Emilio](daniel/giorno-02-consegna-emilio.md).
+L'archivio e il file `.zip.sha256` sono ammessi da un'eccezione in `.gitignore`
+per condividerli con Emilio nel prossimo commit. La ricezione resta da attestare.
+
+Il pilota qui descritto ha consumato un addestramento. La ricarica dei pesi e
+la nuova inferenza non aggiungono corse. Il budget complessivo del progetto
+registra **due corse su sei: ne restano quattro**.
+
+Restano da attestare trasferimento a Emilio, sua verifica e discussione del
+pannello congiunto. Benchmark GPU eventuale e ripresa del training rimangono
+nelle rispettive voci della scaletta. Le istruzioni nella guida permettono di
+rieseguire inferenza e metriche senza avviare un'altra corsa.
+
+### Pulizia degli output locali
+
+Eliminate le copie estratte delle prove notebook del giorno 1, la simulazione
+locale del salvataggio persistente, la cartella di preparazione della consegna
+e la copia dell'inferenza di verifica. Prima della rimozione sono stati
+verificati i CRC degli archivi e la presenza di ogni contenuto eliminato,
+con identico SHA-256, negli ZIP conservati o nei relativi file di controllo.
+Restano gli archivi originali, il pilota corrente con checkpoint e metriche,
+il pacchetto dati estratto e i rapporti di verifica. Per rieseguire il
+confezionamento servono destinazioni nuove e una nuova inferenza di verifica;
+il pacchetto di consegna esistente rimane utilizzabile direttamente.
+
+### Preparazione del profilo reale Colab
+
+Preparati `notebooks/seaclear_pilota_colab.ipynb`, `scripts/profile_pilot.py`
+e `scripts/prepare_colab_day2.py`. Il pacchetto
+`outputs/colab/avvio-giorno02.zip` conserva lo snapshot del codice corrente e
+i due ZIP verificati, per eseguire la prova prima del commit definitivo.
+SHA-256 `d3c2ac7ade5362d4e1c07d6504e7566993cef0ac58c22a7e3dc3278e1a3860a1`.
+
+Verificati localmente i 17 file del pacchetto, la sintassi delle cinque celle,
+ricezione dati, profilo CPU, esportazione degli otto campioni e valutazione.
+Pesi e buffer invariati, probabilità identiche al pilota CPU, nessun aggiornamento;
+richiesta CUDA senza GPU respinta senza fallback. Evidenza:
+[preparazione Colab locale](daniel/giorno-02-colab-preparazione-locale.json).
+Questo controllo non attesta GPU, Colab o Drive. La voce GPU resta aperta.
+Il profilo esclude Adam.step e non sostituisce la ripresa del training.
+Budget complessivo invariato: due corse su sei.
+
+Corretto il caricamento del notebook dopo il `KeyError` segnalato da Daniel:
+Colab rinomina i file già presenti aggiungendo `(1)`. La cella ora individua
+ZIP e SHA-256 tra i nomi restituiti dall'upload e legge lo ZIP dai byte ricevuti.
+Verificati nomi normali e rinominati, rifiuto di selezioni incomplete e hash
+errati, sintassi delle cinque celle. Il pacchetto di avvio resta invariato;
+il suo notebook incorporato documenta la versione precedente del caricamento.
+Usare il notebook aggiornato nel repository: `upload.json` nel risultato
+registra la revisione del caricamento e i nomi effettivi. Prova Colab ancora aperta.
+
+## 2026-12-14 — Profilo reale Colab T4 verificato
+
+**Responsabile:** Daniel Spedicato. Sessione
+`day2-colab-profile-20261214T215628Z-b0432d47`, snapshot di codice basato sul
+commit `fe8be6bd88dcaaf82b1d217bb0af3f0cb939287e` con modifiche conservate per hash.
+Il caricamento corretto è identificato da `upload-renamed-files-v2` in `upload.json`;
+il notebook incluso nello snapshot di avvio conserva la versione precedente.
+
+ZIP originale scaricato, verificato e spostato da Downloads a
+`outputs/colab/day2-colab-profile-20261214T215628Z-b0432d47.zip`, con file SHA-256
+adiacente. Dimensione 13.835.586 byte; SHA-256
+`807964d29b091440748c42bcf75205c5119b3a7cba497386f0e5e3083db7de7a`.
+Verificati CRC, elenco dei file e 51 hash della ricevuta. Archivio e SHA-256
+sono ammessi da `.gitignore` per il prossimo commit condiviso con Emilio.
+La sua ricezione non è ancora attestata. Il log fornito da Daniel conferma
+la copia verificata anche su `MyDrive/SeaClear/outputs/`.
+
+Evidenza completa: [profilo Colab T4](daniel/giorno-02-colab-t4.json).
+Python 3.13.18, torch 2.14.1+cu130, torchvision 0.29.1+cu130, NumPy 2.4.6,
+Pillow 13.0.0, pycocotools 2.0.11. Installato Jedi 0.20.2; `pip check` superato.
+GPU Tesla T4 realmente utilizzata, output su `cuda:0`, memoria totale
+15.637.086.208 byte. Risoluzione 256 px e batch 2 in float32.
+
+| Misura | Valore |
+|---|---:|
+| Batch iniziali / batch misurati | 2 / 6 |
+| Caricamento medio per batch | 0,217300 s |
+| Trasferimento medio per batch | 0,001063 s |
+| Forward, loss e backward medi per batch | 0,045325 s |
+| Forward di validation, somma sugli otto campioni | 0,063064 s |
+| Inferenza ed esportazione degli otto campioni | 1,151703 s |
+| Salvataggio locale del checkpoint | 0,032552 s |
+| Copia del pacchetto su Drive e verifica hash, prima dello ZIP | 0,843934 s |
+| Picco di memoria tensori GPU allocata / riservata | 54.048.768 / 88.080.384 byte |
+
+Il profilo esegue forward/loss/backward senza `Adam.step`. Non è il tempo di
+un addestramento GPU completo e non permette stime affidabili a 512 px.
+Il caricamento CPU pesa più del calcolo GPU in questa prova. Nessun aggiornamento;
+pesi e buffer invariati. Riletto il checkpoint archiviato: coincide con lo stato
+completo del pilota CPU, incluso l'ottimizzatore. Non è una prova di ripresa.
+
+Verificati gli otto ID, NPY float32 256 × 256, riproiezione e maschere originali
+1080 × 1920. Metriche ricalcolate localmente dalle probabilità archiviate:
+TP 0, FP 0, FN 687.746, TN 48.691; IoU/Dice/recall 0, precision `null`.
+Maschere identiche alla CPU; scarto assoluto massimo delle probabilità
+`8,940697e-8`. La consegna CPU resta invariata.
+
+Spuntata la misura GPU del giorno 2. Restano consegna tramite commit e push,
+conferma e revisione con Emilio, scelta congiunta del profilo definitivo e
+ripresa del training prevista al giorno 3.
+
+Su richiesta di Daniel, ammessa nel prossimo commit l'intera cartella
+`outputs/colab/`, incluso il pacchetto di avvio, per consentire a Emilio di
+ripetere la prova. Istruzioni aggiunte alla consegna e alla guida comune.
+La disponibilità nella copia di Emilio resta da confermare dopo commit e push.
+
+Controllo prima del commit: aggiornate le note operative che indicavano ancora
+il pilota come da eseguire. Eliminate le copie temporanee di sorgenti, dati,
+checkpoint e predizioni generate dalla verifica locale del pacchetto Colab.
+Conservati i rapporti `outputs/verifiche/colab-day2-locale/profilo.json`,
+`metriche.json`, snapshot e log, oltre a
+`outputs/verifiche/profilo-pilota-cpu-locale.json`. Gli archivi originali,
+la consegna e le evidenze versionate restano intatti.

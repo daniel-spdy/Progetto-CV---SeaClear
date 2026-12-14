@@ -26,4 +26,11 @@ __pycache__/
 *.py[cod]
 
 # Artefatti rigenerabili delle prove e delle corse
-/outputs/
+/outputs/*
+
+# Consegna del pilota di Daniel condivisa con Emilio tramite Git
+!/outputs/consegna-emilio-day2-pilot-002.zip
+!/outputs/consegna-emilio-day2-pilot-002.zip.sha256
+
+# Cartella Colab completa: pacchetti di avvio e archivi originali delle prove
+!/outputs/colab/

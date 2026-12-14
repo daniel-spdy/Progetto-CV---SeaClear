@@ -1,0 +1,46 @@
+{
+  "status": "PASSED",
+  "kind": "local_validation_of_colab_day2_bundle",
+  "colab_execution_verified": false,
+  "cuda_execution_verified": false,
+  "drive_execution_verified": false,
+  "compiled_notebook_cells": 5,
+  "bundle_sha256": "d3c2ac7ade5362d4e1c07d6504e7566993cef0ac58c22a7e3dc3278e1a3860a1",
+  "bundle_files_verified": 17,
+  "cpu_profile_status": "PASSED",
+  "optimizer_updates": 0,
+  "weights_and_buffers_unchanged": true,
+  "probabilities_identical_to_original_cpu": true,
+  "explicit_cuda_unavailable_rejected": true,
+  "checkpoint_copy_verified": true,
+  "commands": [
+    [
+      "scripts/receive_pilot.py"
+    ],
+    [
+      "scripts/profile_pilot.py",
+      "--checkpoint",
+      "outputs/pesi-pilota/checkpoint_last.pt",
+      "--output",
+      "outputs/profile",
+      "--device",
+      "cpu"
+    ],
+    [
+      "scripts/evaluate_pilot.py",
+      "--root",
+      "outputs/pilota-ricevuto",
+      "--predictions-index",
+      "outputs/profile/index.csv",
+      "--output",
+      "outputs/evaluation",
+      "--size",
+      "256",
+      "--threshold",
+      "0.5"
+    ]
+  ],
+  "local_outputs": "outputs/verifiche/colab-day2-locale",
+  "local_outputs_retained": "Conservati profilo.json, metriche.json, snapshot e log; eliminate le copie temporanee di codice, dati e checkpoint gia presenti negli archivi originali.",
+  "limits": "Verifica CPU del pacchetto estratto, non esecuzione del notebook nel servizio Colab o di Drive."
+}

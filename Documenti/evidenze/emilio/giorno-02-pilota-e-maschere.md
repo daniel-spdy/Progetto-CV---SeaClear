@@ -50,7 +50,7 @@ Il file locale è `outputs/giorno-02-pilota/pacchetto-pilota.zip`, di **5.199.78
 
 Lo ZIP contiene `manifest.csv` e `data/` alla radice, con 20 immagini JPEG copiate byte per byte, cinque PNG per immagine, JSON con le sole annotazioni selezionate, configurazione, tassonomia, attribuzione e ricevuta degli hash. Tutti i percorsi sono relativi alla radice del pacchetto. Il JSON conserva i nomi originali per provenienza. Per leggere le immagini rinominate usare `path` del manifest e collegare le annotazioni tramite `source_image_id`.
 
-La [copia di consultazione del manifest](giorno-02-manifest.csv) conserva gli stessi byte del manifest nel pacchetto. Per l'esecuzione usare `manifest.csv` estratto dallo ZIP, perché i suoi percorsi fanno riferimento alla cartella `data/` adiacente. Il pacchetto e le copie delle immagini restano fra gli output esclusi da Git. Le istruzioni per la consegna e la restituzione sono in [consegna per Daniel](giorno-02-consegna-daniel.md). Il trasferimento su Drive e la ricezione da parte sua restano da attestare.
+La [copia di consultazione del manifest](giorno-02-manifest.csv) conserva gli stessi byte del manifest nel pacchetto. Per l'esecuzione usare `manifest.csv` estratto dallo ZIP, perché i suoi percorsi fanno riferimento alla cartella `data/` adiacente. Dal commit `23a6e40` lo ZIP originale è condiviso tramite Git come eccezione; le altre copie delle immagini e gli output rigenerabili rimangono esclusi. Le istruzioni sono in [consegna per Daniel](giorno-02-consegna-daniel.md). La ricezione dello ZIP originale nella copia di Daniel è ora attestata nella sua [evidenza del pilota](../daniel/giorno-02-pilota-originale.json).
 
 ## Verifiche svolte
 
@@ -63,8 +63,17 @@ La [copia di consultazione del manifest](giorno-02-manifest.csv) conserva gli st
 
 Rapporti disponibili in [preparazione](giorno-02-preparazione.json), [verifica del pacchetto](giorno-02-verifica-pacchetto.json), [verifica tecnica](giorno-02-verifica-tecnica.json), [ricevuta file](giorno-02-ricevuta-file.json) e [hash del codice](giorno-02-codice-sha256.json). Ambiente dati locale isolato in `.venv-data`, Python 3.14.8 con dipendenze fissate in [requirements-data.txt](../../../requirements-data.txt). `pip check` superato. Nessun aggiornamento dei pesi effettuato e zero corse di training consumate qui.
 
-Il codice e i metadati sono nella working tree. Il commit di base è registrato nel rapporto macchina. Prima del passaggio operativo a Daniel va condiviso anche il commit che contiene questo incremento. Le istruzioni di riproduzione sono nella [guida comune](../guida-avvio.md#giorno-2-di-emilio-pacchetto-pilota).
+Il codice e i metadati sono stati condivisi nel commit `6ff5a9a`; il rapporto
+macchina conserva il commit di base precedente all'incremento. Lo ZIP originale
+è stato aggiunto nel commit `23a6e40`. Le istruzioni di riproduzione sono nella
+[guida comune](../guida-avvio.md#giorno-2-di-emilio-pacchetto-pilota).
 
 ## Parte ancora aperta del giorno 2
 
-Daniel deve leggere il pacchetto, eseguire il pilota su Bistrina, salvare le probabilità di Slano e registrare tempi, dispositivo e aggiornamenti. A quel punto Emilio eseguirà il valutatore, controllerà le otto figure RGB/GT/predizione e conserverà la prima tabella reale. La checklist finale del giorno 2 rimane aperta fino a questi risultati.
+Daniel ha ricevuto e verificato il pacchetto originale, eseguito il pilota su
+Bistrina ed esportato gli otto campioni Slano, registrando aggiornamenti e
+risorse CPU. È completato anche il profilo T4 senza aggiornamenti. Evidenze e
+istruzioni nella [consegna di Daniel](../daniel/giorno-02-consegna-emilio.md).
+Il valutatore di Emilio è stato eseguito da Daniel; rimangono la ricezione del
+risultato nella copia di Emilio, il suo ricalcolo e la revisione congiunta delle
+otto figure. La checklist finale del giorno 2 resta aperta fino a questi controlli.

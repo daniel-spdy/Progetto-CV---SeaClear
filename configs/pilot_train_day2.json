@@ -1,0 +1,34 @@
+{
+  "description": "Pilota tecnico di Daniel sullo ZIP originale di Emilio: sei aggiornamenti RAW su Bistrina e inferenza sugli otto campioni Slano. Prova distinta dalla baseline definitiva A/B.",
+  "run_id": "daniel-day2-pilot-002",
+  "data_root": "outputs/pilota-ricevuto",
+  "expected_manifest_sha256": "1a01cb0e7a85069eae94e86244c753445e905ddf72e6b65ab8ee5a4b6e74a7d6",
+  "output": "outputs/daniel-day2-pilot-002",
+  "seed": 42,
+  "device": "cpu",
+  "torch_threads": 2,
+  "size": 256,
+  "batch_size": 2,
+  "epochs": 1,
+  "max_updates": 6,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "encoder_weights": null,
+  "freeze_encoder": true,
+  "dice_weight": 1.0,
+  "dice_smooth": 1e-06,
+  "threshold": 0.5,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "training_budget_ordinal": 2,
+  "input_archive": "outputs/giorno-02-pilota/pacchetto-pilota.zip",
+  "input_archive_sha256": "bbdbe1643299ec07412d19be1480fbf034ea6c821d8d089b2902d22291336ca8"
+}

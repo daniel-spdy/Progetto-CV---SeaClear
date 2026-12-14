@@ -1,0 +1,709 @@
+{
+  "status": "PILOTA_VERIFICATO_CONSEGNA_DA_CONFERMARE",
+  "responsabile": "Daniel Spedicato",
+  "ricezione": {
+    "status": "PASSED",
+    "responsible": "Daniel Spedicato",
+    "timestamp_utc": "2026-12-14T21:20:54.794228+00:00",
+    "source": "ZIP originale condiviso da Emilio e tracciato da Git",
+    "archive": "outputs/giorno-02-pilota/pacchetto-pilota.zip",
+    "archive_bytes": 5199789,
+    "archive_sha256": "bbdbe1643299ec07412d19be1480fbf034ea6c821d8d089b2902d22291336ca8",
+    "destination": "outputs/pilota-ricevuto",
+    "receipt_files_verified": 125,
+    "crc_ok": true,
+    "manifest_sha256": "1a01cb0e7a85069eae94e86244c753445e905ddf72e6b65ab8ee5a4b6e74a7d6"
+  },
+  "verifica_pacchetto": {
+    "status": "PASSED",
+    "receipt_files_verified": 125,
+    "counts": {
+      "train": 12,
+      "val": 8
+    },
+    "empty_debris_targets": [
+      "seaclear_04090",
+      "seaclear_04096",
+      "seaclear_05047",
+      "seaclear_05166"
+    ],
+    "samples_with_conflicts": [
+      "seaclear_00656",
+      "seaclear_02430",
+      "seaclear_02442",
+      "seaclear_02791",
+      "seaclear_04115"
+    ],
+    "manual_rasterization_case": "16+16 pixel, 9 conflitti esclusi, 14 pixel validi",
+    "geometry_256_and_padding_verified": true,
+    "external_path_rejected": true
+  },
+  "ambiente": {
+    "check": "day1_environment",
+    "runtime": "local",
+    "timestamp_utc": "2026-12-14T21:20:58.977791+00:00",
+    "commit": "fe8be6bd88dcaaf82b1d217bb0af3f0cb939287e",
+    "python": "3.13.14",
+    "executable": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+    "pip_version": "26.1.2",
+    "pip_check": {
+      "returncode": 0,
+      "output": "No broken requirements found."
+    },
+    "packages": {
+      "numpy": {
+        "version": "2.5.4",
+        "import_ok": true
+      },
+      "Pillow": {
+        "version": "13.0.0",
+        "import_ok": true
+      },
+      "torch": {
+        "version": "2.15.0+cpu",
+        "import_ok": true
+      },
+      "torchvision": {
+        "version": "0.29.2+cpu",
+        "import_ok": true
+      }
+    },
+    "runtime_utilities": {
+      "ipython": null,
+      "jedi": null,
+      "parso": null,
+      "pycocotools": "2.0.11"
+    },
+    "device_check": {
+      "cpu_tensor_ok": true,
+      "cuda_available": false,
+      "torch_cuda_version": null
+    },
+    "scope": "Dependency imports and tensor allocation only; no model or training.",
+    "status": "READY_FOR_SYNTHETIC_CHECK"
+  },
+  "pacchetti_installati": [
+    {
+      "name": "pycocotools",
+      "version": "2.0.11",
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/83/b4/f6708404ff494706b80e714b919f76dc4ec9845a4007affd6d6b0843f928/pycocotools-2.0.11-cp312-abi3-win_amd64.whl",
+        "archive_info": {
+          "hashes": {
+            "sha256": "ffe806ce535f5996445188f9a35643791dc54beabc61bd81e2b03367356d604f"
+          },
+          "hash": "sha256=ffe806ce535f5996445188f9a35643791dc54beabc61bd81e2b03367356d604f"
+        }
+      }
+    }
+  ],
+  "corsa": {
+    "run_id": "daniel-day2-pilot-002",
+    "responsible": "Daniel Spedicato",
+    "kind": "real_data_technical_pilot",
+    "timestamp_utc": "2026-12-14T21:21:34.856104+00:00",
+    "status": "PASSED",
+    "commit_base": "fe8be6bd88dcaaf82b1d217bb0af3f0cb939287e",
+    "working_tree_dirty": true,
+    "source_sha256": {
+      "src/seaclear/data.py": "22311340e330693d997022d35d48d79310fd43ce1f33c1ee9a2f7bde2262b46d",
+      "src/seaclear/evaluate.py": "dabf9eaa8e1d73bf002689a9f1f38a7ca16fceec312ccd27dff28e8cb82ef1cc",
+      "src/seaclear/model.py": "d2bfefef04b013bcfd8b57b6cdbaaa28c35b81a62f87691cc9e3e443b9b53488",
+      "src/seaclear/predict.py": "ded533eabe7b95305470058bd2387df112605efde643a090ca93af3f36f4e11f",
+      "src/seaclear/synthetic.py": "ed2a2ec03378407e3c27a71a30b085f87d64c313705df18cb674701dfcec1b8f",
+      "src/seaclear/train.py": "a358b7474abe1800b01e11a0ec7f1d8c0ccde411b3b0a24de5bdeb6049232cb3",
+      "src/seaclear/__init__.py": "73ee898cbde74f4b3a53ac6f6db713666ee13e7d9fa7b76b238c88c338d0fac0",
+      "scripts/run_pilot.py": "6d98d78cbba1b461f77e8a0a5da2e032c92df782ab81e8500e4f6826508f4366",
+      "scripts/check_pilot.py": "d369f5f0efc4b130e4ba57dc6e8ae96a3cc17ff3c7dcfd2319fbd88ae016b14f",
+      "scripts/evaluate_pilot.py": "7e7c329c1557713680c01f7f7210d5ae83617a0ed9cf3fad2394ba2f69f2a200",
+      "configs/pilot_train_day2.json": "d67018941f87e38d04bfd8e5f95639df10cf6012e1037c9c4d0ed2c7cff45529",
+      "configs/pilot_day2.json": "456876cd772a7780842f5238cc3907af7be294b50fbea504e18ce75ae94b0a2b",
+      "requirements-cpu.txt": "4a9ca3ffc7a82e4c21e0310f6e5dd397ae5a0063e57323feb96523ae8726b21a",
+      "requirements-data.txt": "0d47301dbf565c7d51fb04a1f9ec134d26e54c3ed23955d27961fc713a05477f",
+      "requirements-colab.txt": "b6cb11b96de639fc7e0b18ae5569b59acabb0179f7ac82db04892117ed035628"
+    },
+    "config": {
+      "description": "Nuovo pilota tecnico di Daniel sullo ZIP originale di Emilio: sei aggiornamenti RAW su Bistrina e inferenza sugli otto campioni Slano. Seconda corsa del budget; non ? la baseline definitiva A/B.",
+      "run_id": "daniel-day2-pilot-002",
+      "data_root": "outputs/pilota-ricevuto",
+      "expected_manifest_sha256": "1a01cb0e7a85069eae94e86244c753445e905ddf72e6b65ab8ee5a4b6e74a7d6",
+      "output": "outputs/daniel-day2-pilot-002",
+      "seed": 42,
+      "device": "cpu",
+      "torch_threads": 2,
+      "size": 256,
+      "batch_size": 2,
+      "epochs": 1,
+      "max_updates": 6,
+      "learning_rate": 0.001,
+      "optimizer": "Adam",
+      "encoder_weights": null,
+      "freeze_encoder": true,
+      "dice_weight": 1.0,
+      "dice_smooth": 1e-06,
+      "threshold": 0.5,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "training_budget_ordinal": 2,
+      "input_archive": "outputs/giorno-02-pilota/pacchetto-pilota.zip",
+      "input_archive_sha256": "bbdbe1643299ec07412d19be1480fbf034ea6c821d8d089b2902d22291336ca8"
+    },
+    "manifest_sha256": "1a01cb0e7a85069eae94e86244c753445e905ddf72e6b65ab8ee5a4b6e74a7d6",
+    "input_archive_sha256": "bbdbe1643299ec07412d19be1480fbf034ea6c821d8d089b2902d22291336ca8",
+    "training_budget_ordinal": 2,
+    "versions": {
+      "pip": "26.1.2",
+      "numpy": "2.5.4",
+      "Pillow": "13.0.0",
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "pycocotools": "2.0.11"
+    },
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+    "device": "cpu",
+    "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+    "initialization": {
+      "pretrained": false,
+      "source": "inizializzazione casuale da seed 42",
+      "weights_license": "non applicabile: nessun peso scaricato"
+    },
+    "optimizer_updates_this_invocation": 6,
+    "network_training_budget_consumed": 1,
+    "limits": [
+      "Pilota tecnico sui soli pixel annotati non ambigui; non è il confronto P12 finale.",
+      "Nessuna selezione di checkpoint, epoche o soglia usando Slano.",
+      "I tempi del piccolo lotto non sono una stima delle corse complete CPU/GPU."
+    ],
+    "real_batch_check": {
+      "image_shape": [
+        2,
+        3,
+        256,
+        256
+      ],
+      "logits_shape": [
+        2,
+        2,
+        256,
+        256
+      ],
+      "target_dtype": "torch.int64",
+      "valid_dtype": "torch.bool",
+      "loss": {
+        "total": 1.3878294229507446,
+        "ce": 0.6780797243118286,
+        "dice": 0.709749698638916
+      }
+    },
+    "training": {
+      "updates": 6,
+      "completed_epochs": 1,
+      "skipped_batches": [],
+      "batches": [
+        {
+          "update": 1,
+          "epoch": 1,
+          "sample_ids": [
+            "seaclear_04090",
+            "seaclear_02430"
+          ],
+          "valid_pixels": 4417,
+          "loss": {
+            "total": 1.4194402694702148,
+            "ce": 0.6759964227676392,
+            "dice": 0.7434439063072205
+          },
+          "forward_loss_backward_step_seconds": 0.13138920004712418,
+          "checkpoint_seconds": 0.02087419998133555
+        },
+        {
+          "update": 2,
+          "epoch": 1,
+          "sample_ids": [
+            "seaclear_04978",
+            "seaclear_04092"
+          ],
+          "valid_pixels": 1312,
+          "loss": {
+            "total": 1.1732213497161865,
+            "ce": 0.6997439861297607,
+            "dice": 0.47347742319107056
+          },
+          "forward_loss_backward_step_seconds": 0.10878279997268692,
+          "checkpoint_seconds": 0.02568670001346618
+        },
+        {
+          "update": 3,
+          "epoch": 1,
+          "sample_ids": [
+            "seaclear_02494",
+            "seaclear_05054"
+          ],
+          "valid_pixels": 4402,
+          "loss": {
+            "total": 1.2052967548370361,
+            "ce": 0.6956976652145386,
+            "dice": 0.5095990896224976
+          },
+          "forward_loss_backward_step_seconds": 0.10378770000534132,
+          "checkpoint_seconds": 0.02382719999877736
+        },
+        {
+          "update": 4,
+          "epoch": 1,
+          "sample_ids": [
+            "seaclear_02791",
+            "seaclear_04096"
+          ],
+          "valid_pixels": 4698,
+          "loss": {
+            "total": 1.0942506790161133,
+            "ce": 0.7236459851264954,
+            "dice": 0.3706046938896179
+          },
+          "forward_loss_backward_step_seconds": 0.10392600001068786,
+          "checkpoint_seconds": 0.02193350001471117
+        },
+        {
+          "update": 5,
+          "epoch": 1,
+          "sample_ids": [
+            "seaclear_04115",
+            "seaclear_02442"
+          ],
+          "valid_pixels": 3196,
+          "loss": {
+            "total": 1.2848188877105713,
+            "ce": 0.6869776248931885,
+            "dice": 0.5978413224220276
+          },
+          "forward_loss_backward_step_seconds": 0.10586999997030944,
+          "checkpoint_seconds": 0.024516500008758157
+        },
+        {
+          "update": 6,
+          "epoch": 1,
+          "sample_ids": [
+            "seaclear_05047",
+            "seaclear_05166"
+          ],
+          "valid_pixels": 1320,
+          "loss": {
+            "total": 1.6705325841903687,
+            "ce": 0.6705325841903687,
+            "dice": 1.0
+          },
+          "forward_loss_backward_step_seconds": 0.09850480000022799,
+          "checkpoint_seconds": 0.021616299985907972
+        }
+      ],
+      "training_and_checkpoint_seconds": 1.5410995000274852,
+      "checkpoint": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\daniel-day2-pilot-002\\checkpoint_last.pt"
+    },
+    "checkpoint": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\daniel-day2-pilot-002\\checkpoint_last.pt",
+    "checkpoint_sha256": "0e5eaae6c000b2ecd2aafb98a65370760c09dccf2b19228353db94dae83ac59a",
+    "validation_export": {
+      "samples": 8,
+      "geometry": [
+        {
+          "sample_id": "seaclear_00002",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00002.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00357",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00357.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00579",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00579.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00656",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00656.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03894",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03894.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03910",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03910.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03913",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03913.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03971",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03971.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        }
+      ],
+      "model_forward_seconds": 0.1453456999734044,
+      "inference_and_export_seconds": 1.320549399999436,
+      "probability_geometry": "model_resolution_with_padding",
+      "binary_mask_geometry": "original_resolution",
+      "threshold": 0.5
+    },
+    "counts": {
+      "train": 12,
+      "val": 8
+    },
+    "memory": {
+      "peak_working_set_bytes": 464433152,
+      "scope": "processo Python completo, inclusi runtime e librerie"
+    },
+    "total_seconds": 3.159134500019718
+  },
+  "verifica_predizioni": {
+    "status": "PASSED",
+    "validation_ids": [
+      "seaclear_00002",
+      "seaclear_00357",
+      "seaclear_00579",
+      "seaclear_00656",
+      "seaclear_03894",
+      "seaclear_03910",
+      "seaclear_03913",
+      "seaclear_03971"
+    ],
+    "probabilities": 8,
+    "original_resolution_binary_masks": 8,
+    "replay_byte_identical": true,
+    "checkpoint_updates": 6,
+    "checkpoint_optimizer_state_present": true,
+    "encoder_unchanged_from_initialization": true,
+    "additional_training_runs_for_replay": 0
+  },
+  "inferenza_da_checkpoint": {
+    "status": "PASSED",
+    "checkpoint_sha256": "0e5eaae6c000b2ecd2aafb98a65370760c09dccf2b19228353db94dae83ac59a",
+    "updates": 0,
+    "budget_consumed": 0,
+    "report": "outputs/daniel-day2-pilot-002-riproduzione/report.json"
+  },
+  "valutazione_preliminare": {
+    "scope": "Slano, otto immagini pilota, soli pixel annotati non ambigui",
+    "threshold": 0.5,
+    "size": 256,
+    "manifest_sha256": "1a01cb0e7a85069eae94e86244c753445e905ddf72e6b65ab8ee5a4b6e74a7d6",
+    "prediction_index_sha256": "11efb9b9129ece8134c8c85d76be0b358f1144e2e6c4f91cd65514519f702531",
+    "global": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 687746,
+      "tn": 48691,
+      "valid_pixels": 736437,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "negative_groups": {
+      "bio": {
+        "fp": 0,
+        "denominator": 48691,
+        "fp_rate": 0.0
+      },
+      "robot": {
+        "fp": 0,
+        "denominator": 0,
+        "fp_rate": null
+      }
+    },
+    "per_image": [
+      {
+        "sample_id": "seaclear_00002",
+        "tp": 0,
+        "fp": 0,
+        "fn": 99788,
+        "tn": 23961,
+        "valid_pixels": 123749,
+        "iou": 0.0,
+        "dice": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "probability_sha256": "bad5466cb5fe993d9491979b867ebb379a34d1ad726aa7d9ba50e0fd04021dc3"
+      },
+      {
+        "sample_id": "seaclear_00357",
+        "tp": 0,
+        "fp": 0,
+        "fn": 184245,
+        "tn": 11853,
+        "valid_pixels": 196098,
+        "iou": 0.0,
+        "dice": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "probability_sha256": "b599696b49fc7d21911a27097ac622c2700699802706613632f129b830370954"
+      },
+      {
+        "sample_id": "seaclear_00579",
+        "tp": 0,
+        "fp": 0,
+        "fn": 59582,
+        "tn": 0,
+        "valid_pixels": 59582,
+        "iou": 0.0,
+        "dice": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "probability_sha256": "cd40014b89cb94fedf8a3740f00a3cfa54cffe2285425646855141d5038ecf81"
+      },
+      {
+        "sample_id": "seaclear_00656",
+        "tp": 0,
+        "fp": 0,
+        "fn": 17223,
+        "tn": 12877,
+        "valid_pixels": 30100,
+        "iou": 0.0,
+        "dice": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "probability_sha256": "7cdf3a8feb1ffda945d1f32fc4e6f1d56e9a9128255b116641835a21b3cab9c6"
+      },
+      {
+        "sample_id": "seaclear_03894",
+        "tp": 0,
+        "fp": 0,
+        "fn": 20823,
+        "tn": 0,
+        "valid_pixels": 20823,
+        "iou": 0.0,
+        "dice": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "probability_sha256": "22036c6a7c43514c1df0b001a690192caf41199be549cb3ac3351871a983f8a4"
+      },
+      {
+        "sample_id": "seaclear_03910",
+        "tp": 0,
+        "fp": 0,
+        "fn": 149279,
+        "tn": 0,
+        "valid_pixels": 149279,
+        "iou": 0.0,
+        "dice": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "probability_sha256": "aad8c84ae47b7c6ff12c66dc7f89ffcd67e6a33b3f76f1815ac5b265c377d729"
+      },
+      {
+        "sample_id": "seaclear_03913",
+        "tp": 0,
+        "fp": 0,
+        "fn": 29161,
+        "tn": 0,
+        "valid_pixels": 29161,
+        "iou": 0.0,
+        "dice": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "probability_sha256": "899bea187ff63358b9fc497a529b2891565112b544952fa9660f8b9aa4ed9fab"
+      },
+      {
+        "sample_id": "seaclear_03971",
+        "tp": 0,
+        "fp": 0,
+        "fn": 127645,
+        "tn": 0,
+        "valid_pixels": 127645,
+        "iou": 0.0,
+        "dice": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "probability_sha256": "8bc1eeda877d388d5b5fa11afd6485b50984abd933a370d3abad6c82cbafccc0"
+      }
+    ]
+  },
+  "consegna": {
+    "status": "READY_AWAITING_TRANSFER_TO_EMILIO",
+    "archive": "outputs/consegna-emilio-day2-pilot-002.zip",
+    "archive_sha256": "96372a334cb9645cdfa2cab0bdee399e48089c47806d285c8ad862adbbd88efb",
+    "archive_bytes": 14349696,
+    "receipt_files_verified": 59,
+    "checkpoint_sha256": "0e5eaae6c000b2ecd2aafb98a65370760c09dccf2b19228353db94dae83ac59a"
+  },
+  "budget_rete": {
+    "limite": 6,
+    "pilota_su_originale": 1,
+    "totale_consumato": 2,
+    "corse_rimanenti": 4
+  },
+  "revisione_figure": {
+    "pannelli_generati": 8,
+    "ispezione": "assistita Codex",
+    "riepiloghi": [
+      "outputs/daniel-day2-pilot-002-metriche/tavola-01.jpg",
+      "outputs/daniel-day2-pilot-002-metriche/tavola-02.jpg"
+    ]
+  },
+  "profilo_gpu_successivo": {
+    "status": "PASSED",
+    "evidenza": "Documenti/evidenze/daniel/giorno-02-colab-t4.json",
+    "optimizer_updates": 0,
+    "nota": "Profilo T4 verificato senza Adam.step; non sostituisce un addestramento GPU completo."
+  },
+  "attivita_aperte": [
+    "Trasferire lo ZIP delle predizioni a Emilio e attestare la ricezione.",
+    "Far ripetere a Emilio la valutazione e discutere il pannello congiunto.",
+    "Verificare la ripresa del training con ottimizzatore al giorno 3."
+  ]
+}
