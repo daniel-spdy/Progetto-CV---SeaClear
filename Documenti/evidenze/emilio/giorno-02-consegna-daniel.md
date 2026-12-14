@@ -8,7 +8,7 @@ Sono pronti 12 campioni Bistrina/train e 8 Slano/val, con le maschere e gli ID d
 - SHA-256 `bbdbe1643299ec07412d19be1480fbf034ea6c821d8d089b2902d22291336ca8`.
 - [Configurazione del pilota](../../../configs/pilot_day2.json), codice `data.py`, `check_pilot.py`, `evaluate.py` e `evaluate_pilot.py` nello stesso incremento Git.
 
-Il trasferimento del file deve essere attestato da chi lo riceve. Estrai lo ZIP in una cartella nuova. Alla radice dovrai trovare `manifest.csv`, `data/`, `pilot.json`, `taxonomy.json`, `ATTRIBUZIONE.txt` e `receipt.json`. Conserva gli ID e i percorsi relativi.
+Lo ZIP è un artefatto locale in `outputs/`, una cartella esclusa da Git. Emilio deve allegare lo ZIP al messaggio o caricarlo in una cartella Drive accessibile a Daniel. Dopo averlo ricevuto, Daniel può confrontare lo SHA-256 con quello riportato sopra ed estrarlo in `outputs/pilota-ricevuto/`, come previsto dal comando di verifica qui sotto. Alla radice dovrà trovare `manifest.csv`, `data/`, `pilot.json`, `taxonomy.json`, `ATTRIBUZIONE.txt` e `receipt.json`. Conserva gli ID e i percorsi relativi.
 
 ## Lettura e controllo
 
