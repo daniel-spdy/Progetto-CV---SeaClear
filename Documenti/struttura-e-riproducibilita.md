@@ -11,6 +11,7 @@ Documenti/                      # piano, protocollo, decisioni e scheda dati
   registro-esperimenti.md        # risultati, esiti e limiti delle prove
   evidenze/                     # rapporti verificati collegati alle checklist
 requirements-cpu.txt            # dipendenze fissate per Windows CPU
+requirements-colab.txt          # integrazioni del runtime Colab (Jedi)
 scripts/
   check_environment.py          # verifica ripetibile dell'ambiente
   check_synthetic.py            # prova giorno 1 senza aggiornamenti dei pesi

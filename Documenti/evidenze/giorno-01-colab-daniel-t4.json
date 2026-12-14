@@ -1,0 +1,380 @@
+{
+  "kind": "verified_colab_archive",
+  "evidence_source": "Original reports read from the locally verified Colab ZIP",
+  "original_reports_imported_locally": true,
+  "responsible": "Daniel Spedicato",
+  "run_id": "day1-notebook-20261214T102049Z-b8afa8ba",
+  "commit": "69521fc6347bcd4b1b068d92fdff8e89c37299e6",
+  "runtime": "colab",
+  "status": "COLAB_SYNTHETIC_PASSED",
+  "environment": {
+    "check": "day1_environment",
+    "runtime": "colab",
+    "timestamp_utc": "2026-12-14T10:21:25.461041+00:00",
+    "commit": "69521fc6347bcd4b1b068d92fdff8e89c37299e6",
+    "python": "3.13.18",
+    "executable": "/usr/bin/python3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "pip_version": "26.2.2",
+    "pip_check": {
+      "returncode": 0,
+      "output": "No broken requirements found."
+    },
+    "packages": {
+      "numpy": {
+        "version": "2.4.6",
+        "import_ok": true
+      },
+      "Pillow": {
+        "version": "13.0.0",
+        "import_ok": true
+      },
+      "torch": {
+        "version": "2.14.1+cu130",
+        "import_ok": true
+      },
+      "torchvision": {
+        "version": "0.29.1+cu130",
+        "import_ok": true
+      }
+    },
+    "device_check": {
+      "cpu_tensor_ok": true,
+      "cuda_available": true,
+      "torch_cuda_version": "13.0",
+      "cuda_name": "Tesla T4",
+      "cuda_total_memory_bytes": 15637086208,
+      "cuda_tensor_ok": true
+    },
+    "scope": "Dependency imports and tensor allocation only; no model or training.",
+    "status": "READY_FOR_SYNTHETIC_CHECK"
+  },
+  "persistence": {
+    "storage_kind": "google_drive",
+    "directory": "/content/drive/MyDrive/SeaClear/outputs/day1-notebook-20261214T102049Z-b8afa8ba",
+    "copy_and_archive_verified_by_notebook": true,
+    "archive_name": "day1-notebook-20261214T102049Z-b8afa8ba.zip",
+    "archive_sha256": "ab9a88838a0c96e5583078e60e6cfe46cfb24a12aa0de0732456ac4e1f22c844",
+    "independently_verified_locally": true,
+    "previous_session_reread_requested": null,
+    "access_by_emilio_verified": false,
+    "local_archive": "outputs/colab/day1-notebook-20261214T102049Z-b8afa8ba.zip"
+  },
+  "limits": [
+    "Integrity verification and original report inspection do not repeat the CUDA execution locally.",
+    "Single batch timings without warmup are not training throughput estimates.",
+    "Parso was already present and its exact version is not in this run's installation report.",
+    "No restart-based reread, training checkpoint resume or access by Emilio was demonstrated."
+  ],
+  "resolved_environment_note": {
+    "previous_run_id": "day1-notebook-20261214T101528Z-02d94897",
+    "pip_check_now_passes": true,
+    "jedi_installed_version": "0.20.2",
+    "installation_report_inspected_locally": true
+  },
+  "synthetic": {
+    "status": "PASSED",
+    "timestamp_utc": "2026-12-14T10:21:45.184454+00:00",
+    "responsible": "Daniel Spedicato",
+    "kind": "synthetic_technical_check",
+    "commit_base": "69521fc6347bcd4b1b068d92fdff8e89c37299e6",
+    "working_tree_dirty": false,
+    "config": {
+      "run_id": "day1-notebook-20261214T102049Z-b8afa8ba",
+      "seed": 42,
+      "device": "cuda",
+      "torch_threads": 2,
+      "input_size": 256,
+      "batch_size": 3,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "model": "unet_mobilenet_v3_small",
+      "encoder_weights": null,
+      "freeze_encoder": true,
+      "dice_weight": 1.0,
+      "dice_smooth": 1e-06,
+      "artifact_root": "outputs/day1-notebook-20261214T102049Z-b8afa8ba",
+      "deterministic_warn_only": true
+    },
+    "config_sha256": "4b00399f74b5440f1485715a643ac61382d47a76f1e24a00c245ef302cf4d19d",
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "executable": "/usr/bin/python3",
+    "cpu": "x86_64",
+    "device_requested": "cuda",
+    "device": "cuda",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "Pillow": "13.0.0"
+    },
+    "initial_weights": {
+      "source": "random initialization from recorded seed",
+      "pretrained": false,
+      "weights_license": "not applicable: no weights downloaded"
+    },
+    "optimizer_updates": 0,
+    "network_training_budget_consumed": 0,
+    "limits": [
+      "No real samples or P12 performance measurement. Runtime context is recorded separately.",
+      "Candidate architecture and loss; final day-3 choices remain open.",
+      "Single batch timings without warmup are not training throughput estimates."
+    ],
+    "input_device": "cuda:0",
+    "logits_device": "cuda:0",
+    "model_device": "cuda:0",
+    "cuda": {
+      "name": "Tesla T4",
+      "total_memory_bytes": 15637086208,
+      "peak_allocated_bytes": 81480704,
+      "torch_cuda_version": "13.0"
+    },
+    "determinism": {
+      "algorithms": true,
+      "warn_only": true,
+      "cublas_workspace_config": ":4096:8",
+      "cudnn_benchmark": false,
+      "tf32": false
+    },
+    "manifest": "outputs/day1-notebook-20261214T102049Z-b8afa8ba/manifest.csv",
+    "manifest_sha256": "c8f06247c321fe4be1aeb47d4f9d49e075cbf0613d719d5a399601880d15ad81",
+    "fixture_files_sha256": {
+      "outputs/day1-notebook-20261214T102049Z-b8afa8ba/data/synthetic_00.png": "352e483982041a5f159250ee9a1f4995ed5548dd6ba5805e4d4c4edb7452b4ee",
+      "outputs/day1-notebook-20261214T102049Z-b8afa8ba/data/synthetic_00_target.png": "813221dac5b29c8be7f574b17e5072a0f395a875577d1f4047ef9d892873cc1e",
+      "outputs/day1-notebook-20261214T102049Z-b8afa8ba/data/synthetic_00_valid.png": "58718fc3f2eb86ffb0bf4d7909cc4d1255d4c21c27eb4364ca5d0c21f079e23b",
+      "outputs/day1-notebook-20261214T102049Z-b8afa8ba/data/synthetic_01.png": "2ed3b6c1c58cdbb91b7dbf9b8c94321220365691738676c43e558463b925c048",
+      "outputs/day1-notebook-20261214T102049Z-b8afa8ba/data/synthetic_01_target.png": "12ce2fe0f300787a654a370661b4cbfbca37fd5918d98ab9f4e54708d56e8ab8",
+      "outputs/day1-notebook-20261214T102049Z-b8afa8ba/data/synthetic_01_valid.png": "8686a358977c5188c502a0a2da12e58152fbc862ff81b89e67114990be47f2e7",
+      "outputs/day1-notebook-20261214T102049Z-b8afa8ba/data/synthetic_02.png": "37f4f26e2a992d509d7c3487ab975adeba34c0ace7f622b0e5e60a817add5252",
+      "outputs/day1-notebook-20261214T102049Z-b8afa8ba/data/synthetic_02_target.png": "c76d7061a9ed940832c7db7ab06243c7803cae73e630b10ab7902c69b6bc5d01",
+      "outputs/day1-notebook-20261214T102049Z-b8afa8ba/data/synthetic_02_valid.png": "21771132194e2dcd7f6cf70e43482d40d7030995f69b89eee29ca94430894f57"
+    },
+    "source_sha256": {
+      "scripts/check_synthetic.py": "8b1e86bf2f4f722b0377c8ea8c91149c60b190168ba097bdc41dec7ed1a05593",
+      "src/seaclear/__init__.py": "73ee898cbde74f4b3a53ac6f6db713666ee13e7d9fa7b76b238c88c338d0fac0",
+      "src/seaclear/model.py": "e3b28ec3da3c07f43b2028cbeb79b8c1d9d853d09eeab6d577dda7864646d667",
+      "src/seaclear/synthetic.py": "096159375cf72c506ca1218b8ce31567a0fda7210656d86d880fb2985076f7c0"
+    },
+    "sample_ids": [
+      "synthetic_00",
+      "synthetic_01",
+      "synthetic_02"
+    ],
+    "image_shape": [
+      3,
+      3,
+      256,
+      256
+    ],
+    "target_shape": [
+      3,
+      256,
+      256
+    ],
+    "logits_shape": [
+      3,
+      2,
+      256,
+      256
+    ],
+    "probability_shape": [
+      3,
+      256,
+      256
+    ],
+    "geometry": [
+      {
+        "sample_id": "synthetic_00",
+        "original_hw": [
+          96,
+          160
+        ],
+        "resized_hw": [
+          154,
+          256
+        ],
+        "padding_ltrb": [
+          0,
+          51,
+          0,
+          51
+        ],
+        "valid_pixels": 39424
+      },
+      {
+        "sample_id": "synthetic_01",
+        "original_hw": [
+          144,
+          96
+        ],
+        "resized_hw": [
+          256,
+          171
+        ],
+        "padding_ltrb": [
+          42,
+          0,
+          43,
+          0
+        ],
+        "valid_pixels": 43776
+      },
+      {
+        "sample_id": "synthetic_02",
+        "original_hw": [
+          128,
+          192
+        ],
+        "resized_hw": [
+          171,
+          256
+        ],
+        "padding_ltrb": [
+          0,
+          42,
+          0,
+          43
+        ],
+        "valid_pixels": 29241
+      }
+    ],
+    "probability_range": [
+      0.49254587292671204,
+      0.5135080218315125
+    ],
+    "loss": {
+      "total": 1.4349291324615479,
+      "ce": 0.6907065510749817,
+      "dice": 0.7442226409912109
+    },
+    "loss_checks": {
+      "manual_ce": 0.6931471824645996,
+      "manual_dice_loss": 0.4999997615814209,
+      "empty_foreground_loss": 1.6931462287902832,
+      "ignored_loss_invariant": true,
+      "ignored_gradient_zero": true,
+      "all_ignored_rejected": true
+    },
+    "decoder_gradients_finite_nonzero": true,
+    "encoder_frozen": true,
+    "padding_excluded": true,
+    "parameters": 2121186,
+    "trainable_parameters": 1194178,
+    "timings_seconds": {
+      "fixture_and_load": 0.17853292899997086,
+      "build_model": 0.40724842099996295,
+      "forward_single_batch_no_warmup": 0.5547415369999271,
+      "loss_and_backward": 0.3028155560000414
+    }
+  },
+  "session": {
+    "run_id": "day1-notebook-20261214T102049Z-b8afa8ba",
+    "responsible": "Daniel Spedicato",
+    "runtime": "colab",
+    "timestamp_utc": "2026-12-14T10:20:54.713388+00:00",
+    "commit": "69521fc6347bcd4b1b068d92fdff8e89c37299e6",
+    "device_requested": "auto",
+    "working_tree_dirty": false,
+    "storage_kind": "google_drive",
+    "status": "COLAB_SYNTHETIC_PASSED",
+    "commands": [
+      {
+        "stage": "environment",
+        "arguments": [
+          "/usr/bin/python3",
+          "/content/seaclear/scripts/check_environment.py",
+          "--output",
+          "/content/seaclear/outputs/day1-notebook-20261214T102049Z-b8afa8ba/environment.json"
+        ],
+        "returncode": 0
+      },
+      {
+        "stage": "synthetic",
+        "arguments": [
+          "/usr/bin/python3",
+          "/content/seaclear/scripts/check_synthetic.py",
+          "--config",
+          "/content/seaclear/outputs/day1-notebook-20261214T102049Z-b8afa8ba/effective_config.json",
+          "--responsible",
+          "Daniel Spedicato",
+          "--report",
+          "/content/seaclear/outputs/day1-notebook-20261214T102049Z-b8afa8ba/synthetic.json"
+        ],
+        "returncode": 0
+      }
+    ],
+    "optimizer_updates": 0,
+    "network_training_budget_consumed": 0,
+    "source_sha256": {
+      "scripts/check_environment.py": "d2f2114e090dc025d44fc45e09e9405439bc00e9d98d09cbf0f88b4070dc2f6f",
+      "scripts/check_synthetic.py": "8b1e86bf2f4f722b0377c8ea8c91149c60b190168ba097bdc41dec7ed1a05593",
+      "src/seaclear/__init__.py": "73ee898cbde74f4b3a53ac6f6db713666ee13e7d9fa7b76b238c88c338d0fac0",
+      "src/seaclear/model.py": "e3b28ec3da3c07f43b2028cbeb79b8c1d9d853d09eeab6d577dda7864646d667",
+      "src/seaclear/synthetic.py": "096159375cf72c506ca1218b8ce31567a0fda7210656d86d880fb2985076f7c0",
+      "configs/smoke_synthetic.json": "0d544bb2df2b786bb387abc0f6c586094b969a9a338a940663dd56380ad5e1e4",
+      "notebooks/seaclear_colab.ipynb": "d4e3db5b631283638fe3681d6972133324714bcb21085a94faf1fca254173c0a"
+    },
+    "device_selected": "cuda",
+    "environment_has_notes": false,
+    "environment_status": "READY_FOR_SYNTHETIC_CHECK"
+  },
+  "installation": {
+    "report_in_archive": "install-jedi.json",
+    "packages": [
+      {
+        "name": "jedi",
+        "version": "0.20.2",
+        "download_url": "https://files.pythonhosted.org/packages/23/e3/9128c281649c71379718df4f3bf56ab9963a328a51ced875182047fb3e92/jedi-0.20.2-py2.py3-none-any.whl",
+        "sha256": "cd9f187fc3e25f7ebe0f512b436369db1f9d8b7c242a0b23159a7c0fd012fb1b"
+      }
+    ]
+  },
+  "archive_verification": {
+    "sha256": "ab9a88838a0c96e5583078e60e6cfe46cfb24a12aa0de0732456ac4e1f22c844",
+    "crc_ok": true,
+    "receipt_file_hashes_verified": 24,
+    "snapshot_files_matching_git_commit": {
+      "scripts/check_environment.py": true,
+      "scripts/check_synthetic.py": true,
+      "src/seaclear/__init__.py": true,
+      "src/seaclear/model.py": true,
+      "src/seaclear/synthetic.py": true,
+      "configs/smoke_synthetic.json": true,
+      "notebooks/seaclear_colab.ipynb": true
+    },
+    "config_and_manifest_hashes_verified": true,
+    "fixture_hashes_verified": true
+  },
+  "synthetic_log_warning_excerpt": [],
+  "requirements_update": {
+    "file": "requirements-colab.txt",
+    "sha256": "bea781713ca2be8208bb0c8e1d32720f25e539710742d39badd2cea5e5298391",
+    "jedi": "==0.20.2",
+    "pip_dry_run_ok": true,
+    "environment_modified": false,
+    "validation_report": "outputs/verifiche/requirements-colab-pinned-resolution.json"
+  },
+  "previous_run_summary": {
+    "evidence_source": "Colab outputs pasted by Daniel in the conversation",
+    "run_id": "day1-notebook-20261214T101528Z-02d94897",
+    "environment_timestamp_utc": "2026-12-14T10:15:50.181022+00:00",
+    "status": "COLAB_SYNTHETIC_PASSED_WITH_ENVIRONMENT_NOTES",
+    "pip_check": {
+      "returncode": 1,
+      "output": "ipython 7.34.0 requires jedi, which is not installed."
+    },
+    "archive_name": "day1-notebook-20261214T101528Z-02d94897.zip",
+    "archive_sha256": "dd9afe4ac5522a80c5fa1f250eba61012ac0edba944bc18380f92bdbce825f78",
+    "original_archive_imported_locally": false
+  }
+}

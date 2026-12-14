@@ -84,7 +84,15 @@ si rigenerano senza trasferimenti separati.
    nel servizio e il salvataggio delle evidenze.
 
 Il notebook richiama gli stessi script usati in locale; non installa dipendenze
-automaticamente e non applica il file Windows CPU al runtime. Se gli import
+del profilo Windows CPU. La cella C03b installa le sole integrazioni dichiarate in
+[requirements-colab.txt](../requirements-colab.txt), attualmente `jedi==0.20.2`,
+conservando PyTorch/torchvision preinstallati. Salva `runtime-install.json` e il
+log dell'installazione; C04 registra anche le versioni di IPython, Jedi e Parso
+nel campo `runtime_utilities`. La versione di Jedi è fissata in base al rapporto
+originale della seconda prova Colab; le dipendenze indirette effettive vengono
+registrate con ciascuna sessione.
+Il file Colab non va installato nella `.venv` CPU per queste prove.
+Se gli import
 falliscono, esaminare `environment.log`; installare solo le utilità mancanti in
 una cella dedicata, conservando la coppia PyTorch/torchvision del runtime. Conflitti
 preesistenti di `pip check` vengono conservati e segnalati separatamente: prima

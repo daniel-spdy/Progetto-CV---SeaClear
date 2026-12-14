@@ -51,7 +51,7 @@ Spuntate una voce con `- [x]` quando il compito ? completato e la sua evidenza ?
 
 - [x] Preparare l'ambiente locale.
 - [x] Provare lettura, passaggio nel modello e loss su un batch sintetico.
-- [ ] Aprire Colab e registrare il dispositivo effettivamente assegnato.
+- [x] Aprire Colab e registrare il dispositivo effettivamente assegnato.
 
 **Verifica congiunta della giornata**
 
@@ -62,11 +62,18 @@ documentati nel [registro delle prove e dei risultati](registro-esperimenti.md),
 con commit, configurazioni, risultati, limiti e istruzioni di verifica.
 Rapporti: [ambiente](evidenze/giorno-01-ambiente-venv.json) e
 [batch sintetico](evidenze/giorno-01-batch-sintetico.json).
-Colab e revisione congiunta del contratto restano aperti. Notebook Colab
-preparato e verificato nel solo percorso locale; evidenza:
+Notebook Colab preparato e verificato anche nel percorso locale; evidenza:
 [verifica locale del notebook](evidenze/giorno-01-notebook-colab-locale.json).
 Istruzioni in [guida di avvio](guida-avvio.md#google-colab-ambiente-e-prova-sintetica).
-La voce Colab resta non spuntata fino all'esecuzione effettiva nel servizio.
+Esecuzione reale Colab del 2026-12-14 documentata dagli output forniti da Daniel:
+[Tesla T4, seconda prova senza note ambiente](evidenze/giorno-01-colab-daniel-t4.json).
+Nota ambiente `jedi` risolta nel nuovo controllo; prima prova conservata nello
+storico del registro. ZIP originale acquisito in `outputs/colab/`, verificato per
+SHA-256 e hash interni; rapporti originali importati nell'evidenza della seconda
+prova. Revisione congiunta del contratto e accesso di Emilio da verificare.
+Dipendenze integrative dichiarate in `requirements-colab.txt`; notebook aggiornato
+con cella C03b e registrazione delle versioni. Verifica locale della modifica:
+[dipendenze Colab](evidenze/giorno-01-dipendenze-colab-locale.json).
 
 ### Giorno 2
 

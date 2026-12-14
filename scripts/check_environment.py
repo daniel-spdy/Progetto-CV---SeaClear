@@ -42,9 +42,16 @@ def main():
             "output": (pip_check.stdout + pip_check.stderr).strip(),
         },
         "packages": {},
+        "runtime_utilities": {},
         "device_check": {},
         "scope": "Dependency imports and tensor allocation only; no model or training.",
     }
+    # Optional locally; recorded to reproduce additions to the Colab runtime.
+    for package in ("ipython", "jedi", "parso"):
+        try:
+            report["runtime_utilities"][package] = metadata.version(package)
+        except metadata.PackageNotFoundError:
+            report["runtime_utilities"][package] = None
     for package, module in (
         ("numpy", "numpy"),
         ("Pillow", "PIL"),

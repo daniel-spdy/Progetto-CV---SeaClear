@@ -1,0 +1,43 @@
+{
+  "kind": "local_notebook_validation",
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-14T10:32:05.209932+00:00",
+  "commit_base": "69521fc6347bcd4b1b068d92fdff8e89c37299e6",
+  "notebook_sha256": "0b99d2fe0ecb31b6f45f840943b46f297495da483cc55f058715a45f0b933dfb",
+  "colab_execution_verified": false,
+  "cuda_execution_verified": false,
+  "limits": "Local CPU, local persistence and cell syntax only; no Colab/Drive execution.",
+  "compiled_cells": 8,
+  "executed_cells": 8,
+  "session": "outputs/day1-notebook-20261214T103205Z-769f797d/session.json",
+  "device": "cpu",
+  "loss_difference_from_day1": {
+    "total": 0.0,
+    "ce": 0.0,
+    "dice": 0.0
+  },
+  "local_persistence_hashes_verified": 24,
+  "local_reread_passed": true,
+  "archive_sha256": "75f50fb511d6d726a7e5762f9f5f9068d25f897f8ee2654a036eb90b5f2d6626",
+  "cuda_unavailable_request": "passed_no_silent_cpu_fallback",
+  "source_sha256": {
+    "scripts/check_environment.py": "768c3aaedbfe7c96fd3c8902cfde7143faaea093cf39d4a9267b0f88cff29e5d",
+    "scripts/check_synthetic.py": "8b1e86bf2f4f722b0377c8ea8c91149c60b190168ba097bdc41dec7ed1a05593",
+    "src/seaclear/__init__.py": "73ee898cbde74f4b3a53ac6f6db713666ee13e7d9fa7b76b238c88c338d0fac0",
+    "src/seaclear/model.py": "e3b28ec3da3c07f43b2028cbeb79b8c1d9d853d09eeab6d577dda7864646d667",
+    "src/seaclear/synthetic.py": "096159375cf72c506ca1218b8ce31567a0fda7210656d86d880fb2985076f7c0",
+    "configs/smoke_synthetic.json": "0d544bb2df2b786bb387abc0f6c586094b969a9a338a940663dd56380ad5e1e4",
+    "requirements-colab.txt": "bea781713ca2be8208bb0c8e1d32720f25e539710742d39badd2cea5e5298391",
+    "notebooks/seaclear_colab.ipynb": "0b99d2fe0ecb31b6f45f840943b46f297495da483cc55f058715a45f0b933dfb"
+  },
+  "log": "outputs/verifiche/notebook-colab-locale.log",
+  "requirements_colab_sha256": "bea781713ca2be8208bb0c8e1d32720f25e539710742d39badd2cea5e5298391",
+  "requirements_dry_run": {
+    "environment_modified": false,
+    "resolved_packages": {
+      "jedi": "0.20.2",
+      "parso": "0.8.8"
+    },
+    "report": "outputs/verifiche/requirements-colab-pinned-resolution.json"
+  }
+}

@@ -143,7 +143,7 @@ rapporto e comando; i campioni si rigenerano senza trasferimenti separati.
 
 **Responsabile:** Daniel Spedicato. **Obiettivo:** predisporre l'esecuzione della
 stessa prova sul runtime assegnato, con configurazione, log e salvataggio
-persistente. **Stato Colab: da eseguire nel servizio.**
+persistente. **Questa voce riguarda la verifica locale; l'esecuzione Colab è registrata sotto.**
 
 - Commit di base: `2d6f707592ad7bffd5aa65809c7897e94db156e3`; incremento nella copia
   di lavoro, da committare e pubblicare prima della prova Colab.
@@ -191,3 +191,83 @@ pubblicato di questo incremento in `CODE_REF`. Conservare l'intera cartella dell
 sessione o lo ZIP in uno spazio accessibile a entrambi. Aggiungere una nuova voce
 con i risultati reali del runtime e i relativi rapporti; non sostituire questa
 evidenza locale con un'esecuzione attribuita a Colab.
+
+## 2026-12-14 — Verifica Colab su Tesla T4 e archivio acquisito
+
+**Responsabile:** Daniel Spedicato. **Esito corrente:** `COLAB_SYNTHETIC_PASSED`.
+Evidenza unica: [giorno-01-colab-daniel-t4.json](evidenze/giorno-01-colab-daniel-t4.json),
+con rapporti originali di ambiente, sessione e prova sintetica, installazione di
+Jedi e verifiche d'integrità dell'archivio. I risultati riguardano il controllo
+tecnico sintetico, non le prestazioni P12.
+
+- Commit eseguito: `69521fc6347bcd4b1b068d92fdff8e89c37299e6`.
+- Sessione: `day1-notebook-20261214T102049Z-b8afa8ba`.
+- Ambiente: Python 3.13.18, PyTorch 2.14.1+cu130, torchvision 0.29.1+cu130,
+  NumPy 2.4.6, Pillow 13.0.0, pip 26.2.2. Coppia del runtime mantenuta.
+- Tesla T4, 15.637.086.208 byte di memoria totale; modello, input e output su
+  `cuda:0`. Controllo ambiente e prova sintetica con codice di uscita 0;
+  `pip check`: `No broken requirements found.`
+
+| Quantità | Valore osservato |
+|---|---:|
+| Logits | `[3,2,256,256]` |
+| Cross-Entropy | 0,6907065510749817 |
+| Dice loss | 0,7442226409912109 |
+| Loss totale | 1,4349291324615479 |
+| Forward del singolo batch | 0,554742 s |
+| Loss e backward | 0,302816 s |
+| Picco di memoria allocata PyTorch | 81.480.704 byte |
+
+Passano i controlli manuali CE/Dice, target vuoto, pixel ignorati, gradienti,
+padding ed encoder congelato. La differenza CE rispetto alla CPU locale è circa
+`1,19e-7`; Dice e totale coincidono. Tempi sincronizzati ma senza warmup: non sono
+stime di throughput o costo del training reale. Configurazione GPU con
+`warn_only=True`; nel log acquisito non risultano righe di avviso.
+
+**Problema incontrato e risolto:** la prima sessione
+`day1-notebook-20261214T101528Z-02d94897` aveva superato la prova sintetica ma
+segnalava `ipython 7.34.0 requires jedi, which is not installed.` Il riepilogo di
+questa prova, ricevuto tramite output incollati, è conservato nella stessa
+evidenza. L'installazione mirata di **Jedi 0.20.2**, attestata da
+`install-jedi.json`, ha risolto il controllo ambiente nella seconda sessione.
+URL e SHA-256 del wheel sono conservati. Parso era già presente: la sua versione
+non è attestata dal rapporto di installazione di quella sessione.
+
+**Archivio e integrità:**
+`outputs/colab/day1-notebook-20261214T102049Z-b8afa8ba.zip` (155.773 byte),
+SHA-256 `ab9a88838a0c96e5583078e60e6cfe46cfb24a12aa0de0732456ac4e1f22c844`,
+coincidente con quello prodotto da Colab. Verificati CRC dello ZIP, hash dei 24
+file della ricevuta, configurazione, manifest e nove PNG. I sette file dello
+snapshot coincidono con il commit eseguito. Manifest SHA-256:
+`c8f06247c321fe4be1aeb47d4f9d49e075cbf0613d719d5a399601880d15ad81`.
+La copia Drive è in
+`/content/drive/MyDrive/SeaClear/outputs/day1-notebook-20261214T102049Z-b8afa8ba`;
+ZIP, log e snapshot rigenerabili restano esclusi da Git.
+
+**Stato:** completate le tre attività individuali del giorno 1; nessun
+aggiornamento dei pesi o consumo del budget di training. Accesso di Emilio,
+verifica congiunta del contratto e rilettura dopo riavvio restano da attestare.
+La verifica dello ZIP non è una nuova esecuzione CUDA né una ripresa del training.
+
+## 2026-12-14 — Dipendenze Colab riproducibili
+
+**Responsabile:** Daniel Spedicato. [requirements-colab.txt](../requirements-colab.txt)
+fissa `jedi==0.20.2`, versione verificata nell'archivio. La cella C03b installa
+le integrazioni solo in Colab, salva rapporto pip e log e include i requirements
+nello snapshot. Il controllo ambiente registra IPython, Jedi e Parso in
+`runtime_utilities`, senza renderli obbligatori nel profilo CPU locale.
+PyTorch/torchvision del runtime rimangono invariati.
+
+**Verifica locale del notebook aggiornato:** otto celle eseguite su CPU, loss
+coincidente con il riferimento, copia e rilettura dei file verificate.
+Evidenza: [giorno-01-dipendenze-colab-locale.json](evidenze/giorno-01-dipendenze-colab-locale.json).
+Risoluzione pip del file fissato controllata con `--dry-run`, senza installazioni
+nella `.venv`. Le versioni del dry-run locale non attestano le dipendenze
+indirette della sessione Colab precedente.
+
+Ripetizione dalla `.venv`: `python scripts/check_colab_notebook.py`;
+per il solo controllo delle dipendenze:
+`python -m pip install --dry-run -r requirements-colab.txt`.
+La nuova cella di installazione va eseguita nel servizio dopo commit e push;
+le prove GPU qui registrate riguardano il commit `69521fc...`, precedente a questa
+aggiunta. Istruzioni complete nella [guida](guida-avvio.md).
