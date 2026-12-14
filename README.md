@@ -5,5 +5,4 @@
 - [Piano operativo per Emilio e Daniel](Documenti/piano-operativo.md)
 - [Protocollo sperimentale e scelta CPU o Colab](Documenti/protocollo-sperimentale.md)
 - [Struttura tecnica e riproducibilità](Documenti/struttura-e-riproducibilita.md)
-- [Specifica scientifica del progetto](SeaClear.md)
-
+- [Specifica scientifica del progetto](Documenti/SeaClear.md)
