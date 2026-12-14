@@ -1,0 +1,16 @@
+{
+  "run_id": "day1-synthetic-cpu",
+  "seed": 42,
+  "device": "cpu",
+  "torch_threads": 2,
+  "input_size": 256,
+  "batch_size": 3,
+  "mean": [0.485, 0.456, 0.406],
+  "std": [0.229, 0.224, 0.225],
+  "model": "unet_mobilenet_v3_small",
+  "encoder_weights": null,
+  "freeze_encoder": true,
+  "dice_weight": 1.0,
+  "dice_smooth": 0.000001,
+  "artifact_root": "outputs/day1-synthetic-cpu"
+}

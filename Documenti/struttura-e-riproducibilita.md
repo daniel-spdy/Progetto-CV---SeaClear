@@ -5,15 +5,19 @@ Questa è una struttura da adottare man mano che i moduli servono. Partite da un
 ## Struttura proposta
 
 ```text
-README.md                       # istruzioni di avvio e indice
+README.md                       # presentazione e indice dei documenti
 Documenti/                      # piano, protocollo, decisioni e scheda dati
+  guida-avvio.md                # istruzioni di setup e verifica
+  registro-esperimenti.md        # risultati, esiti e limiti delle prove
   evidenze/                     # rapporti verificati collegati alle checklist
 requirements-cpu.txt            # dipendenze fissate per Windows CPU
 scripts/
   check_environment.py          # verifica ripetibile dell'ambiente
+  check_synthetic.py            # prova giorno 1 senza aggiornamenti dei pesi
 configs/                        # profilo, mapping, configurazioni delle corse
 manifests/                      # CSV selezionati e relative impronte
 src/seaclear/
+  synthetic.py                  # fixture e lettore solo sintetici di Daniel
   data.py                       # lettura manifest e annotazioni, maschere
   enhancement.py                # White Balance e CLAHE
   model.py                      # segmentatore e loss
@@ -46,6 +50,12 @@ Per Colab, confezionate il materiale con `manifest.csv` e `data/` alla radice de
 Prima delle corse complete, misurate lo spazio occupato da immagini, maschere, predizioni e checkpoint su un piccolo lotto. Una sola mappa `float32` per ciascuna di 500 immagini a 1920 × 1080 occupa circa 3,9 GiB. La stessa quantità di mappe a 512 × 512 occupa circa 0,49 GiB. Riproiettate un'immagine per volta durante il calcolo delle metriche e salvate a piena risoluzione gli overlay della galleria. Per i metodi C, confrontate entropia e disaccordo nella stessa geometria di valutazione e fissate la sequenza di riproiezione, fusione e calcolo dell'incertezza nel protocollo.
 
 ## Informazioni da salvare con ogni corsa
+
+Registrare gli esiti nel [registro delle prove e dei risultati](registro-esperimenti.md),
+collegando i rapporti in `evidenze/` e gli artefatti della corsa. Il README mantiene
+solo presentazione e indice; le istruzioni sono nella [guida di avvio](guida-avvio.md).
+Le checklist del piano rimandano alle
+evidenze senza duplicare i risultati.
 
 - ID univoco, domanda sperimentale, responsabile, commit del codice, configurazione effettiva, seed, profilo, percorso al manifest e SHA-256.
 - Versioni Python e dipendenze, dispositivo realmente usato, memoria, durata, fonte e licenza dei pesi iniziali. In Colab conservate anche le informazioni sul runtime e la versione della coppia PyTorch/torchvision.

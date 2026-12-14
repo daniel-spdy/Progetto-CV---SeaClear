@@ -1,0 +1,186 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-14T09:45:37.288034+00:00",
+  "responsible": "Daniel Spedicato",
+  "kind": "synthetic_technical_check",
+  "commit_base": "19a5172d19acfafdf040bd0449bc2213ad842ec7",
+  "working_tree_dirty": true,
+  "config": {
+    "run_id": "day1-synthetic-cpu",
+    "seed": 42,
+    "device": "cpu",
+    "torch_threads": 2,
+    "input_size": 256,
+    "batch_size": 3,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "model": "unet_mobilenet_v3_small",
+    "encoder_weights": null,
+    "freeze_encoder": true,
+    "dice_weight": 1.0,
+    "dice_smooth": 1e-06,
+    "artifact_root": "outputs/day1-synthetic-cpu"
+  },
+  "config_sha256": "0d544bb2df2b786bb387abc0f6c586094b969a9a338a940663dd56380ad5e1e4",
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "executable": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+  "cpu": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+  "device": "cpu",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0"
+  },
+  "initial_weights": {
+    "source": "random initialization from recorded seed",
+    "pretrained": false,
+    "weights_license": "not applicable: no weights downloaded"
+  },
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "limits": [
+    "No real samples, no P12 performance measurement, no Colab verification.",
+    "Candidate architecture and loss; final day-3 choices remain open.",
+    "Single CPU batch timings without warmup are not training throughput estimates."
+  ],
+  "manifest": "outputs/day1-synthetic-cpu/manifest.csv",
+  "manifest_sha256": "c8f06247c321fe4be1aeb47d4f9d49e075cbf0613d719d5a399601880d15ad81",
+  "fixture_files_sha256": {
+    "outputs/day1-synthetic-cpu/data/synthetic_00.png": "f9dc248b39d237e51774d9f28028d58d79a60db4b65fcaf707c331571b15899e",
+    "outputs/day1-synthetic-cpu/data/synthetic_00_target.png": "33a802a5fc853537a91bfa2594671f74f35543ad33f1a1d235583164f78b0a1f",
+    "outputs/day1-synthetic-cpu/data/synthetic_00_valid.png": "f6addcc4394d973a18999f73ea3d1226aad35d8e1d012583c548f7cb37144e30",
+    "outputs/day1-synthetic-cpu/data/synthetic_01.png": "16a2631cd92183f3799969d1628f0993c56e446aeb0e7718c088275112f5a6f5",
+    "outputs/day1-synthetic-cpu/data/synthetic_01_target.png": "9bcd2b6e3b7955b67bd68dcf9d93ce5fc892818a061f01fe18715143752607ab",
+    "outputs/day1-synthetic-cpu/data/synthetic_01_valid.png": "89979d69e3f9090229aa20b4264010d2fcc46a697fe061c517a7b8061b7de5d9",
+    "outputs/day1-synthetic-cpu/data/synthetic_02.png": "76accd72c1b661f1acc2e26a2af35151601bfb3688afffe6c28541a190cf330d",
+    "outputs/day1-synthetic-cpu/data/synthetic_02_target.png": "66f5adb2ce12b7c070130fb84d0db38c56aa06f110f2ca0b8ce0603213c16932",
+    "outputs/day1-synthetic-cpu/data/synthetic_02_valid.png": "c5d63346c1f1e0fa3bcb829dd949b6ca04fe33eaff87c6e91a1ab2d120ccde91"
+  },
+  "source_sha256": {
+    "scripts/check_synthetic.py": "598138139cd98b0f87bde4447e3bb2aa5d058be99fc671f1fc1b496759b94067",
+    "src/seaclear/__init__.py": "73ee898cbde74f4b3a53ac6f6db713666ee13e7d9fa7b76b238c88c338d0fac0",
+    "src/seaclear/model.py": "e3b28ec3da3c07f43b2028cbeb79b8c1d9d853d09eeab6d577dda7864646d667",
+    "src/seaclear/synthetic.py": "096159375cf72c506ca1218b8ce31567a0fda7210656d86d880fb2985076f7c0"
+  },
+  "sample_ids": [
+    "synthetic_00",
+    "synthetic_01",
+    "synthetic_02"
+  ],
+  "image_shape": [
+    3,
+    3,
+    256,
+    256
+  ],
+  "target_shape": [
+    3,
+    256,
+    256
+  ],
+  "logits_shape": [
+    3,
+    2,
+    256,
+    256
+  ],
+  "probability_shape": [
+    3,
+    256,
+    256
+  ],
+  "geometry": [
+    {
+      "sample_id": "synthetic_00",
+      "original_hw": [
+        96,
+        160
+      ],
+      "resized_hw": [
+        154,
+        256
+      ],
+      "padding_ltrb": [
+        0,
+        51,
+        0,
+        51
+      ],
+      "valid_pixels": 39424
+    },
+    {
+      "sample_id": "synthetic_01",
+      "original_hw": [
+        144,
+        96
+      ],
+      "resized_hw": [
+        256,
+        171
+      ],
+      "padding_ltrb": [
+        42,
+        0,
+        43,
+        0
+      ],
+      "valid_pixels": 43776
+    },
+    {
+      "sample_id": "synthetic_02",
+      "original_hw": [
+        128,
+        192
+      ],
+      "resized_hw": [
+        171,
+        256
+      ],
+      "padding_ltrb": [
+        0,
+        42,
+        0,
+        43
+      ],
+      "valid_pixels": 29241
+    }
+  ],
+  "probability_range": [
+    0.49254587292671204,
+    0.5135080218315125
+  ],
+  "loss": {
+    "total": 1.4349291324615479,
+    "ce": 0.6907064318656921,
+    "dice": 0.7442226409912109
+  },
+  "loss_checks": {
+    "manual_ce": 0.6931471824645996,
+    "manual_dice_loss": 0.4999997615814209,
+    "empty_foreground_loss": 1.6931462287902832,
+    "ignored_loss_invariant": true,
+    "ignored_gradient_zero": true,
+    "all_ignored_rejected": true
+  },
+  "decoder_gradients_finite_nonzero": true,
+  "encoder_frozen": true,
+  "padding_excluded": true,
+  "parameters": 2121186,
+  "trainable_parameters": 1194178,
+  "timings_seconds": {
+    "fixture_and_load": 0.08802700001979247,
+    "build_model": 0.07645829999819398,
+    "forward_single_batch_no_warmup": 0.17933679997804575,
+    "loss_and_backward": 0.20964939999976195
+  }
+}

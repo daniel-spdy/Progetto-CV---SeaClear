@@ -23,3 +23,6 @@ Seaclear Marine Debris Dataset/*
 .venv/
 __pycache__/
 *.py[cod]
+
+# Artefatti rigenerabili delle prove e delle corse
+/outputs/
