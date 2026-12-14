@@ -1,0 +1,299 @@
+{
+  "sources": {
+    "piechart.py": {
+      "url": "https://raw.githubusercontent.com/adjuras/seaclear-dataset/0e15f22ebc651a59322d8de0a0c27a2c3f9a12f9/visualization/piechart.py",
+      "sha256": "23e68fa7484dfc2beb3f7720fa7e498b9503cd8f40a418c0b6e3341e4ff65c50"
+    },
+    "domains.json": {
+      "url": "https://raw.githubusercontent.com/adjuras/seaclear-dataset/0e15f22ebc651a59322d8de0a0c27a2c3f9a12f9/visualization/data/domain_labels_site_sensor_fix.json",
+      "sha256": "461e4b5e9b3f1460383bc87db362a24cf70db102a9db0e4046ac774d5637348d"
+    },
+    "visualize_annotations.py": {
+      "url": "https://raw.githubusercontent.com/adjuras/seaclear-dataset/0e15f22ebc651a59322d8de0a0c27a2c3f9a12f9/visualization/visualize_annotations.py",
+      "sha256": "0177bb2b377f816d8c0f0a9a27fbf8384193806ef23b3f26af9f3b893be596c2"
+    }
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "can_metal",
+      "supercategory": "can_metal",
+      "official_material_group": "metal",
+      "p12_group": "debris"
+    },
+    {
+      "id": 2,
+      "name": "tarp_plastic",
+      "supercategory": "tarp_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 3,
+      "name": "container_plastic",
+      "supercategory": "container_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 4,
+      "name": "bottle_plastic",
+      "supercategory": "bottle_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 5,
+      "name": "tube_cement",
+      "supercategory": "tube_cement",
+      "official_material_group": "other_debris",
+      "p12_group": "debris"
+    },
+    {
+      "id": 6,
+      "name": "plant",
+      "supercategory": "plant",
+      "official_material_group": "plant",
+      "p12_group": "bio"
+    },
+    {
+      "id": 7,
+      "name": "container_middle_size_metal",
+      "supercategory": "container_middle_size_metal",
+      "official_material_group": "metal",
+      "p12_group": "debris"
+    },
+    {
+      "id": 8,
+      "name": "animal_etc",
+      "supercategory": "animal_etc",
+      "official_material_group": "animal",
+      "p12_group": "bio"
+    },
+    {
+      "id": 9,
+      "name": "animal_sponge",
+      "supercategory": "animal_sponge",
+      "official_material_group": "animal",
+      "p12_group": "bio"
+    },
+    {
+      "id": 10,
+      "name": "bottle_glass",
+      "supercategory": "bottle_glass",
+      "official_material_group": "glass",
+      "p12_group": "debris"
+    },
+    {
+      "id": 11,
+      "name": "wreckage_metal",
+      "supercategory": "wreckage_metal",
+      "official_material_group": "metal",
+      "p12_group": "debris"
+    },
+    {
+      "id": 12,
+      "name": "unknown_instance",
+      "supercategory": "unknown_instance",
+      "official_material_group": "other_debris",
+      "p12_group": "debris"
+    },
+    {
+      "id": 13,
+      "name": "pipe_plastic",
+      "supercategory": "pipe_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 14,
+      "name": "net_plastic",
+      "supercategory": "net_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 15,
+      "name": "animal_shells",
+      "supercategory": "animal_shells",
+      "official_material_group": "animal",
+      "p12_group": "bio"
+    },
+    {
+      "id": 16,
+      "name": "rope_fiber",
+      "supercategory": "rope_fiber",
+      "official_material_group": "fiber",
+      "p12_group": "debris"
+    },
+    {
+      "id": 17,
+      "name": "animal_urchin",
+      "supercategory": "animal_urchin",
+      "official_material_group": "animal",
+      "p12_group": "bio"
+    },
+    {
+      "id": 18,
+      "name": "cup_plastic",
+      "supercategory": "cup_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 19,
+      "name": "brick_clay",
+      "supercategory": "brick_clay",
+      "official_material_group": "other_debris",
+      "p12_group": "debris"
+    },
+    {
+      "id": 20,
+      "name": "bag_plastic",
+      "supercategory": "bag_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 21,
+      "name": "sanitaries_plastic",
+      "supercategory": "sanitaries_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 22,
+      "name": "clothing_fiber",
+      "supercategory": "clothing_fiber",
+      "official_material_group": "fiber",
+      "p12_group": "debris"
+    },
+    {
+      "id": 23,
+      "name": "cup_ceramic",
+      "supercategory": "cup_ceramic",
+      "official_material_group": "other_debris",
+      "p12_group": "debris"
+    },
+    {
+      "id": 24,
+      "name": "boot_rubber",
+      "supercategory": "boot_rubber",
+      "official_material_group": "rubber",
+      "p12_group": "debris"
+    },
+    {
+      "id": 25,
+      "name": "tire_rubber",
+      "supercategory": "tire_rubber",
+      "official_material_group": "rubber",
+      "p12_group": "debris"
+    },
+    {
+      "id": 26,
+      "name": "jar_glass",
+      "supercategory": "jar_glass",
+      "official_material_group": "glass",
+      "p12_group": "debris"
+    },
+    {
+      "id": 27,
+      "name": "rov_cable",
+      "supercategory": "rov_cable",
+      "official_material_group": "robot",
+      "p12_group": "robot"
+    },
+    {
+      "id": 28,
+      "name": "rov_tortuga",
+      "supercategory": "rov_tortuga",
+      "official_material_group": "robot",
+      "p12_group": "robot"
+    },
+    {
+      "id": 29,
+      "name": "branch_wood",
+      "supercategory": "branch_wood",
+      "official_material_group": "other_debris",
+      "p12_group": "debris"
+    },
+    {
+      "id": 30,
+      "name": "furniture_wood",
+      "supercategory": "furniture_wood",
+      "official_material_group": "other_debris",
+      "p12_group": "debris"
+    },
+    {
+      "id": 31,
+      "name": "snack_wrapper_plastic",
+      "supercategory": "snack_wrapper_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 32,
+      "name": "lid_plastic",
+      "supercategory": "lid_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 33,
+      "name": "cardboard_paper",
+      "supercategory": "cardboard_paper",
+      "official_material_group": "other_debris",
+      "p12_group": "debris"
+    },
+    {
+      "id": 34,
+      "name": "rope_plastic",
+      "supercategory": "rope_plastic",
+      "official_material_group": "plastic",
+      "p12_group": "debris"
+    },
+    {
+      "id": 35,
+      "name": "cable_metal",
+      "supercategory": "cable_metal",
+      "official_material_group": "metal",
+      "p12_group": "debris"
+    },
+    {
+      "id": 36,
+      "name": "animal_fish",
+      "supercategory": "animal_fish",
+      "official_material_group": "animal",
+      "p12_group": "bio"
+    },
+    {
+      "id": 37,
+      "name": "snack_wrapper_paper",
+      "supercategory": "snack_wrapper_paper",
+      "official_material_group": "other_debris",
+      "p12_group": "debris"
+    },
+    {
+      "id": 38,
+      "name": "rov_vehicle_leg",
+      "supercategory": "rov_vehicle_leg",
+      "official_material_group": "robot",
+      "p12_group": "robot"
+    },
+    {
+      "id": 39,
+      "name": "rov_bluerov",
+      "supercategory": "rov_bluerov",
+      "official_material_group": "robot",
+      "p12_group": "robot"
+    },
+    {
+      "id": 40,
+      "name": "animal_starfish",
+      "supercategory": "animal_starfish",
+      "official_material_group": "animal",
+      "p12_group": "bio"
+    }
+  ],
+  "policy": "animal e plant -> bio; robot -> robot; materiali e other_debris -> debris"
+}

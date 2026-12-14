@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "reproduction_without_network": true,
+  "stable_artifacts": 14,
+  "image_open_calls": 727,
+  "test_image_open_calls": 0,
+  "archive_names_equal_coco_names": true,
+  "invalid_polygon_cases_rejected": true,
+  "script_sha256": "dd5f9b881285d14facfd31669cac054f28c2d67ebc550881d5e575d18ab8ac62"
+}

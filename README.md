@@ -8,3 +8,4 @@
 - [Specifica scientifica del progetto](Documenti/SeaClear.md)
 - [Registro delle prove e dei risultati](Documenti/evidenze/registro-esperimenti.md)
 - [Guida di avvio e verifica](Documenti/evidenze/guida-avvio.md)
+- [Giorno 1 di Emilio e contratto iniziale](Documenti/evidenze/emilio/giorno-01-dati-e-contratto.md)

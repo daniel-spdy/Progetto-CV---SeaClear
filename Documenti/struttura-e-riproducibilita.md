@@ -18,6 +18,7 @@ scripts/
   check_environment.py          # verifica ripetibile dell'ambiente
   check_synthetic.py            # prova giorno 1 senza aggiornamenti dei pesi
   check_colab_notebook.py       # verifica locale delle celle e della persistenza
+  audit_day1.py                 # inventario e anteprime annotate dello sviluppo
 configs/                        # profilo, mapping, configurazioni delle corse
 manifests/                      # CSV selezionati e relative impronte
 src/seaclear/
@@ -59,7 +60,14 @@ passaggi principali mentre vengono svolti e riportare esito e verifiche finali.
 | **Predizioni** | Una mappa di probabilità `debris` in `float32` tra 0 e 1 per immagine e metodo, per esempio un array `.npy` per campione. Salvare alla risoluzione del modello e registrare forma originale, resize e padding. Il valutatore rimuove il padding, riproietta le probabilità e applica la soglia nella geometria di valutazione. Allegare un indice con `sample_id`, metodo, split, checkpoint, soglia e percorsi. Per C conservare RAW e Enhanced e, quando previste, probabilità fusa, mappa dei pesi e incertezza. |
 | **Risultati** | CSV o JSON con ID della corsa, metodo, split, gruppo di aggregazione, conteggi, denominatori e metriche. Il valutatore collega predizioni e target con `sample_id` e verifica completezza, dimensioni e valori ammessi. Se un confronto usa un sottoinsieme, indicare gli ID o il criterio e i conteggi. |
 
-Per Colab, confezionate il materiale con `manifest.csv` e `data/` alla radice dello ZIP se usate l'importatore del notebook comune. Verificate i percorsi relativi dopo la copia. Usate un pacchetto di sviluppo con train e validation e un pacchetto di test separato da aprire nella fase finale. Registrate l'hash del manifest completo e la relazione con i due manifest di trasporto, mantenendo gli stessi ID. Riferimento: [avvio operativo del corso](../Progetti%20Computer%20Vision/Avvio_operativo.md).
+Per Colab, confezionate il materiale con `manifest.csv` e `data/` alla radice dello ZIP se usate l'importatore del notebook comune. Verificate i percorsi relativi dopo la copia. Usate un pacchetto di sviluppo con train e validation e un pacchetto di test separato da aprire nella fase finale. Registrate l'hash del manifest completo e la relazione con i due manifest di trasporto, mantenendo gli stessi ID. Riferimento: [avvio operativo del corso](Progetti%20Computer%20Vision/Avvio_operativo.md).
+
+La verifica tecnica del 14 dicembre 2026 dettaglia identità `seaclear_<ID COCO a
+cinque cifre>`, geometria e convenzioni dei tensori nel
+[contratto iniziale del giorno 1](evidenze/emilio/giorno-01-dati-e-contratto.md#contratto-iniziale-e-verifica-con-le-evidenze-di-daniel).
+L'inventario è distinto dal manifest pilota. Il gruppo iniziale è conservativo
+per sito; i candidati prefissi video sono documentati separatamente. La validità
+del fondo senza annotazioni e le sovrapposizioni vanno definite prima del pilota.
 
 Prima delle corse complete, misurate lo spazio occupato da immagini, maschere, predizioni e checkpoint su un piccolo lotto. Una sola mappa `float32` per ciascuna di 500 immagini a 1920 × 1080 occupa circa 3,9 GiB. La stessa quantità di mappe a 512 × 512 occupa circa 0,49 GiB. Riproiettate un'immagine per volta durante il calcolo delle metriche e salvate a piena risoluzione gli overlay della galleria. Per i metodi C, confrontate entropia e disaccordo nella stessa geometria di valutazione e fissate la sequenza di riproiezione, fusione e calcolo dell'incertezza nel protocollo.
 

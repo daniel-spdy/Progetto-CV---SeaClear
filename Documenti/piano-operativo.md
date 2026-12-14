@@ -2,7 +2,7 @@
 
 Piano per Emilio e Daniel, per 15 giornate lavorative a partire dal via del docente. Stima di **140 ore complessive di lavoro**, 65 pianificate e 5 di riserva a persona, nel perimetro di 120–160 ore proposto dal corso. I tempi delle macchine si stimano separatamente dopo la prima prova.
 
-Riferimenti: [specifica SeaClear](../SeaClear.md), [traccia P12](../Progetti%20Computer%20Vision/Catalogo_progetti_Computer_Vision.md#p12-segmentare-rifiuti-marini-senza-confonderli-con-organismi-e-robot), [protocollo comune](../Progetti%20Computer%20Vision/Catalogo_progetti_Computer_Vision.md#protocollo-comune-e-consegna), [proposta iniziale](../Proposta%20Iniziale%20del%20Progetto.pdf).
+Riferimenti: [specifica SeaClear](SeaClear.md), [traccia P12](Progetti%20Computer%20Vision/Catalogo_progetti_Computer_Vision.md#p12-segmentare-rifiuti-marini-senza-confonderli-con-organismi-e-robot), [protocollo comune](Progetti%20Computer%20Vision/Catalogo_progetti_Computer_Vision.md#protocollo-comune-e-consegna), [proposta iniziale](Proposta%20Iniziale%20del%20Progetto.pdf).
 
 ## Quando il progetto è completo
 
@@ -36,16 +36,16 @@ Per un passaggio di mano condividete il commit Git, il percorso degli artefatti 
 
 ## Ordine di lavoro per giornata
 
-Spuntate una voce con `- [x]` quando il compito ? completato e la sua evidenza ? salvata. Tutte le voci partono da `- [ ]`. Per un?attivit? condizionata che decidete di saltare, annotate ?non attivata? e il motivo accanto alla voce, lasciandola non spuntata. Alla fine di ogni giornata aggiungete i percorsi o i commit utili nelle evidenze.
+Spuntate una voce con `- [x]` quando il compito è completato e la sua evidenza è salvata. Tutte le voci partono da `- [ ]`. Per un'attività condizionata che decidete di saltare, annotate «non attivata» e il motivo accanto alla voce, lasciandola non spuntata. Alla fine di ogni giornata aggiungete i percorsi o i commit utili nelle evidenze.
 
 ### Giorno 1
 
 **Emilio**
 
-- [ ] Contare i file per sito e telecamera.
-- [ ] Collegare nome immagine, ID COCO e percorso.
-- [ ] Consultare documentazione e codice degli autori per tassonomia e gruppi.
-- [ ] Iniziare il controllo di circa 20 esempi di sviluppo.
+- [x] Contare i file per sito e telecamera.
+- [x] Collegare nome immagine, ID COCO e percorso.
+- [x] Consultare documentazione e codice degli autori per tassonomia e gruppi.
+- [x] Iniziare il controllo di circa 20 esempi di sviluppo. Avviato con nove esempi ispezionati con Codex; completamento dei 20 previsto al giorno 2.
 
 **Daniel**
 
@@ -55,7 +55,7 @@ Spuntate una voce con `- [x]` quando il compito ? completato e la sua evidenza ?
 
 **Verifica congiunta della giornata**
 
-- [ ] Contratto iniziale, inventario, prima nota su disponibilità dei dati e risorse.
+- [x] Contratto iniziale, inventario, prima nota su disponibilità dei dati e risorse. Verifica tecnica sulle evidenze condivise di Daniel e sulla copia di Emilio; convenzioni semantiche del pilota e accesso Drive ancora aperti.
 
 Evidenze salvate o note: Daniel, 2026-12-14 — ambiente locale e prova sintetica
 documentati nel [registro delle prove e dei risultati](evidenze/registro-esperimenti.md),
@@ -80,6 +80,14 @@ sono nella radice di `evidenze/`; contenuti dei rapporti storici conservati.
 Commenti e docstring del codice del progetto tradotti in italiano, con spiegazioni
 dei passaggi principali; sintassi e struttura operativa Python verificate come
 invariate rispetto al riordino. Convenzione salvata nel documento di struttura.
+
+Emilio, 2026-12-14 — inventario, tassonomia, nove ispezioni preliminari e contratto
+iniziale documentati nel [rapporto del giorno 1](evidenze/emilio/giorno-01-dati-e-contratto.md).
+Verificati 1.601 JPEG estratti e la presenza di 8.610 nomi JPEG nel RAR, elencato
+senza estrazione. Tutti i file locali sono associati univocamente al COCO e ai
+domini ufficiali. Controlli di struttura e geometria su 718 immagini di sviluppo.
+La verifica tecnica confronta i formati con il codice e i rapporti di Daniel.
+L'accesso di Emilio alla cartella Drive resta da attestare. Zero corse consumate.
 
 ### Giorno 2
 

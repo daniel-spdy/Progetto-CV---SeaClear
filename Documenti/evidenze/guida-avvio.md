@@ -126,3 +126,35 @@ controlla copia e rilettura dei file e confronta la loss CPU con il riferimento.
 Rapporto e log vengono salvati in `outputs/verifiche/`. L'esecuzione locale non
 certifica Colab, il montaggio Drive o il percorso CUDA. I risultati di questa
 preparazione sono nel registro, non nel README.
+
+## Giorno 1 di Emilio, inventario e anteprime
+
+Il controllo dati richiede Python e Pillow. Nella copia di Emilio è stato eseguito
+con Python 3.14.8 e Pillow 13.0.0, già disponibili, su CPU. L'ambiente modello
+descritto sopra è separato e resta da predisporre sulla sua macchina.
+
+```powershell
+python scripts/audit_day1.py --fetch-sources --list-archive
+```
+
+Il comando scarica tre piccoli file dal repository ufficiale al commit fissato,
+legge il COCO locale, costruisce l'inventario e genera nove anteprime di sviluppo.
+`--list-archive` elenca il RAR con `tar`, senza estrazione. Se il dataset è altrove,
+passare `--dataset-root "percorso"`. Per cambiare destinazione usare `--output`.
+Gli output vanno conservati esternamente al dataset originale. Una ripetizione
+usa gli stessi nomi e sostituisce gli artefatti nella destinazione indicata.
+
+Per ripetere usando le fonti già in cache, omettere `--fetch-sources`.
+Il codice degli autori viene letto con il parser AST per ricavarne il dizionario
+delle categorie. Le immagini aperte e i controlli sulle annotazioni riguardano
+Bistrina e Slano. L'inventario amministrativo comprende anche i siti esclusi.
+
+I risultati sono in `outputs/giorno-01-dati/`. Il file `controllo-visivo.csv`
+generato parte con lo stato `da_ispezionare`. Dopo l'ispezione, annotare l'esito
+in una copia personale datata, conservando i rapporti macchina originali.
+La selezione delle nove anteprime avvia il controllo dei 20 esempi di sviluppo
+previsto entro il giorno 2. Le regole di maschera e il manifest pilota saranno
+preparati nel prossimo incremento.
+
+Evidenze verificate nel [rapporto di Emilio](emilio/giorno-01-dati-e-contratto.md),
+con collegamenti a inventario, tassonomia, controlli, tavole e contratto iniziale.

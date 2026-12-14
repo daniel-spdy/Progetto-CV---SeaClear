@@ -1,0 +1,192 @@
+{
+  "responsible": "Emilio Pascadopoli",
+  "date": "2026-12-14T15:33:07.915708+00:00",
+  "commit_base": "4a2078f32de570f4a7e651166e1af72852932fda",
+  "script_sha256": "dd5f9b881285d14facfd31669cac054f28c2d67ebc550881d5e575d18ab8ac62",
+  "dataset_json_sha256": "86ec4dd27ef4ef57cd1e8099022b4a8bd4581743790995cab47057cba4c47103",
+  "readme_sha256": "a3c75eb35b1ce11b8f13d43ae5fb516afa7f2dd1ad220faec0817e9407bea9cc",
+  "python": "3.14.8",
+  "pillow": "13.0.0",
+  "sources": {
+    "piechart.py": {
+      "url": "https://raw.githubusercontent.com/adjuras/seaclear-dataset/0e15f22ebc651a59322d8de0a0c27a2c3f9a12f9/visualization/piechart.py",
+      "sha256": "23e68fa7484dfc2beb3f7720fa7e498b9503cd8f40a418c0b6e3341e4ff65c50"
+    },
+    "domains.json": {
+      "url": "https://raw.githubusercontent.com/adjuras/seaclear-dataset/0e15f22ebc651a59322d8de0a0c27a2c3f9a12f9/visualization/data/domain_labels_site_sensor_fix.json",
+      "sha256": "461e4b5e9b3f1460383bc87db362a24cf70db102a9db0e4046ac774d5637348d"
+    },
+    "visualize_annotations.py": {
+      "url": "https://raw.githubusercontent.com/adjuras/seaclear-dataset/0e15f22ebc651a59322d8de0a0c27a2c3f9a12f9/visualization/visualize_annotations.py",
+      "sha256": "0177bb2b377f816d8c0f0a9a27fbf8384193806ef23b3f26af9f3b893be596c2"
+    }
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "executable": "C:\\Users\\emili\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+  "dataset_records": {
+    "images": 8610,
+    "annotations": 31555,
+    "categories": 40
+  },
+  "files_by_site_camera": [
+    {
+      "site": "Bistrina",
+      "camera": "Bluerobotics HD",
+      "extension": ".jpg",
+      "count": 244
+    },
+    {
+      "site": "Bistrina",
+      "camera": "Paralenz Vaquita Gen 2",
+      "extension": ".jpg",
+      "count": 254
+    },
+    {
+      "site": "Bistrina",
+      "camera": "SIP-E323CV",
+      "extension": ".jpg",
+      "count": 99
+    },
+    {
+      "site": "Jakljan",
+      "camera": "Bluerobotics HD",
+      "extension": ".jpg",
+      "count": 125
+    },
+    {
+      "site": "Jakljan",
+      "camera": "Paralenz Vaquita",
+      "extension": ".jpg",
+      "count": 34
+    },
+    {
+      "site": "Lokrum",
+      "camera": "Bluerobotics HD",
+      "extension": ".jpg",
+      "count": 270
+    },
+    {
+      "site": "Lokrum",
+      "camera": "Paralenz Vaquita Gen 2",
+      "extension": ".jpg",
+      "count": 35
+    },
+    {
+      "site": "Lokrum",
+      "camera": "SIP-E323CV",
+      "extension": ".jpg",
+      "count": 169
+    },
+    {
+      "site": "Marseille",
+      "camera": "SIP-E323CV",
+      "extension": ".jpg",
+      "count": 250
+    },
+    {
+      "site": "Slano",
+      "camera": "Bluerobotics HD",
+      "extension": ".jpg",
+      "count": 85
+    },
+    {
+      "site": "Slano",
+      "camera": "Paralenz Vaquita",
+      "extension": ".jpg",
+      "count": 36
+    }
+  ],
+  "local_images": 1601,
+  "local_matched": 1601,
+  "metadata_without_local_file": 7009,
+  "duplicate_local_filenames": {},
+  "issues": [],
+  "development_header_verified": 718,
+  "development_annotations": 3722,
+  "development_invalid_polygon_annotation_ids": [],
+  "development_preview_ids": [
+    "seaclear_04090",
+    "seaclear_02430",
+    "seaclear_04978",
+    "seaclear_00002",
+    "seaclear_03894",
+    "seaclear_05047",
+    "seaclear_04092",
+    "seaclear_04096",
+    "seaclear_04115"
+  ],
+  "rar": {
+    "name": "Seaclear Marine Debris Dataset.rar",
+    "bytes": 1711829309,
+    "content_inspected": true,
+    "extracted": false,
+    "tool": "C:\\Windows\\system32\\tar.EXE",
+    "jpg_entries": 8610,
+    "unique_jpg_names": 8610,
+    "listing_sha256": "a905585456abdcc78e9c0164e3e8a04c37a4258d83edbb6ffd8c878281afd15e",
+    "files_by_site_camera": [
+      {
+        "site": "Bistrina",
+        "camera": "Bluerobotics HD",
+        "count": 1390
+      },
+      {
+        "site": "Bistrina",
+        "camera": "Paralenz Vaquita Gen 2",
+        "count": 2069
+      },
+      {
+        "site": "Bistrina",
+        "camera": "SIP-E323CV",
+        "count": 193
+      },
+      {
+        "site": "Jakljan",
+        "camera": "Bluerobotics HD",
+        "count": 241
+      },
+      {
+        "site": "Jakljan",
+        "camera": "Paralenz Vaquita",
+        "count": 65
+      },
+      {
+        "site": "Lokrum",
+        "camera": "Bluerobotics HD",
+        "count": 556
+      },
+      {
+        "site": "Lokrum",
+        "camera": "Paralenz Vaquita Gen 2",
+        "count": 77
+      },
+      {
+        "site": "Lokrum",
+        "camera": "SIP-E323CV",
+        "count": 339
+      },
+      {
+        "site": "Marseille",
+        "camera": "SIP-E323CV",
+        "count": 3441
+      },
+      {
+        "site": "Slano",
+        "camera": "Bluerobotics HD",
+        "count": 168
+      },
+      {
+        "site": "Slano",
+        "camera": "Paralenz Vaquita",
+        "count": 71
+      }
+    ]
+  },
+  "test_policy": "Lokrum solo nomi, ID, percorsi e domini. JPEG e annotazioni del test esclusi dai controlli visivi e geometrici.",
+  "limits": [
+    "verify JPEG controlla la struttura; decodifica completa solo sulle anteprime selezionate",
+    "prefissi video sono candidati; nomi numerici non identificano immersioni",
+    "nessuna decisione finale sul fondo non annotato o sulla rasterizzazione del training"
+  ]
+}

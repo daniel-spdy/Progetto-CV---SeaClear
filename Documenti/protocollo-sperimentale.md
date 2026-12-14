@@ -13,6 +13,13 @@ Queste sono regole operative proposte. Lo stato delle decisioni, i valori misura
 
 Bistrina alimenta il training, Slano la selezione di checkpoint, soglie e configurazioni, e Lokrum la sola valutazione finale. Marseille e Jakljan restano fuori dal percorso minimo. I numeri della tabella sono il perimetro di lavoro. **Registrate i conteggi effettivi**. Nell'ispezione preliminare le cartelle estratte esponevano 597 JPEG per Bistrina, 121 per Slano e 474 per Lokrum, mentre il JSON riportava 8.610 record complessivi ed era presente il RAR originale. Verificate lo stato attuale del disco e la corrispondenza dei file prima di fissare il campione. Se occorre recuperare file dal RAR, verificate prima spazio disponibile e contenuto dell'archivio. I tetti da indicare nella proposta sommano a 2.700.
 
+L'audit del 14 dicembre 2026 conferma quei conteggi estratti. L'elenco del RAR
+contiene 8.610 JPEG con nomi coincidenti con i record COCO, inclusi 3.652 Bistrina,
+239 Slano e 972 Lokrum. La copia estratta è parziale. Le immagini del test
+rimangono escluse dall'ispezione visiva. Mapping e metadati dei domini sono stati
+verificati nel codice ufficiale. Dettagli ed evidenze nel
+[rapporto del giorno 1](evidenze/emilio/giorno-01-dati-e-contratto.md).
+
 1. Identificate versione, fonte, licenza e geometria dichiarata. L'inventario iniziale ha rilevato cartelle sito/telecamera e file `dataset.json` in formato COCO. Il campo `file_name` conteneva il solo nome: verificate l'unicità dell'associazione con il percorso locale e registrate ambiguità, file mancanti o non leggibili.
 2. Ricostruite scene, video o immersioni dai metadati disponibili e documentate la provenienza di `group_id`. Il sito separa sempre gli split. Se le acquisizioni interne non sono recuperabili, l'eventuale raggruppamento conservativo per sito va dichiarato come tale. In quel caso evitate di trattare telecamere o frame come acquisizioni indipendenti e rinunciate al fitting appreso per gruppi se Bistrina non offre una separazione credibile.
 3. Tenete nello stesso split le varianti dello stesso frame e i quasi duplicati. Verificate identità con ID e hash SHA-256 e dedicate un controllo ulteriore a frame vicini o ricodificati. Se emerge un conflitto fra siti, escludete i campioni in conflitto con una regola documentata, preservando il ruolo geografico di ciascun sito. Prima del test usate Lokrum soltanto per integrità, provenienza, gruppi e controllo di contaminazioni. Eventuali controlli di similarità devono servire a questo scopo e restare separati dall'esplorazione visiva e delle etichette.

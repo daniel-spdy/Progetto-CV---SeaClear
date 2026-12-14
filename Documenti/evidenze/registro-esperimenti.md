@@ -271,3 +271,29 @@ per il solo controllo delle dipendenze:
 La nuova cella di installazione va eseguita nel servizio dopo commit e push;
 le prove GPU qui registrate riguardano il commit `69521fc...`, precedente a questa
 aggiunta. Istruzioni complete nella [guida](guida-avvio.md).
+
+## 2026-12-14 — Giorno 1 di Emilio e verifica tecnica congiunta
+
+**Responsabile** Emilio Pascadopoli, con assistenza di Codex. Commit di base
+`4a2078f32de570f4a7e651166e1af72852932fda`. Lo script aggiunto e il relativo hash
+sono identificati nel [rapporto macchina](emilio/giorno-01-inventario.json).
+L'incremento è in working tree e il commit di consegna resta da registrare.
+
+Inventariati 1.601 JPEG locali e collegati univocamente ai record COCO e ai
+metadati sito/sensore degli autori. L'elenco RAR contiene 8.610 JPEG corrispondenti
+ai nomi COCO. L'archivio è stato elencato senza estrazione. Verificati struttura
+JPEG, modalità RGB e dimensioni delle 718 immagini di sviluppo. Sono state
+controllate formalmente le loro 3.722 annotazioni e ispezionate nove anteprime.
+Mapping per tutte le 40 categorie ricavato da un commit ufficiale fissato.
+
+Verifica tecnica congiunta effettuata confrontando il contratto dati con codice
+e rapporti di Daniel disponibili nella copia di Emilio. Restano aperti accesso
+Drive, convenzione del fondo non annotato e trattamento delle sovrapposizioni.
+L'ambiente dati di Emilio usa Python 3.14.8 e Pillow 13.0.0 su CPU. PyTorch è
+assente localmente. **Consumo del budget di addestramento pari a zero.**
+
+La ripetizione senza rete ha conservato gli hash di 14 artefatti. La verifica
+controlla anche zero aperture di immagini test e uguaglianza dei nomi nel RAR
+con il COCO. Comando, risultati, immagini, limiti e informazioni da passare a
+Daniel nel [rapporto del giorno 1](emilio/giorno-01-dati-e-contratto.md).
+Istruzioni nella [guida](guida-avvio.md#giorno-1-di-emilio-inventario-e-anteprime).
