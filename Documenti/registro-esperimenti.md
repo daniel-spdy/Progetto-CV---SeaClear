@@ -138,3 +138,56 @@ con tolleranza assoluta `1e-6`; non si richiede identità numerica del modello s
 hardware diverso. Una nuova esecuzione sostituisce il rapporto indicato e rigenera
 i file sintetici con gli stessi nomi. Condividere commit, configurazione, codice,
 rapporto e comando; i campioni si rigenerano senza trasferimenti separati.
+
+## 2026-12-14 — Preparazione e verifica locale del notebook Colab
+
+**Responsabile:** Daniel Spedicato. **Obiettivo:** predisporre l'esecuzione della
+stessa prova sul runtime assegnato, con configurazione, log e salvataggio
+persistente. **Stato Colab: da eseguire nel servizio.**
+
+- Commit di base: `2d6f707592ad7bffd5aa65809c7897e94db156e3`; incremento nella copia
+  di lavoro, da committare e pubblicare prima della prova Colab.
+- File: [notebook](../notebooks/seaclear_colab.ipynb), script di ambiente e prova
+  sintetica aggiornati, `scripts/check_colab_notebook.py` e guida di avvio.
+- Configurazione di partenza: `configs/smoke_synthetic.json`. Il notebook salva
+  una configurazione effettiva per ogni sessione con ID nuovo, dispositivo reale,
+  percorso degli artefatti e impostazione esplicita del determinismo.
+- Evidenza: [rapporto della verifica locale](evidenze/giorno-01-notebook-colab-locale.json),
+  con hash del notebook e dei moduli eseguiti. Sessione, log e archivio di questa
+  verifica restano in `outputs/`, rigenerabili con il comando sotto.
+
+**Esito locale:** `PASSED`. Compilate ed eseguite sette celle Python nel percorso
+locale CPU. Loss CE, Dice e totale coincidenti con il riferimento del giorno 1
+(differenze assolute 0). Verificati 23 file mediante copia e rilettura SHA-256,
+produzione dello ZIP e rilettura della sessione precedente nello storage locale.
+Su questa macchina senza CUDA, una richiesta esplicita di CUDA è stata rifiutata
+senza eseguire silenziosamente la prova su CPU.
+
+Il controllo distingue il contesto locale da Colab. Gli script condivisi ora
+supportano CPU e CUDA e registrano il dispositivo di modello, input e logits;
+su CUDA rilevano memoria totale e picco allocato e sincronizzano i tempi. Nessun
+modulo dati reale, formato su disco, modello o formulazione della loss modificato.
+Su CUDA la configurazione del notebook abilita gli avvisi di non determinismo
+per il backward bilineare; CPU mantiene il controllo rigoroso. Gli avvisi vengono
+salvati nei log. La decisione riguarda questa prova tecnica: la configurazione
+definitiva delle corse A/B resta da fissare al giorno 3.
+
+**Limiti:** né Colab né Drive né il percorso CUDA sono stati eseguiti da questa
+verifica locale. Nessuna GPU assegnata da Colab è attestata; la checklist resta
+aperta. Nessun dato reale, aggiornamento dei pesi o consumo del budget di training.
+Il notebook prepara solo ambiente e prova sintetica: training, checkpoint,
+inferenza da pesi e valutazione non sono ancora implementati. La rilettura della
+sessione verifica la persistenza dei file e non una ripresa del training.
+
+**Ripetizione locale:** dalla radice del repository:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_colab_notebook.py
+```
+
+**Passaggio a Colab:** seguire la
+[guida](guida-avvio.md#google-colab-ambiente-e-prova-sintetica), usando il commit
+pubblicato di questo incremento in `CODE_REF`. Conservare l'intera cartella della
+sessione o lo ZIP in uno spazio accessibile a entrambi. Aggiungere una nuova voce
+con i risultati reali del runtime e i relativi rapporti; non sostituire questa
+evidenza locale con un'esecuzione attribuita a Colab.

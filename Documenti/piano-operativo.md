@@ -62,7 +62,11 @@ documentati nel [registro delle prove e dei risultati](registro-esperimenti.md),
 con commit, configurazioni, risultati, limiti e istruzioni di verifica.
 Rapporti: [ambiente](evidenze/giorno-01-ambiente-venv.json) e
 [batch sintetico](evidenze/giorno-01-batch-sintetico.json).
-Colab e revisione congiunta del contratto restano aperti.
+Colab e revisione congiunta del contratto restano aperti. Notebook Colab
+preparato e verificato nel solo percorso locale; evidenza:
+[verifica locale del notebook](evidenze/giorno-01-notebook-colab-locale.json).
+Istruzioni in [guida di avvio](guida-avvio.md#google-colab-ambiente-e-prova-sintetica).
+La voce Colab resta non spuntata fino all'esecuzione effettiva nel servizio.
 
 ### Giorno 2
 

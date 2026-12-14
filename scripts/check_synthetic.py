@@ -6,6 +6,7 @@ import hashlib
 from importlib import metadata
 import json
 import math
+import os
 from pathlib import Path
 import platform
 import random
@@ -17,6 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import numpy as np
+
+# Required by deterministic cuBLAS on CUDA; set before importing torch.
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 import torch
 from torch.utils.data import DataLoader
 
@@ -33,10 +37,10 @@ def require(condition, message):
         raise AssertionError(message)
 
 
-def check_loss(weight, smooth):
-    target = torch.tensor([[[1, 0, 1]]], dtype=torch.long)
-    valid = torch.tensor([[[True, True, False]]])
-    logits = torch.zeros(1, 2, 1, 3, requires_grad=True)
+def check_loss(weight, smooth, device):
+    target = torch.tensor([[[1, 0, 1]]], dtype=torch.long, device=device)
+    valid = torch.tensor([[[True, True, False]]], device=device)
+    logits = torch.zeros(1, 2, 1, 3, requires_grad=True, device=device)
     loss = segmentation_loss(logits, target, valid, dice_weight=weight, smooth=smooth)
     # Two valid pixels, uniform probabilities, one foreground target.
     expected_ce = math.log(2)
@@ -73,7 +77,16 @@ def check_loss(weight, smooth):
 
 
 def run(config):
-    require(config["device"] == "cpu", "This check currently measures CPU only.")
+    require(config["device"] in {"cpu", "cuda"}, "Expected device cpu or cuda.")
+    device = torch.device(config["device"])
+    if device.type == "cuda":
+        require(torch.cuda.is_available(), "CUDA requested but unavailable; no silent CPU fallback.")
+        torch.cuda.manual_seed_all(config["seed"])
+        torch.cuda.reset_peak_memory_stats(device)
+
+    def synchronize():
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
     require(config["model"] == "unet_mobilenet_v3_small", "Unknown candidate model.")
     require(config["encoder_weights"] is None, "Day-1 check uses random weights only.")
     require(config["batch_size"] == 3, "Fixture check expects all three examples in one batch.")
@@ -81,7 +94,13 @@ def run(config):
     np.random.seed(config["seed"])
     torch.manual_seed(config["seed"])
     torch.set_num_threads(config["torch_threads"])
-    torch.use_deterministic_algorithms(True)
+    warn_only = config.get("deterministic_warn_only", False)
+    require(isinstance(warn_only, bool), "deterministic_warn_only must be boolean.")
+    torch.use_deterministic_algorithms(True, warn_only=warn_only)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cuda.matmul.allow_tf32 = False
     artifact_root = (ROOT / config["artifact_root"]).resolve()
     require(artifact_root.is_relative_to((ROOT / "outputs").resolve()),
             "Synthetic artifacts must remain inside outputs/.")
@@ -107,12 +126,17 @@ def run(config):
         require(not batch["target"][index][~support].any().item(), "Target leaked into padding.")
 
     start = perf_counter()
-    model = MobileNetUNet(weights=None, freeze_encoder=config["freeze_encoder"])
+    model = MobileNetUNet(weights=None, freeze_encoder=config["freeze_encoder"]).to(device)
+    image = batch["image"].to(device)
+    target = batch["target"].to(device)
+    valid = batch["valid"].to(device)
     model.train()
     encoder_buffers = {name: buffer.clone() for name, buffer in model.encoder.named_buffers()}
+    synchronize()
     build_seconds = perf_counter() - start
     start = perf_counter()
-    logits = model(batch["image"])
+    logits = model(image)
+    synchronize()
     forward_seconds = perf_counter() - start
     require(list(logits.shape) == [3, 2, size, size], "Incorrect output shape.")
     require(torch.isfinite(logits).all().item(), "Nonfinite logits.")
@@ -120,26 +144,38 @@ def run(config):
     require(torch.isfinite(probability).all().item(), "Nonfinite probabilities.")
     require(((probability >= 0) & (probability <= 1)).all().item(), "Probability outside [0,1].")
     logits.retain_grad()
+    synchronize()
     start = perf_counter()
-    loss = segmentation_loss(logits, batch["target"], batch["valid"],
+    loss = segmentation_loss(logits, target, valid,
                              dice_weight=config["dice_weight"], smooth=config["dice_smooth"])
     require(all(torch.isfinite(value).item() for value in loss.values()), "Nonfinite loss.")
     loss["total"].backward()
+    synchronize()
     backward_seconds = perf_counter() - start
     grads = [p.grad for p in model.parameters() if p.requires_grad]
     require(all(g is not None and torch.isfinite(g).all().item() for g in grads),
             "Missing or nonfinite decoder gradients.")
     require(any(g.abs().sum().item() > 0 for g in grads), "No nonzero decoder gradients.")
-    ignored = (~batch["valid"])[:, None].expand_as(logits)
+    ignored = (~valid)[:, None].expand_as(logits)
     require(logits.grad[ignored].count_nonzero().item() == 0, "Ignored output gradient is nonzero.")
     if config["freeze_encoder"]:
         require(all(p.grad is None for p in model.encoder.parameters()), "Encoder received gradients.")
         require(all(torch.equal(buffer, encoder_buffers[name])
                     for name, buffer in model.encoder.named_buffers()), "Encoder BatchNorm changed.")
-    loss_checks = check_loss(config["dice_weight"], config["dice_smooth"])
+    loss_checks = check_loss(config["dice_weight"], config["dice_smooth"], device)
     sources = [ROOT / "scripts/check_synthetic.py", ROOT / "src/seaclear/__init__.py",
                ROOT / "src/seaclear/model.py", ROOT / "src/seaclear/synthetic.py"]
     return {
+        "device": str(device), "input_device": str(image.device),
+        "logits_device": str(logits.device),
+        "model_device": str(next(model.parameters()).device),
+        "cuda": ({"name": torch.cuda.get_device_name(device),
+                  "total_memory_bytes": torch.cuda.get_device_properties(device).total_memory,
+                  "peak_allocated_bytes": torch.cuda.max_memory_allocated(device),
+                  "torch_cuda_version": torch.version.cuda} if device.type == "cuda" else None),
+        "determinism": {"algorithms": True, "warn_only": warn_only,
+                        "cublas_workspace_config": os.environ["CUBLAS_WORKSPACE_CONFIG"],
+                        "cudnn_benchmark": False, "tf32": False},
         "manifest": manifest.relative_to(ROOT).as_posix(), "manifest_sha256": sha256(manifest),
         "fixture_files_sha256": {p.relative_to(ROOT).as_posix(): sha256(p)
                                  for p in sorted((artifact_root / "data").glob("*.png"))},
@@ -181,14 +217,15 @@ def main():
                                                           cwd=ROOT, text=True).strip()),
         "config": config, "config_sha256": sha256(config_path),
         "python": platform.python_version(), "platform": platform.platform(),
-        "executable": sys.executable, "cpu": platform.processor(), "device": "cpu",
+        "executable": sys.executable, "cpu": platform.processor(),
+        "device_requested": config["device"], "device": None,
         "versions": {p: metadata.version(p) for p in ("torch", "torchvision", "numpy", "Pillow")},
         "initial_weights": {"source": "random initialization from recorded seed",
                             "pretrained": False, "weights_license": "not applicable: no weights downloaded"},
         "optimizer_updates": 0, "network_training_budget_consumed": 0,
-        "limits": ["No real samples, no P12 performance measurement, no Colab verification.",
+        "limits": ["No real samples or P12 performance measurement. Runtime context is recorded separately.",
                    "Candidate architecture and loss; final day-3 choices remain open.",
-                   "Single CPU batch timings without warmup are not training throughput estimates."],
+                   "Single batch timings without warmup are not training throughput estimates."],
     }
     try:
         report.update(run(config))

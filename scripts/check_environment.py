@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 import importlib
+import importlib.util
 from importlib import metadata
 import json
 from pathlib import Path
@@ -22,8 +23,13 @@ def main():
     pip_check = subprocess.run(
         [sys.executable, "-m", "pip", "check"], capture_output=True, text=True
     )
+    try:
+        in_colab = importlib.util.find_spec("google.colab") is not None
+    except (ModuleNotFoundError, ValueError):
+        in_colab = False
     report = {
-        "check": "day1_local_environment",
+        "check": "day1_environment",
+        "runtime": "colab" if in_colab else "local",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "commit": git.stdout.strip() if git.returncode == 0 else None,
         "python": platform.python_version(),
@@ -68,6 +74,7 @@ def main():
             report["device_check"]["torch_cuda_version"] = torch.version.cuda
             if torch.cuda.is_available():
                 report["device_check"]["cuda_name"] = torch.cuda.get_device_name(0)
+                report["device_check"]["cuda_total_memory_bytes"] = torch.cuda.get_device_properties(0).total_memory
                 report["device_check"]["cuda_tensor_ok"] = bool(
                     (torch.ones(1, device="cuda") + 1).item() == 2
                 )

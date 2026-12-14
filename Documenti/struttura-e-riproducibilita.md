@@ -14,6 +14,7 @@ requirements-cpu.txt            # dipendenze fissate per Windows CPU
 scripts/
   check_environment.py          # verifica ripetibile dell'ambiente
   check_synthetic.py            # prova giorno 1 senza aggiornamenti dei pesi
+  check_colab_notebook.py       # verifica locale delle celle e della persistenza
 configs/                        # profilo, mapping, configurazioni delle corse
 manifests/                      # CSV selezionati e relative impronte
 src/seaclear/

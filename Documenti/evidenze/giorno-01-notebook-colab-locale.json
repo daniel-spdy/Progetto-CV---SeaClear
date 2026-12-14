@@ -1,0 +1,33 @@
+{
+  "kind": "local_notebook_validation",
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-14T10:05:25.584148+00:00",
+  "commit_base": "2d6f707592ad7bffd5aa65809c7897e94db156e3",
+  "notebook_sha256": "3874433889cea5050cf997255dc27adf4937c5205123f4b45f83be03b73915f7",
+  "colab_execution_verified": false,
+  "cuda_execution_verified": false,
+  "limits": "Local CPU, local persistence and cell syntax only; no Colab/Drive execution.",
+  "compiled_cells": 7,
+  "executed_cells": 7,
+  "session": "outputs/day1-notebook-20261214T100525Z-e2e634b7/session.json",
+  "device": "cpu",
+  "loss_difference_from_day1": {
+    "total": 0.0,
+    "ce": 0.0,
+    "dice": 0.0
+  },
+  "local_persistence_hashes_verified": 23,
+  "local_reread_passed": true,
+  "archive_sha256": "1c70f67cc4856c60445e3093ae3abaaea5a1a0abe008c49ef38d76cd8ecc10b8",
+  "cuda_unavailable_request": "passed_no_silent_cpu_fallback",
+  "source_sha256": {
+    "scripts/check_environment.py": "d2f2114e090dc025d44fc45e09e9405439bc00e9d98d09cbf0f88b4070dc2f6f",
+    "scripts/check_synthetic.py": "8b1e86bf2f4f722b0377c8ea8c91149c60b190168ba097bdc41dec7ed1a05593",
+    "src/seaclear/__init__.py": "73ee898cbde74f4b3a53ac6f6db713666ee13e7d9fa7b76b238c88c338d0fac0",
+    "src/seaclear/model.py": "e3b28ec3da3c07f43b2028cbeb79b8c1d9d853d09eeab6d577dda7864646d667",
+    "src/seaclear/synthetic.py": "096159375cf72c506ca1218b8ce31567a0fda7210656d86d880fb2985076f7c0",
+    "configs/smoke_synthetic.json": "0d544bb2df2b786bb387abc0f6c586094b969a9a338a940663dd56380ad5e1e4",
+    "notebooks/seaclear_colab.ipynb": "3874433889cea5050cf997255dc27adf4937c5205123f4b45f83be03b73915f7"
+  },
+  "log": "outputs/verifiche/notebook-colab-locale.log"
+}
