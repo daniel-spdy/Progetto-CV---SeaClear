@@ -9,3 +9,5 @@
 - [Registro delle prove e dei risultati](Documenti/evidenze/registro-esperimenti.md)
 - [Guida di avvio e verifica](Documenti/evidenze/guida-avvio.md)
 - [Giorno 1 di Emilio e contratto iniziale](Documenti/evidenze/emilio/giorno-01-dati-e-contratto.md)
+- [Giorno 2 di Emilio e pacchetto pilota](Documenti/evidenze/emilio/giorno-02-pilota-e-maschere.md)
+- [Consegna del pilota a Daniel](Documenti/evidenze/emilio/giorno-02-consegna-daniel.md)

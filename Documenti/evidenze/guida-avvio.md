@@ -158,3 +158,33 @@ preparati nel prossimo incremento.
 
 Evidenze verificate nel [rapporto di Emilio](emilio/giorno-01-dati-e-contratto.md),
 con collegamenti a inventario, tassonomia, controlli, tavole e contratto iniziale.
+
+## Giorno 2 di Emilio, pacchetto pilota
+
+L'ambiente dati dedicato, verificato con Python 3.14.8, contiene NumPy, Pillow e
+pycocotools. Si può predisporre dalla radice con questi comandi.
+
+```powershell
+python -m venv .venv-data
+.\.venv-data\Scripts\python.exe -m pip install -r requirements-data.txt
+.\.venv-data\Scripts\python.exe scripts/prepare_pilot.py
+.\.venv-data\Scripts\python.exe scripts/check_pilot.py --root outputs/giorno-02-pilota/pacchetto --report outputs/giorno-02-pilota/verifica.json
+```
+
+Se l'ambiente esiste già, usare il suo interprete. Per rigenerare il pacchetto,
+scegliere una destinazione nuova con `--output`. Lo script conserva le directory
+preesistenti e rifiuta output interni al dataset originale. La copia COCO e il
+mapping devono coincidere con gli hash registrati. I 20 ID sono in
+[pilot_day2.json](../../configs/pilot_day2.json).
+
+Il pacchetto `outputs/giorno-02-pilota/pacchetto-pilota.zip` è pronto per essere
+condiviso con Daniel insieme al relativo `.sha256` e al codice dell'incremento.
+Gli output e `.venv-data` sono esclusi da Git. Le copie di consultazione dei
+metadati, le tavole e gli esiti delle verifiche sono nella cartella personale
+di Emilio. L'esecuzione deve usare il manifest contenuto nel pacchetto.
+
+Il [rapporto del giorno 2](emilio/giorno-02-pilota-e-maschere.md) descrive regole,
+supporto delle maschere e limiti. La [consegna per Daniel](emilio/giorno-02-consegna-daniel.md)
+specifica come leggere il pilota e restituire gli otto file di probabilità di
+Slano. Alla loro ricezione, `scripts/evaluate_pilot.py` genererà metriche e figure
+con i percorsi indicati nella consegna. L'output reale del modello resta da acquisire.

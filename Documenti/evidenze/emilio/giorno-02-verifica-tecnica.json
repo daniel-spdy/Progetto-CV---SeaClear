@@ -1,0 +1,19 @@
+{
+  "status": "PASSED",
+  "scope": "verifiche tecniche, predizioni artificiali senza modello",
+  "archive_crc_ok": true,
+  "archive_reproduced_byte_identical": true,
+  "test_image_open_calls": 0,
+  "image_open_calls_during_regeneration": 120,
+  "manual_counts": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 1,
+    "tn": 1
+  },
+  "undefined_denominators_return_null": true,
+  "nan_rejected": true,
+  "probability_geometry_checked": true,
+  "evaluation_cli_with_8_artificial_maps": "PASSED",
+  "model_training_runs": 0
+}

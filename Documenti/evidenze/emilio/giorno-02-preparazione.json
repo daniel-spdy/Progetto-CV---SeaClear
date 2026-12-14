@@ -1,0 +1,52 @@
+{
+  "responsible": "Emilio Pascadopoli",
+  "date": "2026-12-14T15:44:19.187939+00:00",
+  "commit_base": "be7247166c94907100f6327b2b1a2f5fbbb3d86b",
+  "python": "3.14.8",
+  "versions": {
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "pycocotools": "2.0.11"
+  },
+  "sources_sha256": {
+    "scripts/prepare_pilot.py": "38cc86d7b6113a72a4b84010b261e7b441cd01c86d6194d9e66c8b5ed7fc929c",
+    "src/seaclear/data.py": "85576aadaabc5c7df33b7ee5b08bd758c821de5caf21a87606d63169a68ecb9e",
+    "configs/pilot_day2.json": "cfa9d834ee2888ff0959af5d51827efcdacc1ab17e6c2a708e254e62b4d7c5d3",
+    "requirements-data.txt": "807aaa7f1bb13ce2af79fc552e7be1351a0a917ce3d8f13ba9f04d6b81091ef8"
+  },
+  "source_json_sha256": "86ec4dd27ef4ef57cd1e8099022b4a8bd4581743790995cab47057cba4c47103",
+  "inventory_sha256": "4a5e0d6afd55a152fa213ce9bab1799fd9324b1814235293bb4513b7de842785",
+  "taxonomy_sha256": "451c32ef5c6b0ab5ccc73bd3a1d12c5c5b90350b4202bb9d76f96198de8180fc",
+  "manifest_sha256": "1a01cb0e7a85069eae94e86244c753445e905ddf72e6b65ab8ee5a4b6e74a7d6",
+  "archive_sha256": "bbdbe1643299ec07412d19be1480fbf034ea6c821d8d089b2902d22291336ca8",
+  "archive_bytes": 5199789,
+  "counts": {
+    "val": 8,
+    "train": 12
+  },
+  "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+  "valid_pixels_after_resize": {
+    "seaclear_02430": 4354,
+    "seaclear_02442": 1675,
+    "seaclear_02494": 1775,
+    "seaclear_02791": 4648,
+    "seaclear_04090": 63,
+    "seaclear_04092": 498,
+    "seaclear_04096": 50,
+    "seaclear_04115": 1521,
+    "seaclear_04978": 814,
+    "seaclear_05047": 811,
+    "seaclear_05054": 2627,
+    "seaclear_05166": 509,
+    "seaclear_00002": 2200,
+    "seaclear_00357": 3490,
+    "seaclear_00579": 1058,
+    "seaclear_00656": 538,
+    "seaclear_03894": 373,
+    "seaclear_03910": 2664,
+    "seaclear_03913": 519,
+    "seaclear_03971": 2275
+  },
+  "optimizer_updates": 0,
+  "status": "PREPARED_AWAITING_VISUAL_REVIEW_AND_DANIEL_PREDICTIONS"
+}

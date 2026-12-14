@@ -1,0 +1,9 @@
+{
+  "scripts/prepare_pilot.py": "38cc86d7b6113a72a4b84010b261e7b441cd01c86d6194d9e66c8b5ed7fc929c",
+  "scripts/check_pilot.py": "0cd4d0c2ecbabf2638d5c9a46aab30691c1368feffc95434578cb89d5c2c8d95",
+  "scripts/evaluate_pilot.py": "492190b10dc7459e7b60fefb0c762a3587de32ea53a0c63bc38c5874491b30df",
+  "src/seaclear/data.py": "85576aadaabc5c7df33b7ee5b08bd758c821de5caf21a87606d63169a68ecb9e",
+  "src/seaclear/evaluate.py": "9dc3c19486eecab12dd1f45f288d4f49f7ea90a3bc27f639d5e20c8c3a32f0f2",
+  "configs/pilot_day2.json": "cfa9d834ee2888ff0959af5d51827efcdacc1ab17e6c2a708e254e62b4d7c5d3",
+  "requirements-data.txt": "807aaa7f1bb13ce2af79fc552e7be1351a0a917ce3d8f13ba9f04d6b81091ef8"
+}

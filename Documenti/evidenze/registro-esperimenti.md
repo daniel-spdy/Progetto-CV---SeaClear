@@ -297,3 +297,33 @@ controlla anche zero aperture di immagini test e uguaglianza dei nomi nel RAR
 con il COCO. Comando, risultati, immagini, limiti e informazioni da passare a
 Daniel nel [rapporto del giorno 1](emilio/giorno-01-dati-e-contratto.md).
 Istruzioni nella [guida](guida-avvio.md#giorno-1-di-emilio-inventario-e-anteprime).
+
+## 2026-12-14 — Giorno 2 di Emilio, pilota pronto per Daniel
+
+**Responsabile** Emilio Pascadopoli, con assistenza di Codex. Commit di base
+`be7247166c94907100f6327b2b1a2f5fbbb3d86b`. L'incremento è in working tree e il
+commit di consegna resta da registrare. Hash dei nuovi sorgenti e configurazioni
+nell'[evidenza del codice](emilio/giorno-02-codice-sha256.json).
+
+Preparato un pacchetto di 20 immagini reali di sviluppo, 12 Bistrina/train e
+8 Slano/val, con originali, maschere COCO, manifest, annotazioni selezionate e
+ricevuta degli hash. Completate le ispezioni assistite dei 20 esempi. La policy
+preliminare usa solo pixel annotati non ambigui. Esclusi fondo non annotato e
+conflitti debris/negativi tramite `valid`. Il piccolo pilota conserva casi con
+target vuoto e cavi ROV e lascia da consolidare il protocollo definitivo.
+
+ZIP da 5.199.789 byte, SHA-256
+`bbdbe1643299ec07412d19be1480fbf034ea6c821d8d089b2902d22291336ca8`.
+Verificati 125 hash, caso di rasterizzazione calcolabile a mano, geometria e
+padding a 256 pixel. Lo ZIP è stato rigenerato identicamente byte per byte.
+Il valutatore ha superato controlli numerici e una prova CLI con probabilità
+artificiali, conservata negli output tecnici. Queste prove hanno consumato zero
+corse di training. `pip check` superato nell'ambiente dati di Emilio.
+
+**Stato** pacchetto disponibile localmente. Trasferimento e ricezione da parte
+di Daniel da attestare. Predizioni reali, prima metrica della rete, pannello
+finale e verifica congiunta del giorno 2 ancora aperti. Il
+[rapporto del pilota](emilio/giorno-02-pilota-e-maschere.md) collega tutti gli
+artefatti; la [consegna per Daniel](emilio/giorno-02-consegna-daniel.md) definisce
+lettura e restituzione. Istruzioni nella
+[guida comune](guida-avvio.md#giorno-2-di-emilio-pacchetto-pilota).

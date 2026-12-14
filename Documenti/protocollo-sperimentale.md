@@ -28,6 +28,13 @@ verificati nel codice ufficiale. Dettagli ed evidenze nel
 6. Documentate come separare fondo valido, regioni non annotate, eventuali regioni ignorate, padding e sovrapposizioni. Applicate la stessa maschera di validità a loss e metriche. Se il rilascio non permette di distinguere tutto il fondo osservato da aree senza annotazione, esplicitate la convenzione e il limite delle metriche. Tenete distinti i pixel negativi osservabili di `bio` e `robot` e risolvete o ignorate i conflitti con il target secondo la regola fissata.
 7. Ispezionate circa 20 esempi di sviluppo entro il giorno 2 e portate il controllo a 40 entro la baseline. Scegliete il pannello del checkpoint fra i casi già verificati. Includete cavi, organismi e casi con maschera dei rifiuti vuota. Registrate ID, esito e correzioni di ciascun controllo.
 
+Nel pilota del giorno 2 la policy adottata è
+`annotated_only_exclude_cross_group_overlap_v1`. Include soltanto pixel annotati
+non ambigui ed esclude il fondo senza etichetta e i conflitti debris/negativi.
+Le metriche preliminari vanno riferite a quel supporto. La convenzione per il
+protocollo definitivo rimane da consolidare prima degli addestramenti A/B.
+Dettagli nel [rapporto del pilota](evidenze/emilio/giorno-02-pilota-e-maschere.md).
+
 ## CPU locale e Google Colab
 
 1. **CPU locale per sviluppo.** Usatela per inventario, maschere, metriche, prove di caricamento e passaggio nel modello. Eseguite anche qualche aggiornamento e una validation ridotta nel profilo a 256 px, così il recupero è provato anche quando Colab è disponibile.

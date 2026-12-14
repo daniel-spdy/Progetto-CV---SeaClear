@@ -21,6 +21,7 @@ Seaclear Marine Debris Dataset/*
 
 # Ambiente Python locale e cache
 .venv/
+.venv-data/
 __pycache__/
 *.py[cod]
 

@@ -1,0 +1,12 @@
+{
+  "pilot_id": "seaclear-day2-v1",
+  "source_json_sha256": "86ec4dd27ef4ef57cd1e8099022b4a8bd4581743790995cab47057cba4c47103",
+  "source_image_ids": [2, 357, 579, 656, 2430, 2442, 2494, 2791, 3894, 3910, 3913, 3971, 4090, 4092, 4096, 4115, 4978, 5047, 5054, 5166],
+  "selection_seed": 42,
+  "selection_policy": "I nove esempi del giorno 1 piu campionamento random.Random(42) fra i rimanenti ID ordinati, per arrivare a quattro immagini per coppia sito/telecamera di sviluppo.",
+  "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+  "taxonomy_path": "Documenti/evidenze/emilio/giorno-01-tassonomia.json",
+  "size": 256,
+  "mean": [0.485, 0.456, 0.406],
+  "std": [0.229, 0.224, 0.225]
+}

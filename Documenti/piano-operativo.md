@@ -93,9 +93,11 @@ L'accesso di Emilio alla cartella Drive resta da attestare. Zero corse consumate
 
 **Emilio**
 
-- [ ] Consegnare presto il manifest pilota con pochi campioni verificati.
-- [ ] Completare il controllo dei 20 esempi mentre Daniel esegue il pilota.
-- [ ] Preparare l'overlay e calcolare una prima metrica sull'output di Daniel.
+- [x] Preparare e rendere disponibile il pacchetto pilota con manifest e maschere verificate. ZIP pronto nella copia di Emilio; trasferimento e ricezione ancora da attestare.
+- [ ] Confermare la ricezione del pacchetto da parte di Daniel.
+- [x] Completare il controllo dei 20 esempi. Ispezione assistita documentata con tavole e note per immagine.
+- [x] Preparare gli overlay di annotazioni e validità e verificare il programma di valutazione.
+- [ ] Preparare il pannello con la predizione e calcolare una prima metrica sull'output reale di Daniel.
 
 **Daniel**
 
@@ -108,7 +110,12 @@ L'accesso di Emilio alla cartella Drive resta da attestare. Zero corse consumate
 
 - [ ] Pannello con frame annotato, maschera di riferimento e prima predizione, valore preliminare, manifest pilota e scelta preliminare sul recupero.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze di Emilio, 2026-12-14 nel [rapporto del pilota](evidenze/emilio/giorno-02-pilota-e-maschere.md).
+Pronti 12 campioni Bistrina/train e 8 Slano/val, con rasterizzazione COCO e
+validità limitata ai poligoni annotati non ambigui. Nessun aggiornamento dei pesi
+eseguito qui. La prima metrica reale e il pannello con predizione rimangono in
+attesa di Daniel. Pacchetto, hash e formato di restituzione nella
+[consegna per Daniel](evidenze/emilio/giorno-02-consegna-daniel.md).
 
 ### Giorno 3
 

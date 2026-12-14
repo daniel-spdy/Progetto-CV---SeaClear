@@ -1,0 +1,24 @@
+{
+  "status": "PASSED",
+  "receipt_files_verified": 125,
+  "counts": {
+    "train": 12,
+    "val": 8
+  },
+  "empty_debris_targets": [
+    "seaclear_04090",
+    "seaclear_04096",
+    "seaclear_05047",
+    "seaclear_05166"
+  ],
+  "samples_with_conflicts": [
+    "seaclear_00656",
+    "seaclear_02430",
+    "seaclear_02442",
+    "seaclear_02791",
+    "seaclear_04115"
+  ],
+  "manual_rasterization_case": "16+16 pixel, 9 conflitti esclusi, 14 pixel validi",
+  "geometry_256_and_padding_verified": true,
+  "external_path_rejected": true
+}
