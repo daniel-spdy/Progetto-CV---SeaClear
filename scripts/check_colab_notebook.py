@@ -1,4 +1,4 @@
-"""Validate notebook cells and execute their local path; never certify Colab/CUDA."""
+"""Verifica le celle nel percorso locale, senza attestare esecuzioni Colab o CUDA."""
 
 import argparse
 from contextlib import redirect_stdout
@@ -49,13 +49,14 @@ def main():
             session = namespace["SESSION"]
             if session["status"] != "LOCAL_CHECK_PASSED":
                 raise RuntimeError("Unexpected local notebook status: " + session["status"])
-            # Exercise the optional reread with the saved session ID, as after a restart.
+            
+            # Proviamo la rilettura facoltativa con l'ID salvato, come dopo un riavvio.
             namespace["PREVIOUS_RUN_ID"] = namespace["RUN_ID"]
             reread_source = "\n".join(cells[-1].splitlines()[1:])
             exec(compile(reread_source, "reread-persistent-session", "exec"), namespace)
 
         synthetic = namespace["synthetic"]
-        reference = json.loads((ROOT / "Documenti/evidenze/giorno-01-batch-sintetico.json").read_text(encoding="utf-8"))
+        reference = json.loads((ROOT / "Documenti/evidenze/daniel/giorno-01-batch-sintetico.json").read_text(encoding="utf-8"))
         loss_differences = {key: abs(value - reference["loss"][key])
                             for key, value in synthetic["loss"].items()}
         if any(value > 1e-6 for value in loss_differences.values()):

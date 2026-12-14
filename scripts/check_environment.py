@@ -1,4 +1,4 @@
-"""Record the local Python environment without installing dependencies."""
+"""Registra l'ambiente Python e verifica le dipendenze senza installarle."""
 
 import argparse
 from datetime import datetime, timezone
@@ -46,7 +46,8 @@ def main():
         "device_check": {},
         "scope": "Dependency imports and tensor allocation only; no model or training.",
     }
-    # Optional locally; recorded to reproduce additions to the Colab runtime.
+    
+    # Utilità facoltative in locale: le registriamo per riprodurre le integrazioni Colab.
     for package in ("ipython", "jedi", "parso"):
         try:
             report["runtime_utilities"][package] = metadata.version(package)

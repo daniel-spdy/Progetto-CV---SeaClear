@@ -1,6 +1,6 @@
-"""Synthetic-only fixtures using the shared manifest/PNG contract.
+"""Campioni esclusivamente sintetici nel formato condiviso manifest/PNG.
 
-This module does not interpret real annotations or replace Emilio's data.py.
+Il modulo non interpreta annotazioni reali e non sostituisce data.py di Emilio.
 """
 
 import csv
@@ -13,7 +13,7 @@ from torch.utils.data import Dataset
 
 
 def make_fixture(root, seed):
-    """Create three deterministic, clearly synthetic examples; no real data."""
+    """Genera tre esempi sintetici ripetibili senza utilizzare dati reali."""
     root = Path(root)
     folder = root / "data"
     folder.mkdir(parents=True, exist_ok=True)
@@ -22,11 +22,14 @@ def make_fixture(root, seed):
     for index, (height, width) in enumerate(((96, 160), (144, 96), (128, 192))):
         sample_id = f"synthetic_{index:02d}"
         target = np.zeros((height, width), dtype=np.uint8)
-        if index != 1:  # index 1 is an entirely negative image.
+        if index != 1:  # Il campione di indice 1 è un'immagine interamente negativa.
             target[height // 4:3 * height // 4, width // 4:3 * width // 4] = 1
+        
         valid = np.ones_like(target)
+
         if index == 2:
-            valid[:, :width // 3] = 0  # overlaps both target and background.
+            valid[:, :width // 3] = 0  # La regione ignorata attraversa rifiuti e sfondo.
+        
         rgb = rng.integers(10, 100, size=(height, width, 3), dtype=np.uint8)
         rgb[target == 1] = (220, 100, 30)
         paths = {"path": f"data/{sample_id}.png",
@@ -41,6 +44,7 @@ def make_fixture(root, seed):
             "site": "SYNTHETIC", "camera": "SYNTHETIC",
             "source_image_id": str(index), "dataset_version": "synthetic-v1",
         })
+
     manifest = root / "manifest.csv"
     with manifest.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
@@ -50,7 +54,7 @@ def make_fixture(root, seed):
 
 
 class SyntheticDataset(Dataset):
-    """Read PNG references and apply a shared letterbox to a square canvas."""
+    """Legge i PNG e applica a immagine e maschere lo stesso resize con padding."""
 
     def __init__(self, manifest, *, size, mean, std):
         self.root = Path(manifest).resolve().parent
@@ -88,13 +92,18 @@ class SyntheticDataset(Dataset):
             if not np.isin(np.asarray(mask), (0, 1)).all():
                 raise ValueError("Mask values must be 0/1, not 0/255.")
         width, height = rgb.size
+
+        # Un'unica geometria conserva le proporzioni e mantiene allineate le maschere.
         scale = self.size / max(width, height)
         resized = (max(1, round(width * scale)), max(1, round(height * scale)))
         left, top = (self.size - resized[0]) // 2, (self.size - resized[1]) // 2
         tensors = []
+        
+        # Il bilineare è adatto all'RGB; nearest-neighbor conserva i valori discreti 0/1.
         for image, interpolation in ((rgb, Image.Resampling.BILINEAR),
                                      (target, Image.Resampling.NEAREST),
                                      (valid, Image.Resampling.NEAREST)):
+            # Lo zero nella validità esclude il padding dalla loss.
             canvas = Image.new(image.mode, (self.size, self.size), 0)
             canvas.paste(image.resize(resized, interpolation), (left, top))
             tensors.append(torch.from_numpy(np.array(canvas)))

@@ -7,9 +7,11 @@ Questa è una struttura da adottare man mano che i moduli servono. Partite da un
 ```text
 README.md                       # presentazione e indice dei documenti
 Documenti/                      # piano, protocollo, decisioni e scheda dati
-  guida-avvio.md                # istruzioni di setup e verifica
-  registro-esperimenti.md        # risultati, esiti e limiti delle prove
-  evidenze/                     # rapporti verificati collegati alle checklist
+  evidenze/                     # documenti operativi comuni e rapporti verificati
+    guida-avvio.md              # istruzioni condivise di setup e verifica
+    registro-esperimenti.md     # registro condiviso di prove e risultati
+    daniel/                    # evidenze prodotte da Daniel
+    emilio/                    # evidenze prodotte da Emilio
 requirements-cpu.txt            # dipendenze fissate per Windows CPU
 requirements-colab.txt          # integrazioni del runtime Colab (Jedi)
 scripts/
@@ -37,6 +39,16 @@ app/                            # eventuale dimostratore
 
 Il dataset già presente resta nella sua cartella. Passate la radice dei materiali come parametro o configurazione locale. Versionate codice, configurazioni, manifest, mapping e documentazione. Prima del primo commit con artefatti, verificate le esclusioni per immagini, archivi, cache e checkpoint. Per maschere e pesi grandi, predisponete un pacchetto o un link accessibile ai destinatari, con le licenze pertinenti. Tenete le metriche e le figure finali esportate insieme alle istruzioni per rigenerarle.
 
+## Convenzioni per codice e spiegazioni
+
+Scrivere commenti e docstring in italiano. Spiegare i passaggi non immediati e
+il motivo delle scelte, soprattutto per geometria, pixel validi, congelamento
+dei parametri e riproducibilità. I rapporti storici e gli snapshot delle prove
+restano invariati anche se contengono testi precedenti in inglese.
+
+Durante ciascun incremento descrivere obiettivo e file coinvolti, spiegare i
+passaggi principali mentre vengono svolti e riportare esito e verifiche finali.
+
 ## Contratti tra dati, modello e valutazione
 
 | Oggetto | Formato proposto e controllo alla consegna |
@@ -53,11 +65,18 @@ Prima delle corse complete, misurate lo spazio occupato da immagini, maschere, p
 
 ## Informazioni da salvare con ogni corsa
 
-Registrare gli esiti nel [registro delle prove e dei risultati](registro-esperimenti.md),
-collegando i rapporti in `evidenze/` e gli artefatti della corsa. Il README mantiene
-solo presentazione e indice; le istruzioni sono nella [guida di avvio](guida-avvio.md).
+Registrare gli esiti nel [registro delle prove e dei risultati](evidenze/registro-esperimenti.md),
+collegando i rapporti nella cartella personale `evidenze/daniel/` o `evidenze/emilio/`
+e gli artefatti della corsa. Guida e registro restano condivisi nella radice di
+`evidenze/`, senza copie personali. Il README mantiene solo presentazione e indice;
+le istruzioni sono nella [guida di avvio](evidenze/guida-avvio.md).
 Le checklist del piano rimandano alle
 evidenze senza duplicare i risultati.
+
+Le prove generano rapporti temporanei in `outputs/`; dopo la verifica si conserva
+la copia pertinente nella cartella del responsabile. Quando si riorganizzano i
+file, i contenuti storici dei rapporti (commit, comandi eseguiti e hash) rimangono
+invariati: si aggiornano i collegamenti della documentazione e gli script attuali.
 
 - ID univoco, domanda sperimentale, responsabile, commit del codice, configurazione effettiva, seed, profilo, percorso al manifest e SHA-256.
 - Versioni Python e dipendenze, dispositivo realmente usato, memoria, durata, fonte e licenza dei pesi iniziali. In Colab conservate anche le informazioni sul runtime e la versione della coppia PyTorch/torchvision.

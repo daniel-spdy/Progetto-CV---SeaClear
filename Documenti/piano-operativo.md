@@ -58,22 +58,28 @@ Spuntate una voce con `- [x]` quando il compito ? completato e la sua evidenza ?
 - [ ] Contratto iniziale, inventario, prima nota su disponibilità dei dati e risorse.
 
 Evidenze salvate o note: Daniel, 2026-12-14 — ambiente locale e prova sintetica
-documentati nel [registro delle prove e dei risultati](registro-esperimenti.md),
+documentati nel [registro delle prove e dei risultati](evidenze/registro-esperimenti.md),
 con commit, configurazioni, risultati, limiti e istruzioni di verifica.
-Rapporti: [ambiente](evidenze/giorno-01-ambiente-venv.json) e
-[batch sintetico](evidenze/giorno-01-batch-sintetico.json).
+Rapporti: [ambiente](evidenze/daniel/giorno-01-ambiente-venv.json) e
+[batch sintetico](evidenze/daniel/giorno-01-batch-sintetico.json).
 Notebook Colab preparato e verificato anche nel percorso locale; evidenza:
-[verifica locale del notebook](evidenze/giorno-01-notebook-colab-locale.json).
-Istruzioni in [guida di avvio](guida-avvio.md#google-colab-ambiente-e-prova-sintetica).
+[verifica locale del notebook](evidenze/daniel/giorno-01-notebook-colab-locale.json).
+Istruzioni in [guida di avvio](evidenze/guida-avvio.md#google-colab-ambiente-e-prova-sintetica).
 Esecuzione reale Colab del 2026-12-14 documentata dagli output forniti da Daniel:
-[Tesla T4, seconda prova senza note ambiente](evidenze/giorno-01-colab-daniel-t4.json).
+[Tesla T4, seconda prova senza note ambiente](evidenze/daniel/giorno-01-colab-daniel-t4.json).
 Nota ambiente `jedi` risolta nel nuovo controllo; prima prova conservata nello
 storico del registro. ZIP originale acquisito in `outputs/colab/`, verificato per
 SHA-256 e hash interni; rapporti originali importati nell'evidenza della seconda
 prova. Revisione congiunta del contratto e accesso di Emilio da verificare.
 Dipendenze integrative dichiarate in `requirements-colab.txt`; notebook aggiornato
 con cella C03b e registrazione delle versioni. Verifica locale della modifica:
-[dipendenze Colab](evidenze/giorno-01-dipendenze-colab-locale.json).
+[dipendenze Colab](evidenze/daniel/giorno-01-dipendenze-colab-locale.json).
+Riordino delle evidenze per responsabile verificato: collegamenti aggiornati e
+prova locale del notebook superata con i nuovi percorsi. Guida e registro comuni
+sono nella radice di `evidenze/`; contenuti dei rapporti storici conservati.
+Commenti e docstring del codice del progetto tradotti in italiano, con spiegazioni
+dei passaggi principali; sintassi e struttura operativa Python verificate come
+invariate rispetto al riordino. Convenzione salvata nel documento di struttura.
 
 ### Giorno 2
 

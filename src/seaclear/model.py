@@ -1,4 +1,4 @@
-"""Candidate segmenter and masked binary segmentation loss."""
+"""Segmentatore candidato e loss binaria calcolata sui soli pixel validi."""
 
 import torch
 from torch import nn
@@ -17,10 +17,10 @@ class ConvBlock(nn.Sequential):
 
 
 class MobileNetUNet(nn.Module):
-    """U-Net decoder with MobileNetV3-Small skips; outputs [B,2,H,W].
+    """Decoder U-Net con connessioni MobileNetV3-Small e output [B,2,H,W].
 
-    weights=None makes this synthetic check offline. Pretrained weights and
-    the final experiment configuration remain a separate day-3 decision.
+    Con weights=None la prova sintetica non richiede download. La scelta dei
+    pesi preaddestrati e della configurazione finale resta prevista al giorno 3.
     """
 
     skip_indices = (0, 1, 3, 8, 12)
@@ -44,11 +44,12 @@ class MobileNetUNet(nn.Module):
     def train(self, mode=True):
         super().train(mode)
         if self.freeze_encoder:
-            # Frozen parameters alone would still allow BatchNorm updates.
+            # Bloccare i parametri non basta: BatchNorm aggiornerebbe le proprie statistiche.
             self.encoder.eval()
         return self
 
     def forward(self, image):
+        # Conserviamo le caratteristiche a più scale per le connessioni del decoder.
         original_size = image.shape[-2:]
         skips = []
         x = image
@@ -57,6 +58,8 @@ class MobileNetUNet(nn.Module):
             if index in self.skip_indices:
                 skips.append(x)
         x = self.bottleneck(skips[-1])
+        
+        # Ogni risalita riallinea la geometria e unisce le caratteristiche dell'encoder.
         for block, skip in zip(self.decoder, reversed(skips[:-1])):
             x = F.interpolate(x, size=skip.shape[-2:], mode="bilinear", align_corners=False)
             x = block(torch.cat((x, skip), dim=1))
@@ -66,11 +69,11 @@ class MobileNetUNet(nn.Module):
 
 
 def segmentation_loss(logits, target, valid, *, dice_weight=1.0, smooth=1e-6):
-    """Mean CE + foreground soft Dice, aggregated over valid batch pixels.
+    """CE media e soft Dice dei rifiuti aggregate sui pixel validi del batch.
 
-    target: long [B,H,W], values 0/1. valid: bool [B,H,W]. A fully ignored
-    batch raises ValueError; the future trainer must skip it without an update.
-    Empty foreground remains valid: false positive probabilities are penalized.
+    target: long [B,H,W] con valori 0/1; valid: bool [B,H,W]. Un batch interamente
+    ignorato genera ValueError e dovrà essere saltato senza aggiornare i pesi.
+    I target senza rifiuti restano validi e penalizzano le probabilità positive.
     """
     if logits.ndim != 4 or logits.shape[1] != 2:
         raise ValueError("Expected logits [B,2,H,W].")
@@ -84,7 +87,8 @@ def segmentation_loss(logits, target, valid, *, dice_weight=1.0, smooth=1e-6):
         raise ValueError("Batch has no valid pixels; skip it without an optimizer update.")
     if smooth <= 0 or dice_weight < 0:
         raise ValueError("Expected positive smooth and nonnegative Dice weight.")
-    # Select before reducing: ignored pixels contribute to neither loss nor gradient.
+    
+    # Selezioniamo prima dell'aggregazione: i pixel ignorati non contribuiscono a loss e gradienti.
     selected_logits = logits.permute(0, 2, 3, 1)[valid]
     selected_target = target[valid]
     ce = F.cross_entropy(selected_logits, selected_target)

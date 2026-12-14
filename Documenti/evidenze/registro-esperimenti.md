@@ -2,7 +2,7 @@
 
 Questo file raccoglie risultati, esiti delle verifiche e decisioni motivate dalle
 prove. La [guida di avvio](guida-avvio.md) contiene le istruzioni; il piano operativo mantiene
-checklist e rimandi alle evidenze. I rapporti strutturati sono in `evidenze/`.
+checklist e rimandi alle evidenze. I rapporti strutturati sono in `daniel/` ed `emilio/`, secondo il responsabile.
 
 Per ogni nuova prova registrare data, responsabile, obiettivo, commit di base e
 commit di consegna quando disponibile, configurazione, dati e hash del manifest,
@@ -18,10 +18,10 @@ e verificare dipendenze e tensori prima di introdurre il segmentatore.
 
 - Commit di base: `5db51f9833ea5064b7d10987a3f4358db7234105`.
 - Commit di consegna: `19a5172d19acfafdf040bd0449bc2213ad842ec7`.
-- Configurazione: [requirements-cpu.txt](../requirements-cpu.txt), Windows,
+- Configurazione: [requirements-cpu.txt](../../requirements-cpu.txt), Windows,
   Python 3.13.14, pip 26.1.2, PyTorch 2.15.0+cpu, torchvision 0.29.2+cpu,
   NumPy 2.5.4 e Pillow 13.0.0.
-- Evidenza: [rapporto ambiente](evidenze/giorno-01-ambiente-venv.json).
+- Evidenza: [rapporto ambiente](daniel/giorno-01-ambiente-venv.json).
 - File condivisi: dipendenze, `scripts/check_environment.py`, `.gitignore`,
   documentazione e rapporto; `.venv` resta locale.
 
@@ -49,8 +49,8 @@ manifest alla loss senza utilizzare immagini reali o aggiornare i pesi.
 - Commit di base: `19a5172d19acfafdf040bd0449bc2213ad842ec7`.
   Codice e rapporto prodotti nella copia di lavoro, da includere nel prossimo
   commit di consegna. Gli hash del codice eseguito sono nel rapporto.
-- Configurazione: [smoke_synthetic.json](../configs/smoke_synthetic.json).
-- Evidenza: [rapporto sintetico](evidenze/giorno-01-batch-sintetico.json), con
+- Configurazione: [smoke_synthetic.json](../../configs/smoke_synthetic.json).
+- Evidenza: [rapporto sintetico](daniel/giorno-01-batch-sintetico.json), con
   configurazione effettiva, versioni, dispositivo, hash e tempi.
 - Manifest generato: `outputs/day1-synthetic-cpu/manifest.csv`, SHA-256
   `c8f06247c321fe4be1aeb47d4f9d49e075cbf0613d719d5a399601880d15ad81`.
@@ -147,12 +147,12 @@ persistente. **Questa voce riguarda la verifica locale; l'esecuzione Colab è re
 
 - Commit di base: `2d6f707592ad7bffd5aa65809c7897e94db156e3`; incremento nella copia
   di lavoro, da committare e pubblicare prima della prova Colab.
-- File: [notebook](../notebooks/seaclear_colab.ipynb), script di ambiente e prova
+- File: [notebook](../../notebooks/seaclear_colab.ipynb), script di ambiente e prova
   sintetica aggiornati, `scripts/check_colab_notebook.py` e guida di avvio.
 - Configurazione di partenza: `configs/smoke_synthetic.json`. Il notebook salva
   una configurazione effettiva per ogni sessione con ID nuovo, dispositivo reale,
   percorso degli artefatti e impostazione esplicita del determinismo.
-- Evidenza: [rapporto della verifica locale](evidenze/giorno-01-notebook-colab-locale.json),
+- Evidenza: [rapporto della verifica locale](daniel/giorno-01-notebook-colab-locale.json),
   con hash del notebook e dei moduli eseguiti. Sessione, log e archivio di questa
   verifica restano in `outputs/`, rigenerabili con il comando sotto.
 
@@ -195,7 +195,7 @@ evidenza locale con un'esecuzione attribuita a Colab.
 ## 2026-12-14 — Verifica Colab su Tesla T4 e archivio acquisito
 
 **Responsabile:** Daniel Spedicato. **Esito corrente:** `COLAB_SYNTHETIC_PASSED`.
-Evidenza unica: [giorno-01-colab-daniel-t4.json](evidenze/giorno-01-colab-daniel-t4.json),
+Evidenza unica: [giorno-01-colab-daniel-t4.json](daniel/giorno-01-colab-daniel-t4.json),
 con rapporti originali di ambiente, sessione e prova sintetica, installazione di
 Jedi e verifiche d'integrità dell'archivio. I risultati riguardano il controllo
 tecnico sintetico, non le prestazioni P12.
@@ -251,7 +251,7 @@ La verifica dello ZIP non è una nuova esecuzione CUDA né una ripresa del train
 
 ## 2026-12-14 — Dipendenze Colab riproducibili
 
-**Responsabile:** Daniel Spedicato. [requirements-colab.txt](../requirements-colab.txt)
+**Responsabile:** Daniel Spedicato. [requirements-colab.txt](../../requirements-colab.txt)
 fissa `jedi==0.20.2`, versione verificata nell'archivio. La cella C03b installa
 le integrazioni solo in Colab, salva rapporto pip e log e include i requirements
 nello snapshot. Il controllo ambiente registra IPython, Jedi e Parso in
@@ -260,7 +260,7 @@ PyTorch/torchvision del runtime rimangono invariati.
 
 **Verifica locale del notebook aggiornato:** otto celle eseguite su CPU, loss
 coincidente con il riferimento, copia e rilettura dei file verificate.
-Evidenza: [giorno-01-dipendenze-colab-locale.json](evidenze/giorno-01-dipendenze-colab-locale.json).
+Evidenza: [giorno-01-dipendenze-colab-locale.json](daniel/giorno-01-dipendenze-colab-locale.json).
 Risoluzione pip del file fissato controllata con `--dry-run`, senza installazioni
 nella `.venv`. Le versioni del dry-run locale non attestano le dipendenze
 indirette della sessione Colab precedente.

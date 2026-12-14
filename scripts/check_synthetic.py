@@ -1,4 +1,4 @@
-"""Run the day-1 synthetic batch/model/loss check without optimizer updates."""
+"""Verifica batch sintetico, modello e loss del giorno 1 senza aggiornare i pesi."""
 
 import argparse
 from datetime import datetime, timezone
@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import numpy as np
 
-# Required by deterministic cuBLAS on CUDA; set before importing torch.
+# Impostazione richiesta da cuBLAS per il determinismo CUDA, prima dell'import di torch.
 os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 import torch
 from torch.utils.data import DataLoader
@@ -42,7 +42,8 @@ def check_loss(weight, smooth, device):
     valid = torch.tensor([[[True, True, False]]], device=device)
     logits = torch.zeros(1, 2, 1, 3, requires_grad=True, device=device)
     loss = segmentation_loss(logits, target, valid, dice_weight=weight, smooth=smooth)
-    # Two valid pixels, uniform probabilities, one foreground target.
+
+    # Caso calcolabile a mano: due pixel validi, probabilità uniformi e un pixel rifiuto.
     expected_ce = math.log(2)
     expected_dice = 1 - (1 + smooth) / (2 + smooth)
     require(abs(loss["ce"].item() - expected_ce) < 1e-6, "Manual CE mismatch.")
@@ -104,6 +105,8 @@ def run(config):
     artifact_root = (ROOT / config["artifact_root"]).resolve()
     require(artifact_root.is_relative_to((ROOT / "outputs").resolve()),
             "Synthetic artifacts must remain inside outputs/.")
+    
+    # Prima generiamo e rileggiamo il pacchetto: la prova include anche il formato su disco.
     start = perf_counter()
     manifest = make_fixture(artifact_root, config["seed"])
     dataset = SyntheticDataset(manifest, size=config["input_size"],
@@ -125,6 +128,7 @@ def run(config):
         require(not batch["valid"][index][~support].any().item(), "Padding is marked valid.")
         require(not batch["target"][index][~support].any().item(), "Target leaked into padding.")
 
+    # Il modello e i tensori devono essere sullo stesso dispositivo effettivo.
     start = perf_counter()
     model = MobileNetUNet(weights=None, freeze_encoder=config["freeze_encoder"]).to(device)
     image = batch["image"].to(device)
@@ -149,6 +153,8 @@ def run(config):
     loss = segmentation_loss(logits, target, valid,
                              dice_weight=config["dice_weight"], smooth=config["dice_smooth"])
     require(all(torch.isfinite(value).item() for value in loss.values()), "Nonfinite loss.")
+    
+    # Il backward verifica i gradienti; senza optimizer.step() i pesi non cambiano.
     loss["total"].backward()
     synchronize()
     backward_seconds = perf_counter() - start
@@ -204,7 +210,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("configs/smoke_synthetic.json"))
     parser.add_argument("--report", type=Path,
-                        default=Path("Documenti/evidenze/giorno-01-batch-sintetico.json"))
+                        default=Path("outputs/verifiche/batch-sintetico.json"))
     parser.add_argument("--responsible", default="Daniel Spedicato")
     args = parser.parse_args()
     config_path = ROOT / args.config

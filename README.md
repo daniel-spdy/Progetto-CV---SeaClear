@@ -6,5 +6,5 @@
 - [Protocollo sperimentale e scelta CPU o Colab](Documenti/protocollo-sperimentale.md)
 - [Struttura tecnica e riproducibilità](Documenti/struttura-e-riproducibilita.md)
 - [Specifica scientifica del progetto](Documenti/SeaClear.md)
-- [Registro delle prove e dei risultati](Documenti/registro-esperimenti.md)
-- [Guida di avvio e verifica](Documenti/guida-avvio.md)
+- [Registro delle prove e dei risultati](Documenti/evidenze/registro-esperimenti.md)
+- [Guida di avvio e verifica](Documenti/evidenze/guida-avvio.md)

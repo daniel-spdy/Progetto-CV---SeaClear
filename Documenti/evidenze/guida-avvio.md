@@ -16,7 +16,7 @@ Se `.venv` esiste già, saltare la sua creazione. Non occorre attivarla:
 i comandi indicano sempre il suo interprete. Anche nell'IDE selezionare
 `.venv/Scripts/python.exe`. La cartella è esclusa da Git.
 
-[requirements-cpu.txt](../requirements-cpu.txt) fissa le dipendenze del profilo
+[requirements-cpu.txt](../../requirements-cpu.txt) fissa le dipendenze del profilo
 Windows CPU e l'indice ufficiale di installazione. La procedura segue le
 [istruzioni PyTorch](https://pytorch.org/get-started/locally/).
 In Colab mantenere la coppia PyTorch/torchvision del runtime e registrarne
@@ -35,7 +35,7 @@ Con la `.venv` pronta, dalla radice del repository:
 .\.venv\Scripts\python.exe scripts/check_synthetic.py --report outputs/verifiche/batch-sintetico.json
 ```
 
-Il comando legge [configs/smoke_synthetic.json](../configs/smoke_synthetic.json),
+Il comando legge [configs/smoke_synthetic.json](../../configs/smoke_synthetic.json),
 genera i campioni in `outputs/day1-synthetic-cpu/` e verifica lettura, modello,
 loss e gradienti senza aggiornare i pesi o utilizzare dati reali.
 Configurazione, criteri di verifica, limiti ed evidenze salvate sono descritti
@@ -49,7 +49,8 @@ Per la verifica di Emilio:
 
 `outputs/` contiene artefatti rigenerabili ed è esclusa da Git. Una nuova esecuzione
 sostituisce il rapporto indicato e rigenera i file sintetici con gli stessi nomi.
-Dopo la verifica, conservare le evidenze pertinenti in `Documenti/evidenze/` e
+Dopo la verifica, conservare le evidenze pertinenti nella propria cartella
+`Documenti/evidenze/daniel/` o `Documenti/evidenze/emilio/` e
 aggiungere la relativa voce al registro, con commit, configurazione, file prodotti
 e istruzioni di verifica. Condividere il commit con Emilio; i campioni sintetici
 si rigenerano senza trasferimenti separati.
@@ -59,7 +60,7 @@ si rigenerano senza trasferimenti separati.
 1. Committare e pubblicare su GitHub l'incremento che contiene il notebook e gli
    script aggiornati. Copiare l'hash completo con `git rev-parse HEAD`.
 2. Aprire [Colab](https://colab.research.google.com/), scegliere File → Carica
-   notebook e caricare [seaclear_colab.ipynb](../notebooks/seaclear_colab.ipynb).
+   notebook e caricare [seaclear_colab.ipynb](../../notebooks/seaclear_colab.ipynb).
    In alternativa aprirlo da GitHub dopo il push.
 3. Da Runtime → Cambia tipo di runtime scegliere CPU o GPU. In C01 inserire in
    `CODE_REF` l'hash completo del commit appena pubblicato e indicare il proprio
@@ -79,13 +80,14 @@ si rigenerano senza trasferimenti separati.
    Con Drive viene salvata anche una ricevuta con gli hash dei file copiati, poi
    riletti per verificarne l'integrità. Verificare che Emilio acceda alla cartella.
 7. Aggiungere l'esito effettivo al [registro](registro-esperimenti.md) e conservare
-   i rapporti pertinenti in `Documenti/evidenze/`, con nomi che distinguano persona,
+   i rapporti nella propria cartella `Documenti/evidenze/daniel/` o
+   `Documenti/evidenze/emilio/`, con nomi che distinguano
    sessione e dispositivo. Spuntare Colab nel piano solo dopo una vera esecuzione
    nel servizio e il salvataggio delle evidenze.
 
 Il notebook richiama gli stessi script usati in locale; non installa dipendenze
 del profilo Windows CPU. La cella C03b installa le sole integrazioni dichiarate in
-[requirements-colab.txt](../requirements-colab.txt), attualmente `jedi==0.20.2`,
+[requirements-colab.txt](../../requirements-colab.txt), attualmente `jedi==0.20.2`,
 conservando PyTorch/torchvision preinstallati. Salva `runtime-install.json` e il
 log dell'installazione; C04 registra anche le versioni di IPython, Jedi e Parso
 nel campo `runtime_utilities`. La versione di Jedi è fissata in base al rapporto
