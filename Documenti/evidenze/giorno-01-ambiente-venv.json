@@ -1,0 +1,39 @@
+{
+  "check": "day1_local_environment",
+  "timestamp_utc": "2026-12-14T09:22:09.120847+00:00",
+  "commit": "5db51f9833ea5064b7d10987a3f4358db7234105",
+  "python": "3.13.14",
+  "executable": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+  "pip_version": "26.1.2",
+  "pip_check": {
+    "returncode": 0,
+    "output": "No broken requirements found."
+  },
+  "packages": {
+    "numpy": {
+      "version": "2.5.4",
+      "import_ok": true
+    },
+    "Pillow": {
+      "version": "13.0.0",
+      "import_ok": true
+    },
+    "torch": {
+      "version": "2.15.0+cpu",
+      "import_ok": true
+    },
+    "torchvision": {
+      "version": "0.29.2+cpu",
+      "import_ok": true
+    }
+  },
+  "device_check": {
+    "cpu_tensor_ok": true,
+    "cuda_available": false,
+    "torch_cuda_version": null
+  },
+  "scope": "Dependency imports and tensor allocation only; no model or training.",
+  "status": "READY_FOR_SYNTHETIC_CHECK"
+}

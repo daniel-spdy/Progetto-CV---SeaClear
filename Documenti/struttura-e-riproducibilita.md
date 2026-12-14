@@ -6,8 +6,11 @@ Questa è una struttura da adottare man mano che i moduli servono. Partite da un
 
 ```text
 README.md                       # istruzioni di avvio e indice
-SeaClear.md                     # specifica scientifica
 Documenti/                      # piano, protocollo, decisioni e scheda dati
+  evidenze/                     # rapporti verificati collegati alle checklist
+requirements-cpu.txt            # dipendenze fissate per Windows CPU
+scripts/
+  check_environment.py          # verifica ripetibile dell'ambiente
 configs/                        # profilo, mapping, configurazioni delle corse
 manifests/                      # CSV selezionati e relative impronte
 src/seaclear/

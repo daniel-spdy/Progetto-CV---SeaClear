@@ -18,3 +18,8 @@ ehthumbs.db
 
 # Dataset
 Seaclear Marine Debris Dataset/*
+
+# Ambiente Python locale e cache
+.venv/
+__pycache__/
+*.py[cod]

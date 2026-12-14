@@ -49,7 +49,7 @@ Spuntate una voce con `- [x]` quando il compito ? completato e la sua evidenza ?
 
 **Daniel**
 
-- [ ] Preparare l'ambiente locale.
+- [x] Preparare l'ambiente locale.
 - [ ] Provare lettura, passaggio nel modello e loss su un batch sintetico.
 - [ ] Aprire Colab e registrare il dispositivo effettivamente assegnato.
 
@@ -57,7 +57,18 @@ Spuntate una voce con `- [x]` quando il compito ? completato e la sua evidenza ?
 
 - [ ] Contratto iniziale, inventario, prima nota su disponibilità dei dati e risorse.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze salvate o note: Daniel, 2026-12-14 — controllo locale eseguito con
+Python 3.13.14 su Windows. Creata `.venv`, esclusa da Git, con PyTorch 2.15.0+cpu,
+torchvision 0.29.2+cpu, NumPy 2.5.4 e Pillow 13.0.0. Import delle quattro
+dipendenze e operazione su tensore CPU superati; CUDA non disponibile in questa
+installazione. Rapporto verificato:
+[`evidenze/giorno-01-ambiente-venv.json`](evidenze/giorno-01-ambiente-venv.json).
+`pip check` superato, con esito e versione di pip nello stesso rapporto finale.
+Versioni fissate in `requirements-cpu.txt`, con indice ufficiale PyTorch CPU.
+Comandi di ripetizione e limiti del controllo nel README. Batch sintetico e Colab
+non ancora verificati; nessun addestramento eseguito. Commit di partenza:
+`5db51f9833ea5064b7d10987a3f4358db7234105`; script e rapporto prodotti in questa
+copia di lavoro, da includere nel successivo commit di consegna.
 
 ### Giorno 2
 
