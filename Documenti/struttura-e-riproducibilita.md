@@ -41,6 +41,10 @@ scripts/
   check_enhanced_training.py    # ripresa esatta e inferenza di B su sole fixture
   check_ab_comparability.py     # stessi dati, ordine, budget e riepilogo A/B su Slano
   check_two_views.py            # prova tecnica delle due viste su fixture, senza attivare C
+  check_shared_training.py      # collaudo C: alternanza, ripresa esatta e media
+  check_shared_final.py         # verifica finale C e confronto A/B/C
+  evaluate_shared_views.py      # adattatore delle funzioni di Emilio ai tre indici C
+  package_shared.py             # pesi unici C e tre viste verificate per Emilio
   check_enhancement.py          # audit RGB, clipping, geometria e batch senza training
   package_enhancement.py        # ricetta e tavole verificate da condividere con Emilio
 configs/                        # profilo, mapping, configurazioni delle corse
@@ -50,6 +54,7 @@ src/seaclear/
   synthetic.py                  # fixture e lettore solo sintetici di Daniel
   data.py                       # lettura manifest e annotazioni, maschere
   enhancement.py                # White Balance e CLAHE
+  shared_views.py               # alternanza C, validation sulle due viste ed export della media
   model.py                      # segmentatore e loss
   train.py                      # training, checkpoint e ripresa
   predict.py                    # inferenza da un checkpoint

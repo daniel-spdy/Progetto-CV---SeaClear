@@ -1055,3 +1055,101 @@ già eseguite da Daniel. Budget 4/6. La proposta di Emilio è mantenere A/B
 come perimetro operativo e tenere C in attesa della decisione condivisa.
 Nessun aggiornamento aggiunto e Lokrum riservato.
 [Checkpoint tecnico del giorno 8](emilio/giorno-08-confronto-e-decisione.md).
+
+## 2026-12-16 — Riscontro di Daniel sul commit aggiornato di Emilio
+
+Controllato il commit `af51968`, con chiusura congiunta dei giorni 6/7 e
+proposta tecnica del giorno 8. Ripetuto `review_day7_errors.py` sulle predizioni
+originali A/B verificate e sulla nuova inferenza B già disponibile: tutte le
+50 righe, le transizioni, i casi selezionati e la galleria JPEG coincidono.
+Il solo hash dello script differisce per LF/CRLF, con contenuto normalizzato
+identico. Confermati quattro hash dei checkpoint, risultati, tempi e conteggi
+dei 597 frame Bistrina: 200 training, 12 pilota, 385 altri locali.
+
+[Ricezione e prossimo passaggio](daniel/giorno-08-allineamento-emilio.md) ·
+[Evidenza del ricalcolo](daniel/giorno-08-allineamento-emilio.json).
+Nessuna correzione ai dati o ai modelli necessaria. Zero nuove inferenze o
+addestramenti; budget 4/6, Lokrum chiuso. Restano da decidere C e conferma
+architetturale del giorno 8. La mancanza di gruppi riservati riguarda il gate
+appreso; non esclude C con fusione deterministica se si concorda il margine
+di lavoro richiesto. Non registrata alcuna approvazione di Daniel sulle estensioni.
+
+## 2026-12-16 — Decisione condivisa e avvio di C
+
+Daniel ha successivamente riferito il consenso di Emilio a C e autorizzato
+l'inizio dell'implementazione. [Decisione e specifiche prima del training](daniel/giorno-08-decisione-C.md).
+Architettura definitiva U-Net con MobileNetV3-small congelato, senza nuove
+architetture dopo il giorno 8. Attivate le tre viste C-RAW, C-Enhanced e media
+50/50; gate appreso escluso. Configurazione aggiuntiva separata, sorgenti e
+parametri effettivi salvati nella corsa sul commit di base `af51968`, con
+modifiche locali tracciate per hash.
+
+Il [collaudo sintetico](daniel/giorno-08-C-verifica-sintetica.json) verifica
+training continuo e ripreso identici dopo un primo aggiornamento dispari,
+migliore mancante ricostruito, batch ignorati senza avanzare vista, nove
+NPY e nove PNG identici in nuova inferenza, media float32 esatta e rifiuto
+di metodo o fusione errati. Regressione RAW esattamente identica allo stato
+salvato prima dell'estensione del ciclo condiviso.
+
+Prima epoca reale C verificata: 100 aggiornamenti, 50 RAW/50 Enhanced,
+200 ID distinti, encoder e buffer invariati, Adam al passo 100. IoU media
+preliminare 0,89046769 a soglia 0,5. La soglia resta 0,5 per tutte le viste
+fino al completamento. [Evidenza della prima epoca](daniel/giorno-08-C-prima-epoca.json).
+C consuma una nuova corsa: cumulativo 5/6. La ripresa prosegue le epoche
+2–20 nella stessa cartella, senza aggiungere addestramenti. Lokrum chiuso.
+
+## 2026-12-16 — C completata e consegna delle tre viste
+
+Completate 20 epoche e 2.000 aggiornamenti di `C-shared-p12-cpu-v1-seed42`,
+1.000 RAW/1.000 Enhanced. Unico migliore epoca 7, selezionato dalla IoU
+aggregata della media a soglia 0,5, pari a 0,93966744. Stessa griglia A/B
+sul migliore, dopo le 20 epoche: soglie C-RAW 0,50, C-Enhanced 0,30,
+C-MEAN 0,45. Media float32 delle probabilità a risoluzione modello prima
+di riproiezione, come fissato prima del training.
+
+IoU finali Slano: C-RAW 0,94093675, C-Enhanced 0,93885495,
+C-MEAN 0,93991214. La media supera A di 0,093088 punti percentuali ma
+non supera C-RAW, che guadagna 0,195549 punti su A. FP bio rispettivamente
+77,143%, 97,208%, 82,991%, con denominatore comune 559.857. Robot indefinito
+per supporto nullo. Foreground intero 98,501%, 99,825%, 98,701%.
+Risultati descrittivi su un solo seed e Slano; persiste lo sbilanciamento
+del supporto. Ispezionati i pannelli C-RAW/C-MEAN di `seaclear_01430`.
+
+Verificati encoder e buffer, Adam al passo 2.000, stessi parametri comuni
+e ordine dei campioni di A/B, alternanza e regole di selezione. Nuova inferenza:
+150 NPY/PNG identici, media esatta; conteggi indipendenti coerenti a 0,5 e alle
+soglie operative. Valutazione delle tre viste con le funzioni di Emilio,
+senza modificare i suoi moduli o rinominare C come A/B.
+
+Collaudo portabile successivo: fixture ricreate e regressione RAW identica
+al vero trainer precedente, recuperato dallo ZIP B verificato. Anche il
+ricalcolo a partire dagli indici della consegna, senza percorsi privati di
+Daniel, riproduce metriche, tabelle per domini/dimensioni e 150 pannelli.
+[Risultati e istruzioni](daniel/giorno-09-C-finale.md) ·
+[Verifica completa](daniel/giorno-09-C-finale.json) ·
+[Portabilità](daniel/giorno-09-C-verifica-portabilita.json) ·
+[Trasporto](daniel/giorno-09-C-verifica-trasporto.json).
+
+CPU, due thread: somma epoche 1.427,002997 s, inclusi validation 519,221085 s
+e salvataggi; somma invocazioni con griglia/export 1.561,315563 s, esclusi
+preflight iniziali. Sorgenti e versioni effettivi nei rapporti, base Git `af51968`
+con modifiche locali. SHA-256 del migliore:
+`ac7a97b612d31233bd6f641a3fb6a00f40defe4a432f7b4c8d0d7a2dad785fc5`.
+
+Consegna `outputs/consegna-emilio-C-shared-finale.zip`, 83.188.293 byte,
+SHA-256 `2096b4142b7979a59fdb6837ec5f280b55e85c5d724450ad1599433afed19812`:
+CRC e 580 hash interni verificati. [Ricevuta](daniel/giorno-09-C-consegna.json).
+Comprende pesi unici, inizializzazione, tre indici, 150 probabilità e maschere,
+pannelli, metriche, log, curve, sorgenti e verifiche. ZIP e impronta ammessi
+in Git. Totale 5/6, una riserva; collaudi e inferenze aggiungono zero corse.
+Lokrum chiuso. Attività di Daniel del giorno 9 verificata; ricezione,
+analisi di Emilio e congelamento finale sono ancora da completare.
+
+Pulizia prima del commit C: eliminate le due cartelle temporanee del test
+di trasporto e del ricalcolo dal pacchetto ricevuto. I 155 file della prima
+comprendevano metadati, indici, probabilità già identici alla consegna finale
+e una ricevuta provvisoria superata dal confezionamento definitivo. I 162 file
+del ricalcolo, inclusi 150 pannelli, coincidono con `evaluation/` nello ZIP.
+Conservate evidenza JSON della prova, log, dati, inizializzazione, checkpoint,
+cartelle della nuova inferenza e valutazione finale richieste dal controllo C.
+I percorsi temporanei nei rapporti descrivono le esecuzioni precedenti alla pulizia.

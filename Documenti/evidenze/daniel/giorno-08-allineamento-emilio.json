@@ -1,0 +1,109 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T20:44:24.732588+00:00",
+  "responsible": "Daniel Spedicato",
+  "commit_reviewed": "af5196802ddadae99ec1e3f041e39985bd148a82",
+  "scope": "Ricezione dei risultati di Emilio dei giorni 6/7 e delle verifiche tecniche del giorno 8; nessuna decisione sulle estensioni presa in questo controllo.",
+  "commands": [
+    [
+      "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+      "scripts/review_day7_errors.py",
+      "--data-root",
+      "outputs/sviluppo-ricevuto",
+      "--a-run",
+      "outputs\\verifiche\\giorno-08-allineamento-emilio\\A",
+      "--b-run",
+      "outputs\\verifiche\\giorno-08-allineamento-emilio\\B",
+      "--b-replay",
+      "outputs/B-enhanced-p12-cpu-v1-seed42-inferenza-finale",
+      "--output",
+      "outputs\\verifiche\\giorno-08-allineamento-emilio\\errori"
+    ]
+  ],
+  "checks": {
+    "all_50_per_image_error_rows_match": true,
+    "paired_transitions_match": true,
+    "gallery_selection_matches": true,
+    "gallery_jpeg_byte_identical": true,
+    "gallery_decoded_pixels_identical": true,
+    "report_matches_except_source_newlines": true,
+    "source_matches_after_lf_normalization": true,
+    "four_checkpoint_hashes_match": true,
+    "validation_comparison_and_times_match": true,
+    "bistrina_group_inventory_counts_match": true
+  },
+  "paired_transitions": {
+    "bio": {
+      "support": 559857,
+      "neither": 0,
+      "b_only": 47834,
+      "a_only": 0,
+      "both": 512023
+    },
+    "robot": {
+      "support": 0,
+      "neither": 0,
+      "b_only": 0,
+      "a_only": 0,
+      "both": 0
+    },
+    "debris": {
+      "support": 8449896,
+      "neither": 0,
+      "b_only": 34822,
+      "a_only": 0,
+      "both": 8415074
+    }
+  },
+  "gallery_ids": [
+    "seaclear_01430",
+    "seaclear_04371",
+    "seaclear_00235",
+    "seaclear_03969"
+  ],
+  "group_counts": {
+    "without_documented_acquisition_hint": {
+      "available": 498,
+      "train": 167,
+      "pilot": 8,
+      "others": 323
+    },
+    "Bistrina/video/2021_09_16_16_15_03_Front": {
+      "available": 44,
+      "train": 15,
+      "pilot": 3,
+      "others": 26
+    },
+    "Bistrina/video/2021_09_16_17_00_17_Front_fixed_twice": {
+      "available": 17,
+      "train": 7,
+      "pilot": 0,
+      "others": 10
+    },
+    "Bistrina/video/2021_09_17_11_24_42_Front": {
+      "available": 38,
+      "train": 11,
+      "pilot": 1,
+      "others": 26
+    }
+  },
+  "training_groups": {
+    "Bistrina": 200
+  },
+  "known_held_out_independent_training_groups_for_learned_gate": 0,
+  "gallery_local_sha256": "cd6eb23015c2915d11073757f1bdeb3570c19e05c10db6eb49370b0ebd2a4a31",
+  "source_local_sha256": "0ac8dbee38257228e749cda0f7aee2200419d192641a716693b3ea0bcf8111de",
+  "source_lf_sha256": "cf57a5b6ac771787d6b8cb3186dbf86e4ee82b83b49181acc8dc385b2151383e",
+  "architecture_in_use": "unet_mobilenet_v3_small",
+  "C_decision_status": "PENDING_DANIEL_EMILIO_DECISION",
+  "architecture_day8_confirmation_status": "PENDING_TEAM_RECORD",
+  "new_optimizer_updates": 0,
+  "new_training_runs": 0,
+  "budget_total_consumed": 4,
+  "budget_limit": 6,
+  "test_opened": false,
+  "limits": [
+    "Assenza di gruppi riservati impedisce il fitting del gate appreso previsto; non esclude C con fusione deterministica.",
+    "Lettura di metadati e sviluppo Bistrina/Slano; nessuna apertura delle immagini o etichette di Lokrum."
+  ]
+}

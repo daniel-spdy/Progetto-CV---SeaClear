@@ -58,3 +58,7 @@ __pycache__/
 # B Enhanced completata: pesi, predizioni e verifiche del confronto A/B
 !/outputs/consegna-emilio-B-enhanced-finale.zip
 !/outputs/consegna-emilio-B-enhanced-finale.zip.sha256
+
+# Modello condiviso C: pesi unici e tre viste per Emilio
+!/outputs/consegna-emilio-C-shared-finale.zip
+!/outputs/consegna-emilio-C-shared-finale.zip.sha256

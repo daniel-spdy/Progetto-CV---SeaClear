@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import torch
 from torch.utils.data import DataLoader
 
-from seaclear.baseline import config_checksum_matches, preflight, sha256, train_raw
+from seaclear.baseline import config_checksum_matches, preflight, select_threshold, sha256, train_raw
 from seaclear.data import PilotDataset
 from seaclear.model import MobileNetUNet
 from seaclear.predict import export_probabilities
@@ -36,7 +36,8 @@ def main():
     parser.add_argument("--config", type=Path, default=Path("configs/baseline_ab_cpu.json"))
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--method", choices=("A_RAW", "B_ENHANCED"), default="A_RAW")
+    parser.add_argument("--method", choices=("A_RAW", "B_ENHANCED", "C_SHARED"), default="A_RAW")
+    parser.add_argument("--shared-config", type=Path)
     parser.add_argument("--recipe", type=Path)
     parser.add_argument("--recipe-evidence", type=Path)
     mode = parser.add_mutually_exclusive_group()
@@ -63,7 +64,11 @@ def main():
     recipe = None
     recipe_sources = []
     enhanced_provenance = None
-    if args.method == "B_ENHANCED":
+    shared = args.method == "C_SHARED"
+    shared_spec = None
+    if args.shared_config and not shared:
+        raise ValueError("La configurazione delle viste alternate richiede C_SHARED.")
+    if args.method in {"B_ENHANCED", "C_SHARED"}:
         from seaclear.enhancement import EnhancedDataset, load_recipe
         recipe_path = ROOT / (args.recipe or Path("configs/enhancement_wb_clahe.json"))
         frozen_path = ROOT / (args.recipe_evidence or Path("Documenti/evidenze/daniel/giorno-06-enhancement.json"))
@@ -80,6 +85,17 @@ def main():
         enhanced_provenance = {"recipe_path": str(recipe_path), "recipe_file_sha256": sha256(recipe_path),
                                "frozen_reference_sha256": frozen["recipe_sha256"],
                                "evidence_path": str(frozen_path), "evidence_file_sha256": sha256(frozen_path)}
+        if shared:
+            from seaclear.shared_views import AlternatingViewLoader, PairedValidationDataset, VIEWS, export_shared, validate_shared
+            shared_path = ROOT / (args.shared_config or Path("configs/shared_views_cpu.json"))
+            shared_spec = json.loads(shared_path.read_text(encoding="utf-8"))
+            if (shared_spec["training"] != "alternate_successful_updates_raw_first"
+                    or shared_spec["checkpoint_selection_view"] != "C_MEAN" or shared_spec["checkpoint_threshold"] != .5
+                    or shared_spec["fusion"] != "float32_probability_mean_at_model_resolution_before_reprojection"
+                    or shared_spec["views"] != list(VIEWS) or shared_spec["learned_gate"] is not False
+                    or shared_spec["threshold_selection"] != "same_frozen_grid_independently_for_each_view_after_shared_checkpoint_selection"):
+                raise ValueError("Specifiche C diverse dal percorso implementato e verificato.")
+            recipe_sources.append(shared_path)
     elif args.recipe or args.recipe_evidence:
         raise ValueError("Specificare --method B_ENHANCED per usare una ricetta.")
     if not synthetic:
@@ -131,11 +147,13 @@ def main():
     comparison = None
     if recipe is not None:
         effective.update(enhancement_recipe=recipe, enhancement_recipe_reference_sha256=frozen["recipe_sha256"])
+        if shared:
+            effective["shared_views"] = shared_spec
         if not synthetic:
             reference_path = ROOT / "Documenti/evidenze/daniel/giorno-05-A-finale.json"
             reference = json.loads(reference_path.read_text(encoding="utf-8"))["run_report"]
             common = {k: v for k, v in effective.items()
-                      if k not in {"enhancement_recipe", "enhancement_recipe_reference_sha256"}}
+                      if k not in {"enhancement_recipe", "enhancement_recipe_reference_sha256", "shared_views"}}
             common["method"] = "A_RAW"
             if reference["status"] != "PASSED" or reference["training"]["completed_epochs"] != 20 or common != reference["config"]:
                 raise ValueError("Dati, inizializzazione, loss o budget di B diversi dalla A completata.")
@@ -154,13 +172,18 @@ def main():
             raise ValueError("Dati, inizializzazione o configurazione cambiati: non riprendere.")
     datasets = {s: PilotDataset(root / "manifest.csv", split=s, size=config["size"],
                                mean=config["mean"], std=config["std"]) for s in ("train", "val")}
-    if recipe is not None:
+    if shared:
+        validation_dataset = PairedValidationDataset(datasets["val"], recipe)
+    elif recipe is not None:
         # Stessa vista in training, validation, ricerca della soglia e inferenza.
         datasets = {s: EnhancedDataset(ds, recipe) for s, ds in datasets.items()}
     generator = torch.Generator().manual_seed(config["seed"])
     train_loader = DataLoader(datasets["train"], batch_size=config["batch_size"], shuffle=True,
                               generator=generator, num_workers=0)
-    val_loader = DataLoader(datasets["val"], batch_size=config["batch_size"], shuffle=False, num_workers=0)
+    if shared:
+        train_loader = AlternatingViewLoader(train_loader, recipe, updates=progress["updates"] if args.resume else 0)
+    val_loader = DataLoader(validation_dataset if shared else datasets["val"],
+                            batch_size=config["batch_size"], shuffle=False, num_workers=0)
     sources = list((ROOT / "src/seaclear").glob("*.py")) + [Path(__file__).resolve(), ROOT / args.config] + recipe_sources
     hashes = {}
     for source in sources:
@@ -194,13 +217,22 @@ def main():
     begin = perf_counter()
     try:
         if args.train:
+            extra = {"validation_fn": validate_shared} if shared else {}
             result = train_raw(model, train_loader, val_loader, effective, output,
                                checked["manifest_sha256"], generator,
-                               resume=resume if args.resume else None, stop_after_epoch=args.stop_after_epoch)
+                               resume=resume if args.resume else None, stop_after_epoch=args.stop_after_epoch, **extra)
             report["training"] = result
             report["optimizer_updates_this_invocation"] = result["updates_this_invocation"]
             report["network_training_budget_consumed"] = int(not synthetic and not args.resume and result["updates"] > 0)
             checkpoint = output / "checkpoint_best.pt"
+            if shared and not result["partial"]:
+                grid = json.loads((output / "thresholds.json").read_text(encoding="utf-8"))
+                thresholds = {view: select_threshold([r["views"][view] for r in grid])["threshold"] for view in VIEWS}
+                final = torch.load(checkpoint, map_location="cpu", weights_only=True)
+                final["selected_thresholds"] = thresholds
+                from seaclear.baseline import atomic_save
+                atomic_save(final, checkpoint)
+                (output / "thresholds-by-view.json").write_text(json.dumps(thresholds, indent=2) + "\n", encoding="utf-8")
         else:
             checkpoint = (ROOT / args.predict_from).resolve()
         state = torch.load(checkpoint, map_location="cpu", weights_only=True)
@@ -213,7 +245,16 @@ def main():
         predictions = output / ("predictions-" + invocation.stem)
         predictions.mkdir()
         report["predictions_directory"] = predictions.relative_to(ROOT).as_posix()
-        report["validation_export"] = export_probabilities(model, val_loader, predictions, config["size"], threshold)
+        if shared:
+            thresholds = state.get("selected_thresholds", {view: .5 for view in VIEWS})
+            if state["selected_threshold"] is not None and "selected_thresholds" not in state:
+                raise ValueError("Checkpoint C finale privo delle tre soglie.")
+            report["validation_export"] = export_shared(model, val_loader, predictions, config["size"], thresholds)
+            report["selected_thresholds"] = thresholds
+            for view in VIEWS:
+                report["validation_export"]["views"][view]["index"] = (predictions / view / "index.csv").relative_to(ROOT).as_posix()
+        else:
+            report["validation_export"] = export_probabilities(model, val_loader, predictions, config["size"], threshold)
         report["status"] = "PASSED"
     except Exception:
         report["status"] = "FAILED"

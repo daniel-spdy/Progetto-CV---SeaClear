@@ -1,0 +1,11 @@
+{
+  "description": "Specifiche aggiuntive di C: stessa rete e configurazione comune A/B, una vista per aggiornamento, un solo checkpoint scelto dalla media 50/50. Le tre viste conservano separatamente il formato delle predizioni gia condiviso.",
+  "config_id": "p12-cpu-c-shared-v1",
+  "training": "alternate_successful_updates_raw_first",
+  "checkpoint_selection_view": "C_MEAN",
+  "checkpoint_threshold": 0.5,
+  "fusion": "float32_probability_mean_at_model_resolution_before_reprojection",
+  "views": ["C_RAW", "C_ENHANCED", "C_MEAN"],
+  "threshold_selection": "same_frozen_grid_independently_for_each_view_after_shared_checkpoint_selection",
+  "learned_gate": false
+}

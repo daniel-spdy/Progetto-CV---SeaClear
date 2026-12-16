@@ -1,0 +1,31 @@
+{
+  "status": "READY_AWAITING_COMMIT_AND_RECEIPT",
+  "archive": "outputs/consegna-emilio-C-shared-finale.zip",
+  "archive_sha256": "2096b4142b7979a59fdb6837ec5f280b55e85c5d724450ad1599433afed19812",
+  "archive_bytes": 83188293,
+  "receipt_files_verified": 580,
+  "completed_epochs": 20,
+  "optimizer_updates": 2000,
+  "selected_epoch": 7,
+  "thresholds": {
+    "C_RAW": 0.5,
+    "C_ENHANCED": 0.3,
+    "C_MEAN": 0.45
+  },
+  "post_packaging_checks": {
+    "status": "PASSED",
+    "crc_and_all_580_hashes": true,
+    "three_standard_indices": true,
+    "150_maps_masks_and_panels": true,
+    "checkpoint_load_cpu": true,
+    "completed_epochs_20_updates_2000": true,
+    "best_epoch_and_three_thresholds": true,
+    "packaged_sources_and_provenance_match": true,
+    "runtime_sources_unchanged_during_C": true,
+    "A_B_archives_unchanged": true,
+    "documentation_links_exist": true,
+    "pip_check_passed": true,
+    "compile_with_warnings_as_errors": true,
+    "git_diff_check_passed": true
+  }
+}

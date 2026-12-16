@@ -1,0 +1,157 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T21:32:03.482126+00:00",
+  "responsible": "Daniel Spedicato",
+  "commands": [
+    {
+      "name": "continuo",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "C_SHARED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\continuo"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "prima-epoca",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "C_SHARED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\ripreso",
+        "--stop-after-epoch",
+        "1"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ripresa",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "C_SHARED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\ripreso",
+        "--resume",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\ripreso\\checkpoint_last.pt"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "inferenza",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "C_SHARED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--predict-from",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\continuo\\checkpoint_best.pt",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\inferenza"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "regressione-RAW",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "A_RAW",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\regressione-RAW"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "checkpoint-C-come-RAW-rifiutato",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "A_RAW",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--predict-from",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\continuo\\checkpoint_best.pt",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\metodo-errato"
+      ],
+      "returncode": 1
+    },
+    {
+      "name": "fusione-errata-rifiutata",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "C_SHARED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--shared-config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\config-errata.json",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-08-C-sintetico\\non-deve-partire"
+      ],
+      "returncode": 1
+    }
+  ],
+  "exact_last_and_best_resume_equality": true,
+  "missing_best_reconstructed": true,
+  "partial_updates_before_resume": 1,
+  "successful_update_parity_verified": true,
+  "updates_by_view": {
+    "C_RAW": 2,
+    "C_ENHANCED": 1
+  },
+  "invalid_batches_skipped_without_advancing_view": true,
+  "checkpoint_selected_by_mean_iou": true,
+  "float32_probability_mean_verified": true,
+  "identical_probability_maps_on_replay": 9,
+  "identical_masks_on_replay": 9,
+  "RAW_exact_regression_against_previous_trainer": true,
+  "wrong_method_and_wrong_fusion_rejected": true,
+  "real_optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "source_sha256": {
+    "scripts/run_baseline.py": "b39c18ba5935bfe3a81982a13645e925a3bf07440c7a939b4ecb05bca0689b33",
+    "scripts/check_shared_training.py": "acd113ffde29523dd5c689703f6cffd5eddef8fe532a723b37ad76e1cb952af6",
+    "src/seaclear/shared_views.py": "a5b0c9fbaa0ff4dd2b4719d1fa6d35ac6538574bf1762b9aec039f806bcba12c",
+    "src/seaclear/baseline.py": "3b40329bd693719c264fa458cbc4f7e2a393654b58d705d19c24378e3f0c74e9"
+  }
+}

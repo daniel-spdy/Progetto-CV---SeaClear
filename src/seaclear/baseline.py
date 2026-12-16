@@ -159,7 +159,7 @@ def atomic_save(payload, path):
 
 
 def train_raw(model, train_loader, val_loader, config, output, manifest_sha256, generator,
-              *, resume=None, stop_after_epoch=None):
+              *, resume=None, stop_after_epoch=None, validation_fn=validate_original):
     """Esegue il ciclo A con ultima epoca atomica e migliore ricostruibile.
 
     Il migliore e incorporato nell'ultimo checkpoint: un crash tra le due
@@ -212,12 +212,14 @@ def train_raw(model, train_loader, val_loader, config, output, manifest_sha256, 
                 updates += 1
                 record = {"update": updates, "sample_ids": list(batch["sample_id"]),
                           "loss": {k: v.item() for k, v in loss.items()}}
+                if "training_view" in batch:
+                    record["view"] = batch["training_view"]
                 epoch_log.append(record)
                 log.write(json.dumps({"epoch": epoch + 1, **record,
                                       "compute_seconds": perf_counter() - begin}) + "\n")
                 log.flush()
             validation_begin = perf_counter()
-            validation = validate_original(model, val_loader, config["size"],
+            validation = validation_fn(model, val_loader, config["size"],
                                            [config["checkpoint_selection"]["threshold"]])[0]
             validation_seconds = perf_counter() - validation_begin
             if validation["iou"] is None:
@@ -241,7 +243,7 @@ def train_raw(model, train_loader, val_loader, config, output, manifest_sha256, 
     model.load_state_dict(best["model_state"])
     selected = None
     if end == config["epochs"]:
-        grid = validate_original(model, val_loader, config["size"], config["threshold_selection"]["grid"])
+        grid = validation_fn(model, val_loader, config["size"], config["threshold_selection"]["grid"])
         selected = select_threshold(grid)
         (output / "thresholds.json").write_text(json.dumps(grid, indent=2) + "\n", encoding="utf-8")
     materialize_best(best, config, manifest_sha256, output, selected=selected)

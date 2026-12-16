@@ -489,3 +489,46 @@ nome storico e verifica ora entrambe le baseline. `check_ab_comparability.py`
 confronta configurazioni, cronologie e risultati verificati. La prova
 `check_two_views.py` usa soltanto fixture e inizializzazione comune, senza
 addestrare o attivare C. Nessuno di questi controlli richiede nuove corse reali.
+
+## Giorno 8: attivazione di C
+
+La [decisione su C e il contratto delle viste](daniel/giorno-08-decisione-C.md)
+aggiornano la precedente proposta di attesa. C riusa rete, inizializzazione,
+dati, loss e budget di A/B. Il comando usa `--method C_SHARED`; la specifica
+aggiuntiva `configs/shared_views_cpu.json` documenta alternanza, selezione del
+checkpoint, media e soglie. Non modificare la configurazione comune A/B.
+
+La prima epoca reale e la ripresa sono state avviate con:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_baseline.py --method C_SHARED --train --data-root outputs/sviluppo-ricevuto --output outputs/C-shared-p12-cpu-v1-seed42 --readiness-evidence Documenti/evidenze/emilio/giorno-04-sviluppo-e-consegna.md --stop-after-epoch 1
+.\.venv\Scripts\python.exe scripts/run_baseline.py --method C_SHARED --train --data-root outputs/sviluppo-ricevuto --output outputs/C-shared-p12-cpu-v1-seed42 --readiness-evidence Documenti/evidenze/emilio/giorno-04-sviluppo-e-consegna.md --resume outputs/C-shared-p12-cpu-v1-seed42/checkpoint_last.pt
+```
+
+Sono comandi di provenienza, non istruzioni per creare altre copie reali.
+Una sola corsa, massimo 2.000 aggiornamenti; una sola vista per passo,
+con ripristino della parita alla ripresa. Ogni cartella C_RAW/C_ENHANCED/C_MEAN
+contiene il proprio indice standard. Per valutare tutte le viste, l'adattatore
+`evaluate_shared_views.py` richiama le funzioni di Emilio mantenendo i nomi C:
+la CLI originale dei domini elenca ancora A/B e non va usata con un nome errato.
+
+## Giorno 9: inferenza e verifica di C completata
+
+La [nota finale di C](daniel/giorno-09-C-finale.md) riporta risultati, limiti,
+tempi e consegna `outputs/consegna-emilio-C-shared-finale.zip`, con SHA-256
+e `receipt.json`. La corsa reale è completata: non riavviarla da zero.
+Per rigenerare le tre viste dallo stesso migliore, in una cartella nuova:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_baseline.py --method C_SHARED --data-root outputs/sviluppo-ricevuto --predict-from outputs/C-shared-p12-cpu-v1-seed42/checkpoint_best.pt --output outputs/verifica-inferenza-C-nuova
+.\.venv\Scripts\python.exe scripts/evaluate_shared_views.py --run outputs/verifica-inferenza-C-nuova --output outputs/verifica-metriche-C-nuova
+```
+
+Chi riceve lo ZIP può passare all'adattatore la cartella estratta, con
+`report.json`, `receipt.json` e le tre cartelle degli indici alla radice.
+Il ricalcolo dal pacchetto è verificato e non dipende dai percorsi originali
+di Daniel. I valori delle tre soglie sono nel checkpoint e nel rapporto.
+`check_shared_training.py` ricrea autonomamente le fixture e usa lo ZIP B
+come riferimento del trainer precedente; servono ambiente CPU e inizializzazione
+comune. Usare un output nuovo. `check_shared_final.py` verifica la corsa C
+locale dopo nuova inferenza e valutazione nei percorsi con suffissi finali.

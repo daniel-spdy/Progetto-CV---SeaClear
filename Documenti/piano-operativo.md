@@ -334,19 +334,28 @@ Evidenze salvate o note:
 **Daniel**
 
 - [x] Chiudere B e salvare il checkpoint. I file migliore e ultimo della consegna di Daniel sono stati riletti e verificati.
-- [ ] Decidere con Emilio se avviare C usando la stessa architettura.
-- [ ] Chiudere la scelta architetturale.
+- [x] Decidere con Emilio se avviare C usando la stessa architettura.
+- [x] Chiudere la scelta architetturale.
 
 **Verifica congiunta della giornata**
 
-- [ ] Tabella A/B. Decisione scritta su C e sulle estensioni. Da questo punto vale lo stop a nuove architetture.
+- [x] Tabella A/B. Decisione scritta su C e sulle estensioni. Da questo punto vale lo stop a nuove architetture.
 
 [Confronto, disponibilità e proposta per il giorno 8](evidenze/emilio/giorno-08-confronto-e-decisione.md)
 · [Rapporto con hash, gruppi e tempi](evidenze/emilio/giorno-08-confronto-risorse.json).
-La proposta è proseguire con A/B e tenere C in attesa. Restano da registrare la
-decisione condivisa sulle estensioni e la conferma architetturale del giorno 8.
-L'architettura in uso resta U-Net con MobileNetV3-Small e dopo il giorno 8 vale
-la regola del corso sulle nuove architetture.
+La proposta iniziale di Emilio lasciava C in attesa. Daniel ha poi riferito
+il consenso di Emilio e autorizzato l'avvio di C: [decisione e contratto](evidenze/daniel/giorno-08-decisione-C.md).
+Architettura definitiva U-Net con MobileNetV3-Small congelato; nessuna nuova
+architettura dopo il giorno 8. Attive C-RAW, C-Enhanced e media 50/50;
+gate appreso escluso. Il collaudo e la prima epoca reale sono verificati.
+Budget ora 5/6: una sola corsa C, da proseguire senza riavvii da zero.
+
+Daniel ha [ricalcolato il nuovo controllo di Emilio](evidenze/daniel/giorno-08-allineamento-emilio.md):
+50 righe degli errori, transizioni e galleria coincidono; verificati anche
+checkpoint, tempi e conteggi dei gruppi di Bistrina. Nessun passaggio tecnico
+da recuperare prima della decisione. L'assenza di gruppi riservati riguarda
+il gate appreso; C con fusione deterministica resta subordinata a decisione
+e margine di lavoro esplicito, ora registrati nel successivo verbale di decisione.
 
 ### Giorno 9
 
@@ -356,13 +365,29 @@ la regola del corso sulle nuove architetture.
 
 **Daniel**
 
-- [ ] Se C è attivo, completare il training a viste alternate ed esportare entrambe le probabilità. Altrimenti consolidare riproduzione A/B e tempi.
+- [x] Se C è attivo, completare il training a viste alternate ed esportare entrambe le probabilità. Altrimenti consolidare riproduzione A/B e tempi.
 
 **Verifica congiunta della giornata**
 
 - [ ] Predizioni allineate delle due viste oppure A/B consolidato.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze salvate o note:
+
+- Daniel: [C completata e consegna](evidenze/daniel/giorno-09-C-finale.md),
+  [verifiche finali](evidenze/daniel/giorno-09-C-finale.json) e
+  [ricevuta dello ZIP](evidenze/daniel/giorno-09-C-consegna.json).
+  Venti epoche e 2.000 aggiornamenti, 1.000 per vista; unico migliore epoca 7,
+  scelto dalla media a soglia 0,5. Soglie finali RAW 0,50, Enhanced 0,30, media 0,45.
+  Centocinquanta NPY e PNG identici in nuova inferenza, media float32 esatta,
+  ordine dei campioni e contatori verificati.
+- [Confronto A/B/C](evidenze/daniel/giorno-09-confronto-ABC.csv): IoU C-RAW
+  0,94093675, C-Enhanced 0,93885495, media 0,93991214. La media supera A
+  di 0,093088 punti percentuali, ma non supera C-RAW. FP bio ancora elevati;
+  supporto robot nullo. Budget 5/6, Lokrum chiuso.
+- [Collaudo portabile](evidenze/daniel/giorno-09-C-verifica-portabilita.json)
+  e [ricalcolo dagli indici ricevuti](evidenze/daniel/giorno-09-C-verifica-trasporto.json)
+  superati. Ricezione e analisi delle tre viste nella copia di Emilio,
+  affidabilità e verifica congiunta restano aperte.
 
 ### Giorno 10
 
