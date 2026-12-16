@@ -1,0 +1,114 @@
+{
+  "description": "Configurazione tecnica A RAW e B Enhanced fissata da Daniel per il recupero P12, con verifica incrociata delle consegne di Emilio. Stessi dati, inizializzazione, loss e budget. Prima delle corse ufficiali completare pacchetto, maschere e quasi duplicati; prima di B congelare la ricetta Enhanced.",
+  "config_id": "p12-cpu-ab-v1",
+  "status": "fissata_da_daniel_verifica_tecnica_completata",
+  "selection_id": "p12-cpu-v1",
+  "development_manifest": "manifests/p12-cpu-v1-sviluppo.csv",
+  "development_manifest_sha256": "22a82eef89d34bebdeef6ac33a5ee016f66af41dd8bd851b11ba08a5a56c5051",
+  "development_counts": {
+    "train": 200,
+    "val": 50
+  },
+  "development_package": null,
+  "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+  "model": "unet_mobilenet_v3_small",
+  "encoder_weights": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+  "freeze_encoder": true,
+  "freeze_encoder_batchnorm": true,
+  "initialization_checkpoint": "outputs/day3-candidate-cpu/initialization.pt",
+  "initialization_receipt": "outputs/day3-candidate-cpu/initialization.json",
+  "seed": 42,
+  "device": "cpu",
+  "torch_threads": 2,
+  "num_workers": 0,
+  "size": 256,
+  "batch_size": 2,
+  "epochs": 20,
+  "expected_updates_per_epoch": 100,
+  "maximum_updates_per_run": 2000,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "scheduler": null,
+  "early_stopping": false,
+  "loss": "cross_entropy_plus_foreground_soft_dice",
+  "dice_weight": 1.0,
+  "dice_smooth": 1e-06,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "geometry": {
+    "resize": "letterbox",
+    "rgb_interpolation": "bilinear",
+    "mask_interpolation": "nearest",
+    "padding": "centered_zero",
+    "padding_valid": false
+  },
+  "augmentation": "none_for_both_methods",
+  "checkpoint_selection": {
+    "metric": "aggregated_debris_iou",
+    "split": "val",
+    "threshold": 0.5,
+    "tie_break": "earliest_epoch"
+  },
+  "threshold_selection": {
+    "after_checkpoint_selection": true,
+    "split": "val",
+    "grid": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "tie_break": "closest_to_0.5_then_lower"
+  },
+  "checkpoint_policy": {
+    "last": "every_completed_epoch",
+    "best": "same_validation_rule_for_both_methods",
+    "resume": "last_completed_epoch",
+    "persistent_copy": "required_for_colab"
+  },
+  "variants": {
+    "A": {
+      "view": "RAW",
+      "preprocessing": "identity"
+    },
+    "B": {
+      "view": "Enhanced",
+      "preprocessing": "white_balance_then_clahe",
+      "recipe_status": "da_validare_e_congelare_al_giorno_6"
+    }
+  },
+  "preflight_required": [
+    "development_package_verified",
+    "masks_and_geometry_verified",
+    "near_duplicates_checked",
+    "day3_technical_review_passed",
+    "same_initialization_hash_for_A_and_B",
+    "enhanced_recipe_frozen_before_B"
+  ],
+  "skipped_invalid_batch_policy": "skip_without_optimizer_step_and_log_ids_for_both_methods",
+  "day3_review": "Documenti/evidenze/daniel/giorno-03-verifica-tecnica.json"
+}

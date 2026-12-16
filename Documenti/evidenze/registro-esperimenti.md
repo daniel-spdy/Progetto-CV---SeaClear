@@ -546,3 +546,120 @@ Dettagli, interpretazione e SHA-256 nei
 [risultati del giorno 3 di Emilio](emilio/giorno-03-campione-e-maschere.md).
 Il profilo definitivo A/B attende misure e configurazione di Daniel.
 Corse di rete consumate da questa verifica pari a zero.
+
+## 2026-12-16 — Daniel verifica la consegna del giorno 3
+
+Revisionato il commit di Emilio `a455d0315cb7b7e927a3fa18259d9ac849f7e18c`:
+chiusura del giorno 2, evidenze di ricezione e ricalcolo, pannello del checkpoint,
+selezione del recupero CPU, codice e manifest del giorno 3, aggiornamenti al
+protocollo e al piano. Il pannello è coerente con la predizione vuota già
+verificata. La ricezione da parte di Emilio chiude le precedenti attività di
+consegna; non serve ripetere il pilota o la prova Colab.
+
+Eseguito nella `.venv` di Daniel `scripts/select_day3_sample.py --output
+outputs/verifiche/giorno-03-ricezione-daniel`. I due CSV coincidono byte per
+byte con quelli versionati; hash e quote per camera confermati. Nessuna
+sovrapposizione con i 20 ID del pilota e nessun duplicato JPEG esatto tra split.
+Decodificati i 250 JPEG di sviluppo: tutti RGB 1920 × 1080 e leggibili. Per
+Lokrum esclusivamente selezione amministrativa e hash dei byte compressi,
+senza decodifica o ispezione delle annotazioni di test.
+
+Le cinque maschere per ciascun frame sono correttamente ancora assenti:
+saranno materializzate da Emilio al giorno 4. Il manifest versionato è relativo
+alla radice del repository e non può essere passato direttamente al lettore
+del pilota, che risolve i percorsi rispetto alla cartella del manifest.
+Il futuro pacchetto di sviluppo deve conservare gli ID e rendere coerente
+questa radice, come già previsto nella consegna di Emilio.
+
+Evidenza salvata in [ricezione dei manifest](daniel/giorno-03-ricezione-manifest.json).
+Nessun aggiornamento del modello. Restano le task di Daniel del giorno 3:
+ripresa verificata, misure rappresentative, scelta dei pesi iniziali e della
+configurazione comune A/B. Non assegnate spunte per attività ancora da svolgere.
+
+## 2026-12-16 — Daniel, ripresa CPU e proposta comune A/B
+
+Implementati ripristino di modello, Adam, seed e generatori in
+`src/seaclear/train.py`, con ripresa dall'ultima epoca completata. Config e
+manifest devono coincidere; un checkpoint intermedio senza cursore del sampler
+viene respinto. `scripts/check_resume.py` ha confrontato esecuzione continua e
+interrotta/ripresa in tre processi su sole immagini sintetiche. Coincidono
+esattamente pesi, Adam, loss, batch e stati casuali finali. Verificati anche i
+rifiuti per config, manifest e checkpoint incompleto. Evidenza:
+[ripresa sintetica](daniel/giorno-03-ripresa-sintetica.json).
+
+Scaricati e verificati i pesi ufficiali
+`MobileNet_V3_Small_Weights.IMAGENET1K_V1`. Salvato lo stato iniziale comune A/B,
+prima dei passi di ottimizzazione sintetici, con SHA-256
+`fde09de53659721d96b2925af5426a36964e02d486fbd58d5bfb6485dc548aad`.
+Ricevuta con URL, hash completo e fonte delle condizioni d'uso.
+`scripts/profile_candidate.py` ha verificato encoder e BatchNorm congelati,
+decoder aggiornabile, checkpoint riletto e inferenza sul pilota.
+Media dei sei batch sintetici dopo due iniziali: 0,102506 s per
+forward/loss/backward/Adam; caricamento reale medio 0,148542 s/batch.
+Validation di otto immagini con caricamento/forward: 1,054557 s; salvataggio
+checkpoint medio 0,027961 s. Evidenza:
+[profilo del candidato CPU](daniel/giorno-03-profilo-candidato-cpu.json).
+
+Preparata `configs/baseline_ab_cpu.json`: stessa U-Net, inizializzazione,
+loss e geometria, 20 epoche proposte per A e B. Stima indicativa del costo
+misurato circa 21,2 minuti per due corse, circa 63,5 minuti con fattore 3.
+Sono esclusi il costo Enhanced, metriche originali ed esportazione; non è
+una misura completa di A/B. Servono ancora conferma congiunta, disponibilità
+oraria, pacchetto di sviluppo, quasi duplicati e controlli del giorno 4.
+
+La regressione della prova sintetica del giorno 1 è passata con loss entro
+la tolleranza 1e-6 e tutti i controlli sui pixel ignorati. Rapporto in
+`outputs/verifiche/giorno-03-regressione-sintetica.json`. Nessun aggiornamento
+su dati reali: questa giornata non aggiunge una corsa al budget.
+
+La [nota per Emilio](daniel/giorno-03-metodo-e-consegna.md) raccoglie decisioni,
+limiti e comandi. Prima versione del pacchetto, poi sostituita ed eliminata
+nel controllo prima del commit, con i seguenti dati storici:
+32.513.915 byte, SHA-256
+`a1539b588a0137f0483ab14ee308d07707f42b34f8ad1df1d6eb736876386426`:
+CRC e 42 hash verificati; inizializzazione, checkpoint sintetici, fixture,
+rapporti e sorgenti conservati. [Ricevuta](daniel/giorno-03-pacchetto-consegna.json).
+ZIP e SHA-256 ammessi nel prossimo commit; ricezione di Emilio ancora da attestare.
+Spuntate ripresa, misura del candidato e preparazione config; scelta definitiva
+e verifica congiunta restano aperte.
+
+Controllo finale superato: dipendenze coerenti, sintassi Python e JSON,
+collegamenti dei documenti e lettura dei checkpoint direttamente dallo ZIP.
+Gli hash dei sorgenti coincidono con quelli dei rapporti delle prove.
+Rimossi il checkpoint artificiale usato per il test negativo e il checkpoint
+successivo ai soli passi del profilo sintetico; risultati delle verifiche e
+dimensioni misurate restano nei rapporti. Conservati inizializzazione comune,
+due stati della ripresa e archivio di consegna verificato.
+
+## 2026-12-16 — Scelte fissate da Daniel e chiusura tecnica del giorno 3
+
+Daniel ha richiesto esplicitamente di fissare le scelte e completare il
+controllo incrociato. Fissati CPU 256 px e batch 2, U-Net con encoder ImageNet
+congelato, inizializzazione comune, CE + Dice, Adam a 0,001 e 20 epoche per
+metodo, massimo 2.000 aggiornamenti. Parametri numerici invariati rispetto
+alle misure già salvate; la configurazione originale della prova è conservata
+separatamente in `outputs/day3-candidate-cpu/executed-config.json`.
+
+Il [verbale tecnico](daniel/giorno-03-verifica-tecnica.md) e il
+[rapporto macchina](daniel/giorno-03-verifica-tecnica.json) documentano
+15 controlli superati tra consegne di Emilio e prove di Daniel: manifest,
+tassonomia, siti/split, policy, profilo, inizializzazione e comparabilità A/B.
+Spuntate le due voci rimaste nel giorno 3 come scelta di Daniel e verifica
+tecnica incrociata nella sua copia. Il verbale non attesta una firma personale
+di Emilio o una nuova ricezione, che potranno essere registrate dopo il push.
+Maschere, quasi duplicati, overlay e misura sul pacchetto definitivo restano
+controlli prima di A; ricetta e costo Enhanced prima di B.
+
+Pacchetto aggiornato `outputs/consegna-emilio-day3-daniel.zip`, 32.519.319 byte,
+SHA-256 `1624600b38485fa7c19e00ccd5bd68648803c891197c85613989114706b7eadc`.
+Verificati CRC e 45 hash; inclusi configurazione fissata, snapshot misurato e
+verbale, con inizializzazione invariata. La prima versione è stata conservata
+temporaneamente e poi rimossa nel controllo prima del commit. Nessun aggiornamento del modello.
+
+Controllo finale della consegna: inizializzazione, checkpoint di ripresa e
+rapporti della prima versione coincidono con quelli della versione attuale;
+la configurazione misurata è conservata byte per byte nello snapshot dedicato.
+Eliminati soltanto ZIP, SHA-256 e ricevuta della prima versione superata.
+Il commit deve includere lo ZIP attuale da 32.519.319 byte, il relativo SHA-256,
+codice, configurazioni e le evidenze del giorno 3. La condivisione si completa
+con commit e push; la ricezione di Emilio resta da registrare.

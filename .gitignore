@@ -34,3 +34,7 @@ __pycache__/
 
 # Cartella Colab completa: pacchetti di avvio e archivi originali delle prove
 !/outputs/colab/
+
+# Consegna del giorno 3: inizializzazione A/B e verifiche di Daniel
+!/outputs/consegna-emilio-day3-daniel.zip
+!/outputs/consegna-emilio-day3-daniel.zip.sha256

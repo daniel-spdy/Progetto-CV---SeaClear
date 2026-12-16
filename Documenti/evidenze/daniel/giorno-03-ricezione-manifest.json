@@ -1,0 +1,91 @@
+{
+  "status": "PASSED",
+  "responsible": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-16T09:31:09.675071+00:00",
+  "reviewed_commit": "a455d0315cb7b7e927a3fa18259d9ac849f7e18c",
+  "selection_id": "p12-cpu-v1",
+  "selection_reproduced_byte_for_byte": true,
+  "selection_report": {
+    "selection_id": "p12-cpu-v1",
+    "seed": 42,
+    "config_sha256_lf": "fc344fa3b95a44b4516409f67439650357091a0a5c6c2d68d9e60cbc56fd640b",
+    "available_by_camera_after_pilot_exclusion": {
+      "train": {
+        "Bluerobotics HD": 240,
+        "Paralenz Vaquita Gen 2": 250,
+        "SIP-E323CV": 95
+      },
+      "val": {
+        "Bluerobotics HD": 81,
+        "Paralenz Vaquita": 32
+      },
+      "test": {
+        "Bluerobotics HD": 270,
+        "Paralenz Vaquita Gen 2": 35,
+        "SIP-E323CV": 169
+      }
+    },
+    "selected_by_camera": {
+      "train": {
+        "Bluerobotics HD": 82,
+        "Paralenz Vaquita Gen 2": 85,
+        "SIP-E323CV": 33
+      },
+      "val": {
+        "Bluerobotics HD": 36,
+        "Paralenz Vaquita": 14
+      },
+      "test": {
+        "Bluerobotics HD": 57,
+        "Paralenz Vaquita Gen 2": 7,
+        "SIP-E323CV": 36
+      }
+    },
+    "selected_counts": {
+      "train": 200,
+      "val": 50,
+      "test": 100
+    },
+    "development_pilot_overlap": 0,
+    "groups": {
+      "Bistrina": 200,
+      "Slano": 50,
+      "Lokrum": 100
+    },
+    "training_gate_group_reserved": false,
+    "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+    "exact_jpeg_duplicate_groups_within_split": [],
+    "exact_jpeg_duplicates_across_splits": 0,
+    "test_decoded_images": 0,
+    "test_annotations_used_for_selection": 0,
+    "manifest_sha256": {
+      "p12-cpu-v1-sviluppo.csv": "22a82eef89d34bebdeef6ac33a5ee016f66af41dd8bd851b11ba08a5a56c5051",
+      "p12-cpu-v1-test.csv": "ceb81fc96ce2b0ab0ad80c98e6d29cb972bef9a20a0a73cbb4a966a88b5e3cb4"
+    }
+  },
+  "development_images_decoded": 250,
+  "development_rgb_and_geometry_verified": true,
+  "development_pilot_overlap": 0,
+  "missing_future_mask_files": {
+    "mask_path": 250,
+    "valid_path": 250,
+    "bio_path": 250,
+    "robot_path": 250,
+    "conflict_path": 250
+  },
+  "mask_absence_expected": true,
+  "test_images_decoded": 0,
+  "test_annotations_inspected": 0,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "limits": [
+    "I manifest versionati hanno percorsi relativi alla radice del repository; PilotDataset attende percorsi relativi alla radice del pacchetto. Attendere il pacchetto di sviluppo di Emilio o concordare un adattamento.",
+    "Le maschere sono pianificate per il giorno 4; nessun batch del nuovo campione e stato passato al modello."
+  ],
+  "next_daniel_tasks": [
+    "Verificare salvataggio e ripresa del training.",
+    "Misurare il profilo candidato senza avviare un nuovo pilota reale da zero.",
+    "Fissare architettura, encoder preaddestrato, loss e budget.",
+    "Preparare la configurazione comune A/B e concordare il profilo con Emilio."
+  ]
+}

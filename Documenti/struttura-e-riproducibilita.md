@@ -29,6 +29,9 @@ scripts/
   package_pilot.py              # archivio verificato da consegnare a Emilio
   prepare_colab_day2.py         # snapshot verificato per Colab prima del commit
   profile_pilot.py              # tempi del pilota reale senza aggiornare i pesi
+  check_resume.py               # confronto sintetico continuo/ripreso in processi nuovi
+  profile_candidate.py          # pesi ImageNet e costi CPU senza training reale
+  package_day3.py               # inizializzazione comune e verifiche per Emilio
 configs/                        # profilo, mapping, configurazioni delle corse
 manifests/                      # CSV selezionati e relative impronte
 src/seaclear/

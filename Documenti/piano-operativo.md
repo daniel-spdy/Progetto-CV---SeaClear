@@ -137,21 +137,41 @@ A/B e la prova di ripresa del training. Budget usato 2 corse su 6.
 
 **Daniel**
 
-- [ ] Provare salvataggio e ripresa.
-- [ ] Misurare il profilo più promettente.
-- [ ] Fissare U-Net, pesi iniziali, loss e budget.
-- [ ] Preparare la configurazione condivisa per A e B.
+- [x] Provare salvataggio e ripresa. Su CPU a fine epoca, confronto esatto tra esecuzione continua e ripresa in un processo nuovo su dati sintetici.
+- [x] Misurare il profilo più promettente. Candidato preaddestrato CPU 256 px e batch 2: Adam su fixture, caricamento e inferenza sul pilota; stima orientativa con limiti espliciti.
+- [x] Fissare U-Net, pesi iniziali, loss e budget. Scelte fissate da Daniel: CPU 256 px, encoder ImageNet congelato, CE + Dice, 20 epoche e massimo 2.000 aggiornamenti per metodo; inizializzazione A/B identica verificata.
+- [x] Preparare la configurazione condivisa per A e B. `configs/baseline_ab_cpu.json`, scelte tecniche fissate; ricetta Enhanced da congelare al giorno 6.
 
 **Verifica congiunta della giornata**
 
-- [ ] Manifest con hash, mapping verificato, profilo scelto e configurazione. Il campione pilota resta identificabile separatamente.
+- [x] Manifest con hash, mapping verificato, profilo scelto e configurazione. Controllo tecnico incrociato delle evidenze di Emilio e Daniel nella copia di Daniel, con sua autorizzazione; 15 controlli superati. Ricezione del nuovo incremento e osservazioni di Emilio da registrare dopo la condivisione, senza presumere una sua firma.
 
 La parte dati di Emilio è pronta nel [rapporto del giorno 3](evidenze/emilio/giorno-03-campione-e-maschere.md).
 Il campione di recupero `p12-cpu-v1` riporta 200 Bistrina, 50 Slano e 100 Lokrum.
 I 20 ID del pilota sono separati dal nuovo campione e i manifest sono riproducibili
-con gli stessi hash. Per chiudere la verifica congiunta servono le misure e la
-configurazione di Daniel. Il controllo dei quasi duplicati e le maschere su disco
+con gli stessi hash. Misure, configurazione e controllo incrociato di Daniel
+sono completati nel [verbale tecnico](evidenze/daniel/giorno-03-verifica-tecnica.md).
+Il controllo dei quasi duplicati e le maschere su disco
 restano al giorno 4.
+
+Ricezione nella copia di Daniel verificata il 16 dicembre 2026:
+[controllo dei manifest](evidenze/daniel/giorno-03-ricezione-manifest.json).
+Rigenerati entrambi i CSV con identità byte per byte e verificata la lettura
+RGB dei 250 JPEG di sviluppo, senza decodificare Lokrum. Le cinque maschere
+per ciascun frame sono destinazioni future e non sono ancora presenti.
+I manifest versionati hanno radice nel repository; il lettore del pilota usa
+invece la radice del pacchetto. Attendere il pacchetto di sviluppo con percorsi
+adattati prima del batch definitivo. Questo controllo di ricezione è distinto
+dalle verifiche di ripresa e profilo completate da Daniel e riportate sotto.
+
+Proseguimento di Daniel: [metodo e consegna del giorno 3](evidenze/daniel/giorno-03-metodo-e-consegna.md),
+[ripresa sintetica](evidenze/daniel/giorno-03-ripresa-sintetica.json) e
+[profilo del candidato CPU](evidenze/daniel/giorno-03-profilo-candidato-cpu.json).
+Scaricati e verificati i pesi ufficiali ImageNet, salvata l'inizializzazione
+comune A/B. Nessun aggiornamento su immagini reali. Il profilo di recupero e
+il tetto di 20 epoche sono fissati da Daniel; i tempi effettivi saranno verificati
+sul pacchetto completo. Maschere e quasi duplicati restano al giorno 4.
+La chiusura è tecnica: nuova ricezione e osservazioni di Emilio non sono presunte.
 
 ### Giorno 4
 

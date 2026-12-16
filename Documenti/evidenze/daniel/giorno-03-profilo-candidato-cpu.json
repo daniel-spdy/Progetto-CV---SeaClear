@@ -1,0 +1,232 @@
+{
+  "status": "PASSED",
+  "responsible": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-16T09:36:47.332858+00:00",
+  "commit_base": "a455d0315cb7b7e927a3fa18259d9ac849f7e18c",
+  "source_sha256": {
+    "scripts/profile_candidate.py": "030f95f3ea205acc4c82369925bba8ec7f0b909ef18a6ffcf5b49a2352a53aeb",
+    "src/seaclear/model.py": "d2bfefef04b013bcfd8b57b6cdbaaa28c35b81a62f87691cc9e3e443b9b53488",
+    "src/seaclear/train.py": "45332d10b8e794c697b369b5c47a25ac37654fa30e2e3734f08d24dd58ed9031",
+    "configs/baseline_ab_cpu.json": "fcc45bb57e7aed170ff4950f04cf2ab3a06822476ac6da579bd9fe7b82a8179f"
+  },
+  "config": {
+    "description": "Configurazione tecnica comune proposta da Daniel per A RAW e B Enhanced nel recupero P12. Stessi dati, inizializzazione, loss e budget. Attendere maschere, quasi duplicati, conferma congiunta e ricetta Enhanced prima delle corse ufficiali.",
+    "config_id": "p12-cpu-ab-v1",
+    "status": "proposta_da_confermare_con_emilio",
+    "selection_id": "p12-cpu-v1",
+    "development_manifest": "manifests/p12-cpu-v1-sviluppo.csv",
+    "development_manifest_sha256": "22a82eef89d34bebdeef6ac33a5ee016f66af41dd8bd851b11ba08a5a56c5051",
+    "development_counts": {
+      "train": 200,
+      "val": 50
+    },
+    "development_package": null,
+    "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+    "model": "unet_mobilenet_v3_small",
+    "encoder_weights": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+    "freeze_encoder": true,
+    "freeze_encoder_batchnorm": true,
+    "initialization_checkpoint": "outputs/day3-candidate-cpu/initialization.pt",
+    "initialization_receipt": "outputs/day3-candidate-cpu/initialization.json",
+    "seed": 42,
+    "device": "cpu",
+    "torch_threads": 2,
+    "num_workers": 0,
+    "size": 256,
+    "batch_size": 2,
+    "epochs": 20,
+    "expected_updates_per_epoch": 100,
+    "maximum_updates_per_run": 2000,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "scheduler": null,
+    "early_stopping": false,
+    "loss": "cross_entropy_plus_foreground_soft_dice",
+    "dice_weight": 1.0,
+    "dice_smooth": 1e-06,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "geometry": {
+      "resize": "letterbox",
+      "rgb_interpolation": "bilinear",
+      "mask_interpolation": "nearest",
+      "padding": "centered_zero",
+      "padding_valid": false
+    },
+    "augmentation": "none_for_both_methods",
+    "checkpoint_selection": {
+      "metric": "aggregated_debris_iou",
+      "split": "val",
+      "threshold": 0.5,
+      "tie_break": "earliest_epoch"
+    },
+    "threshold_selection": {
+      "after_checkpoint_selection": true,
+      "split": "val",
+      "grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "tie_break": "closest_to_0.5_then_lower"
+    },
+    "checkpoint_policy": {
+      "last": "every_completed_epoch",
+      "best": "same_validation_rule_for_both_methods",
+      "resume": "last_completed_epoch",
+      "persistent_copy": "required_for_colab"
+    },
+    "variants": {
+      "A": {
+        "view": "RAW",
+        "preprocessing": "identity"
+      },
+      "B": {
+        "view": "Enhanced",
+        "preprocessing": "white_balance_then_clahe",
+        "recipe_status": "da_validare_e_congelare_al_giorno_6"
+      }
+    },
+    "preflight_required": [
+      "development_package_verified",
+      "masks_and_geometry_verified",
+      "near_duplicates_checked",
+      "joint_compute_profile_confirmed",
+      "same_initialization_hash_for_A_and_B",
+      "enhanced_recipe_frozen_before_B"
+    ],
+    "skipped_invalid_batch_policy": "skip_without_optimizer_step_and_log_ids_for_both_methods"
+  },
+  "device": "cpu",
+  "cpu": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+  "python": "3.13.14",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0",
+    "pycocotools": "2.0.11"
+  },
+  "initialization": {
+    "description": "Stato iniziale comune A/B, prima di ogni aggiornamento: stesso encoder ImageNet e stesso decoder da seed 42.",
+    "checkpoint": "outputs/day3-candidate-cpu/initialization.pt",
+    "checkpoint_sha256": "fde09de53659721d96b2925af5426a36964e02d486fbd58d5bfb6485dc548aad",
+    "weights_enum": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+    "weights_url": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+    "weights_file_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+    "weights_bytes": 10306551,
+    "weights_cache_path": "C:\\Users\\danie\\.cache\\torch\\hub\\checkpoints\\mobilenet_v3_small-047dcff4.pth",
+    "seed": 42,
+    "code_license": "torchvision: BSD-3-Clause; vedere la licenza del progetto sorgente",
+    "weights_terms_source": "https://docs.pytorch.org/vision/stable/models.html",
+    "weights_terms_note": "I pesi derivano da ImageNet-1K; conservare fonte e condizioni dei dati di origine, distinte dalla licenza del codice."
+  },
+  "weights_download_and_read_seconds": 1.9949080000515096,
+  "parameters": {
+    "total": 2121186,
+    "trainable": 1194178
+  },
+  "synthetic_profile": {
+    "warmup_batches": 2,
+    "measured_batches": 6,
+    "optimizer_updates": 8,
+    "batch_seconds": [
+      0.10268840001663193,
+      0.10331979999318719,
+      0.11711210000794381,
+      0.09893330000340939,
+      0.098386500030756,
+      0.09459410002455115
+    ],
+    "mean_forward_loss_backward_adam_seconds": 0.10250570001274657,
+    "losses": [
+      1.543616533279419,
+      1.4998435974121094,
+      1.4474945068359375,
+      1.3428218364715576,
+      1.3421846628189087,
+      1.1671347618103027,
+      1.1391266584396362,
+      0.9823604822158813
+    ],
+    "encoder_unchanged": true,
+    "decoder_changed": true
+  },
+  "pilot_loading": {
+    "batches": 6,
+    "batch_seconds": [
+      0.16287550004199147,
+      0.15097310004057363,
+      0.13573719997657463,
+      0.14492549997521564,
+      0.1455596000305377,
+      0.1511785999755375
+    ],
+    "mean_seconds": 0.14854158334007175
+  },
+  "pilot_validation": {
+    "samples": 8,
+    "forward_seconds": [
+      0.04090159997576848,
+      0.028857900004368275,
+      0.0358787999721244,
+      0.027890199969988316
+    ],
+    "loading_and_forward_seconds": 1.054557499999646,
+    "includes_metrics_or_export": false
+  },
+  "checkpoint": {
+    "save_seconds": [
+      0.022802599996794015,
+      0.03140719997463748,
+      0.029674299992620945
+    ],
+    "mean_seconds": 0.027961366654684145,
+    "bytes": 18218939,
+    "reload_verified": true
+  },
+  "memory": {
+    "peak_working_set_bytes": 475164672,
+    "scope": "processo Python completo, inclusi runtime e librerie"
+  },
+  "rough_raw_estimate": {
+    "seconds_per_epoch": 31.75163544358899,
+    "seconds_for_20_epochs": 635.0327088717798,
+    "seconds_for_two_runs_before_enhancement_and_metrics": 1270.0654177435597,
+    "safety_factor_for_planning": 3,
+    "provisional_planning_seconds_two_runs": 3810.196253230679
+  },
+  "real_optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "limits": [
+    "I passi Adam sono sintetici; le immagini reali servono solo a caricamento e inferenza.",
+    "Stima orientativa: validation su 8 campioni scalata a 50, senza metriche originali o esportazione.",
+    "Costo White Balance e CLAHE ancora da misurare; non e una stima completa di B.",
+    "Confermare sul pacchetto di sviluppo prima delle corse A/B; disponibilita oraria da concordare."
+  ]
+}

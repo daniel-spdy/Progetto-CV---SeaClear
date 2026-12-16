@@ -322,3 +322,34 @@ Lo script seleziona per metadati e controlla i duplicati esatti sui byte JPEG.
 Il [rapporto di Emilio](emilio/giorno-03-campione-e-maschere.md) descrive i
 percorsi, i gruppi e il trattamento dei pixel. Il giorno 4 userà soltanto il
 manifest di sviluppo per generare e verificare i derivati.
+
+## Giorno 3 di Daniel: ripresa e configurazione A/B
+
+Risultati, scelte e limiti nella [nota di metodo e consegna](daniel/giorno-03-metodo-e-consegna.md).
+Le verifiche usano la `.venv` CPU esistente; non richiedono altre dipendenze.
+Con destinazioni nuove, dalla radice:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_resume.py --output outputs/verifica-ripresa-day3
+.\.venv\Scripts\python.exe scripts/profile_candidate.py --output outputs/verifica-candidato-day3
+```
+
+Il primo comando usa solo fixture sintetiche e tre processi per confrontare
+training continuo e ripreso. Il secondo scarica i pesi ufficiali ImageNet
+quando mancano in cache, misura Adam su fixture e caricamento/inferenza sul
+pilota in `outputs/pilota-ricevuto/`. Non aggiorna il modello su dati reali.
+
+La configurazione `configs/baseline_ab_cpu.json` contiene le scelte fissate
+da Daniel, con [verifica tecnica incrociata](daniel/giorno-03-verifica-tecnica.md).
+Non è il comando di avvio delle baseline. Lo script `run_pilot.py` resta dedicato
+al pilota del giorno 2: non usarlo per avviare A/B con questa configurazione.
+La ripresa verificata in `train_epochs` è a fine epoca su CPU, con ripristino
+di Adam e degli stati casuali; la selezione su validation sarà collegata al
+ciclo delle baseline insieme al pacchetto di sviluppo.
+
+Il pacchetto `outputs/consegna-emilio-day3-daniel.zip` conserva sorgenti,
+rapporti, fixture, checkpoint sintetici e inizializzazione A/B. È ammesso nel
+prossimo commit insieme al suo SHA-256. Emilio deve estrarlo in una cartella
+nuova e verificare `receipt.json`; la struttura interna conserva i percorsi
+del repository. La nota di consegna indica hash dell'inizializzazione,
+tempi misurati, decisioni fissate e controlli del giorno 4 prima delle corse ufficiali.

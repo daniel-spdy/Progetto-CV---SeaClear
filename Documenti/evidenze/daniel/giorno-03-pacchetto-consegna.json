@@ -1,0 +1,8 @@
+{
+  "status": "READY_AWAITING_COMMIT_AND_RECEIPT",
+  "archive": "outputs/consegna-emilio-day3-daniel.zip",
+  "archive_sha256": "1624600b38485fa7c19e00ccd5bd68648803c891197c85613989114706b7eadc",
+  "archive_bytes": 32519319,
+  "receipt_files_verified": 45,
+  "initialization_sha256": "fde09de53659721d96b2925af5426a36964e02d486fbd58d5bfb6485dc548aad"
+}
