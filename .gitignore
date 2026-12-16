@@ -46,3 +46,7 @@ __pycache__/
 # Prima epoca ufficiale di A RAW: pesi e predizioni per Emilio
 !/outputs/consegna-emilio-A-raw-ep01.zip
 !/outputs/consegna-emilio-A-raw-ep01.zip.sha256
+
+# Baseline RAW completata: consegna definitiva su Slano per Emilio
+!/outputs/consegna-emilio-A-raw-finale.zip
+!/outputs/consegna-emilio-A-raw-finale.zip.sha256

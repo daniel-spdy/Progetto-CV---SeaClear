@@ -226,16 +226,28 @@ completato; continuazione di A alle epoche 2–20 prevista al giorno 5.
 
 **Daniel**
 
-- [ ] Completare A.
-- [ ] Scegliere il checkpoint secondo la regola di validation.
-- [ ] Esportare predizioni e tempi.
-- [ ] Ripetere l'inferenza dal checkpoint.
+- [x] Completare A.
+- [x] Scegliere il checkpoint secondo la regola di validation.
+- [x] Esportare predizioni e tempi.
+- [x] Ripetere l'inferenza dal checkpoint.
 
 **Verifica congiunta della giornata**
 
 - [ ] Baseline A riproducibile, scheda dati, prima figura e tabella.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze salvate o note:
+
+- Daniel: [A RAW finale](evidenze/daniel/giorno-05-A-finale.md),
+  [verifiche complete](evidenze/daniel/giorno-05-A-finale.json) e
+  [ricevuta dello ZIP](evidenze/daniel/giorno-05-A-consegna.json).
+  Completate 20 epoche e 2.000 aggiornamenti della stessa corsa; budget
+  cumulativo 3/6. Migliore epoca 6, soglia finale 0,45 dalla griglia fissata.
+  Nuova inferenza: 50 NPY e 50 PNG identici, conteggi indipendenti verificati.
+  IoU Slano 0,938981, appena +0,112026 punti percentuali sul riferimento
+  tutto rifiuto; falsi positivi bio circa 91,456%, supporto robot nullo.
+  Tempi e curve conservati nella consegna finale. Nessuna apertura di Lokrum.
+- Restano ricezione e ricalcolo di Emilio, scheda dati e prima tabella/figura:
+  la verifica congiunta della giornata rimane aperta.
 
 ### Giorno 6
 

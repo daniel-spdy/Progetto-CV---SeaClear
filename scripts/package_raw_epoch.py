@@ -1,8 +1,8 @@
-"""Consegna la prima epoca ufficiale di A RAW con pesi, predizioni e verifiche.
+"""Consegna uno stato parziale o finale di A RAW con pesi, predizioni e verifiche.
 
 L'indice resta alla radice e usa gli stessi due campi concordati con Emilio.
-Lo ZIP e una fotografia dell'epoca 1: la corsa originale potra poi proseguire
-senza riscrivere questa consegna o modificare la configurazione a 20 epoche.
+La fotografia dell'epoca 1 resta distinta dalla consegna finale. La stessa
+configurazione a 20 epoche e lo stesso formato servono per entrambe.
 """
 
 import argparse
@@ -21,23 +21,33 @@ def sha256(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", choices=("ep01", "finale"), default="ep01")
     parser.add_argument("--run", type=Path, default=Path("outputs/A-raw-p12-cpu-v1-seed42"))
-    parser.add_argument("--replay", type=Path, default=Path("outputs/A-raw-p12-cpu-v1-seed42-inferenza-ep01"))
-    parser.add_argument("--evaluation", type=Path, default=Path("outputs/A-raw-p12-cpu-v1-seed42-valutazione-ep01"))
-    parser.add_argument("--output", type=Path, default=Path("outputs/consegna-emilio-A-raw-ep01.zip"))
+    parser.add_argument("--replay", type=Path)
+    parser.add_argument("--evaluation", type=Path)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    run, replay, evaluation, output = (ROOT / p for p in (args.run, args.replay, args.evaluation, args.output))
+    run = ROOT / args.run
+    replay = ROOT / args.replay if args.replay else run.with_name(run.name + "-inferenza-" + args.stage)
+    evaluation = ROOT / args.evaluation if args.evaluation else run.with_name(run.name + "-valutazione-" + args.stage)
+    output = ROOT / (args.output or Path("outputs/consegna-emilio-A-raw-" + args.stage + ".zip"))
     if output.exists() or not output.resolve().is_relative_to((ROOT / "outputs").resolve()):
         raise ValueError("Scegliere uno ZIP nuovo dentro outputs/.")
     report = json.loads((run / "report.json").read_text(encoding="utf-8"))
     repeat = json.loads((replay / "report.json").read_text(encoding="utf-8"))
     metrics = json.loads((evaluation / "metriche.json").read_text(encoding="utf-8"))
-    if report["status"] != "PASSED" or report["synthetic"] or report["training"]["completed_epochs"] != 1:
-        raise ValueError("Serve la prima epoca reale completata di A.")
-    if report["config"]["epochs"] != 20 or not report["training"]["partial"]:
+    completed = 1 if args.stage == "ep01" else 20
+    if report["status"] != "PASSED" or report["synthetic"] or report["training"]["completed_epochs"] != completed:
+        raise ValueError("Le epoche reali completate non corrispondono alla consegna richiesta.")
+    if report["config"]["epochs"] != 20 or report["training"]["partial"] != (args.stage == "ep01"):
         raise ValueError("La configurazione deve conservare il budget a 20 epoche.")
     if repeat["status"] != "PASSED" or repeat["optimizer_updates_this_invocation"] != 0:
         raise ValueError("La nuova inferenza non risulta verificata.")
+    threshold = report["validation_export"]["threshold"]
+    if metrics["threshold"] != threshold or repeat["validation_export"]["threshold"] != threshold:
+        raise ValueError("Soglia diversa tra corsa, inferenza e valutazione.")
+    if args.stage == "finale" and report["training"]["selected_threshold"] is None:
+        raise ValueError("La consegna finale richiede la selezione di soglia gia completata.")
     if sha256(run / "checkpoint_best.pt") != report["checkpoint_sha256"] or repeat["checkpoint_sha256"] != report["checkpoint_sha256"]:
         raise ValueError("Checkpoint diversi tra training e nuova inferenza.")
     predictions, repeated = (ROOT / r["predictions_directory"] for r in (report, repeat))
@@ -63,8 +73,10 @@ def main():
     paths["replay_report.json"] = replay / "report.json"
     paths["code/scripts/evaluate_pilot.py"] = ROOT / "scripts/evaluate_pilot.py"
     paths["code/scripts/package_raw_epoch.py"] = Path(__file__).resolve()
-    for name in ("giorno-04-ricezione-originale.json", "giorno-04-A-prima-epoca.json",
-                 "giorno-04-A-prima-epoca.md"):
+    if args.stage == "finale":
+        paths["code/scripts/check_raw_final.py"] = ROOT / "scripts/check_raw_final.py"
+    prefix = "giorno-04-A-prima-epoca" if args.stage == "ep01" else "giorno-05-A-finale"
+    for name in ("giorno-04-ricezione-originale.json", prefix + ".json", prefix + ".md"):
         paths["provenance/" + name] = ROOT / "Documenti/evidenze/daniel" / name
     for name in ("initialization.pt", "initialization.json"):
         paths["initialization/" + name] = ROOT / "outputs/day3-candidate-cpu" / name
@@ -75,8 +87,10 @@ def main():
             archive.write(path, name)
         generated = {
             "ATTRIBUZIONE.txt": attribution + "Ulteriori derivati: pannelli RGB/riferimento/predizione, probabilita e maschere del modello.\n",
-            "LEGGIMI.md": "# A RAW: prima epoca di 20\n\n"
-            "Tutti i 50 campioni Slano, soglia 0.5, nessuna ricerca di soglia a questa epoca.\n"
+            "LEGGIMI.md": f"# A RAW: consegna {args.stage}, {completed} epoche completate su 20\n\n"
+            f"Tutti i 50 campioni Slano, soglia {threshold}. "
+            + ("Soglia selezionata sulla griglia fissata, dopo la scelta del checkpoint migliore.\n"
+               if args.stage == "finale" else "Nessuna ricerca di soglia a questa epoca.\n") +
             "Verificare receipt.json prima dell'uso. Il percorso della corsa originale nei "
             "rapporti e conservato come provenienza; in questo ZIP index.csv e alla radice.\n"
             "Pesi per inferenza: checkpoint_best.pt. Ripresa: checkpoint_last.pt. "
@@ -85,8 +99,9 @@ def main():
             "risultati, limiti e istruzioni di verifica per Emilio.\n"
             "L'inizializzazione comune e inclusa sotto initialization/ per chi non "
             "l'avesse gia ripristinata dal giorno 3. Il pacchetto dati originale e "
-            "condiviso nel repository; non e duplicato in questa consegna.\n"
-            "A non e conclusa: proseguire la stessa corsa da epoca 2 con config invariata.\n",
+            "condiviso nel repository; non e duplicato in questa consegna.\n" +
+            ("A completata: non rilanciare il training per riprodurre le predizioni.\n"
+             if args.stage == "finale" else "A non e conclusa: proseguire la stessa corsa da epoca 2 con config invariata.\n"),
         }
         if "effective_config.json" not in paths:
             generated["effective_config.json"] = json.dumps(report["config"], indent=2, ensure_ascii=False) + "\n"
@@ -107,9 +122,11 @@ def main():
     output.with_suffix(".zip.sha256").write_text(digest + "  " + output.name + "\n", encoding="utf-8")
     summary = {"status": "READY_AWAITING_COMMIT_AND_RECEIPT", "archive": output.relative_to(ROOT).as_posix(),
                "archive_sha256": digest, "archive_bytes": output.stat().st_size,
-               "receipt_files_verified": len(receipt), "completed_epochs": 1,
-               "configured_epochs": 20, "validation_samples": 50}
-    (ROOT / "Documenti/evidenze/daniel/giorno-04-A-consegna.json").write_text(
+               "receipt_files_verified": len(receipt), "completed_epochs": completed,
+               "configured_epochs": 20, "validation_samples": 50,
+               "selected_epoch": report["training"]["best_epoch"], "selected_threshold": threshold}
+    receipt_name = "giorno-04-A-consegna.json" if args.stage == "ep01" else "giorno-05-A-consegna.json"
+    (ROOT / "Documenti/evidenze/daniel" / receipt_name).write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
 

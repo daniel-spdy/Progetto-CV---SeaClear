@@ -1,0 +1,26 @@
+{
+  "status": "READY_AWAITING_COMMIT_AND_RECEIPT",
+  "archive": "outputs/consegna-emilio-A-raw-finale.zip",
+  "archive_sha256": "14b17ed00adc6858d23d06cff8c346fdb29ba143fdeb9ad8b4cd67662a9ce3c1",
+  "archive_bytes": 52596423,
+  "receipt_files_verified": 186,
+  "completed_epochs": 20,
+  "configured_epochs": 20,
+  "validation_samples": 50,
+  "selected_epoch": 6,
+  "selected_threshold": 0.45,
+  "post_packaging_checks": {
+    "status": "PASSED",
+    "crc_and_all_hashes": true,
+    "checkpoint_load_cpu": true,
+    "final_epoch_and_threshold": true,
+    "effective_config_matches_checkpoint": true,
+    "fifty_probabilities_masks_and_panels": true,
+    "training_sources_unchanged": true,
+    "epoch_1_archive_unchanged": true,
+    "documentation_links_exist": true,
+    "pip_check": "No broken requirements found.",
+    "python_compile_warnings_as_errors": true,
+    "git_diff_check": true
+  }
+}

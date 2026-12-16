@@ -390,3 +390,31 @@ La consegna `outputs/consegna-emilio-A-raw-ep01.zip`, con SHA-256 adiacente,
 pannelli e codice; la nota indica i comandi di verifica e la successiva ripresa.
 Per continuare usare il checkpoint ultimo nella stessa cartella, conservando
 questa fotografia dell'epoca 1. Non rilanciare il training da zero.
+
+## Giorno 5 di Daniel: A RAW finale
+
+La corsa A è ora completata: la precedente sezione conserva la fotografia
+storica dell'epoca 1. La [nota finale](daniel/giorno-05-A-finale.md) riporta
+configurazione, risultati, limiti e comandi di ricezione per Emilio.
+La consegna attuale è `outputs/consegna-emilio-A-raw-finale.zip`, con SHA-256
+adiacente e [ricevuta](daniel/giorno-05-A-consegna.json).
+
+Per riprodurre le probabilità usare il checkpoint migliore finale, in un
+output nuovo, senza training:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_baseline.py --data-root outputs/sviluppo-ricevuto --predict-from outputs/A-raw-p12-cpu-v1-seed42/checkpoint_best.pt --output outputs/verifica-inferenza-A-finale-nuova
+```
+
+Il report indica la cartella `predictions_directory` con l'indice prodotto.
+Per ricalcolare le metriche passare quel `index.csv` a `evaluate_pilot.py`,
+con `--size 256 --threshold 0.45` e un output nuovo. La soglia si applica
+dopo la riproiezione alla risoluzione originale.
+
+`scripts/check_raw_final.py` verifica la corsa locale completa, la nuova
+inferenza salvata con suffisso `-inferenza-finale` e la valutazione con suffisso
+`-valutazione-finale`; produce evidenza JSON e `curve-epoche.csv` senza aggiornare
+la rete. `scripts/package_raw_epoch.py --stage finale` confeziona questi
+risultati in uno ZIP nuovo; rifiuta la sovrascrittura di una consegna esistente.
+La nota finale distingue le verifiche di Daniel dalle attività ancora aperte
+per Emilio e dalla verifica congiunta del giorno 5.

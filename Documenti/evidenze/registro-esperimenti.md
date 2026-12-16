@@ -822,3 +822,44 @@ la corsa originale con checkpoint di ripresa, i dati di sviluppo e la valutazion
 Il report di nuova inferenza è incluso nello ZIP come `replay_report.json`;
 per riconfezionare in futuro servirà ripetere l'inferenza, senza training,
 in una cartella nuova e passarla a `package_raw_epoch.py --replay`.
+
+## 2026-12-16 — A RAW ufficiale completata, giorno 5 di Daniel
+
+Ripresa della stessa corsa `A-raw-p12-cpu-v1-seed42` dalle epoche 2–20,
+base Git `bb443af`, configurazione del giorno 3 e pacchetto originale invariati.
+Eseguiti altri 1.900 aggiornamenti: totale 2.000, 20 epoche complete e tutti
+i 200 ID Bistrina distinti a ogni epoca. Nessuna nuova corsa: cumulativo 3/6.
+Verificati ordine del sampler rispetto al seed, Adam al passo 2.000,
+encoder e buffer congelati e stessa configurazione della prima epoca.
+
+Migliore epoca 6 secondo IoU Slano a soglia 0,5: 0,93851112.
+Dopo il completamento, la griglia fissata seleziona soglia 0,45 sul migliore:
+IoU 0,93898126, Dice 0,96853052, precision 0,94264395, recall 0,99587900.
+TP 8.415.074, FP 512.023, FN 34.822, TN 47.834 sui pixel validi annotati.
+Il riferimento tutto rifiuto vale 0,93786100 IoU: vantaggio di soli 0,112026
+punti percentuali. Falsi positivi bio 512.023/559.857 (circa 91,456%);
+robot non definito, supporto nullo. Predizione foreground sul 99,587% dei pixel
+delle immagini intere. Resta necessario descrivere questo limite nelle analisi.
+Ispezionati nuovamente i pannelli `seaclear_04371` e `seaclear_03924`.
+
+Somma tempi delle 20 epoche CPU: 1.071,554865 s, di cui validation 305,770842 s;
+incluse scritture dei checkpoint. Somma delle due invocazioni di training
+1.160,073582 s, con export e ricerca soglia, senza preparazione iniziale.
+Picco osservato durante la ripresa 553.488.384 byte: massimo finale non garantito.
+Tempi per batch/epoca e curva CSV conservati. Inferenza separata dal migliore:
+50 NPY e 50 PNG identici byte per byte, zero aggiornamenti. Conteggi ricalcolati
+indipendentemente a soglia 0,5 e 0,45, coerenti con validation e valutatore.
+
+[Nota e istruzioni di verifica](daniel/giorno-05-A-finale.md) ·
+[Evidenza completa](daniel/giorno-05-A-finale.json).
+SHA-256 del migliore:
+`030fde1d65e6c88e997f7b53ea6867df6139d16b87c28cc1a567b829c7ed3aa2`.
+Consegna finale `outputs/consegna-emilio-A-raw-finale.zip`, 52.596.423 byte,
+SHA-256 `14b17ed00adc6858d23d06cff8c346fdb29ba143fdeb9ad8b4cd67662a9ce3c1`.
+CRC e 186 hash verificati; [ricevuta](daniel/giorno-05-A-consegna.json).
+Include pesi, inizializzazione, predizioni, metriche, pannelli, sorgenti e log;
+ZIP e SHA-256 ammessi nel prossimo commit. La consegna dell'epoca 1 resta invariata.
+
+Completate le quattro attività di Daniel del giorno 5. Ricezione, ricalcolo,
+scheda dati e prima tabella/figura di Emilio restano da attestare; verifica
+congiunta aperta. B Enhanced non avviata e Lokrum non aperto.
