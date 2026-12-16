@@ -1,4 +1,4 @@
-"""Valuta su Slano le otto predizioni che saranno restituite da Daniel."""
+"""Valuta le predizioni di Slano sul manifest pilota o di sviluppo ricevuto."""
 
 import argparse
 import csv
@@ -64,7 +64,8 @@ def run(args):
         panel.save(output / f"{sid}.jpg", quality=92)
     for values in negative.values():
         values["fp_rate"] = values["fp"] / values["denominator"] if values["denominator"] else None
-    report = {"scope": "Slano, otto immagini pilota, soli pixel annotati non ambigui",
+    # Il formato e i conteggi restano comuni; la descrizione segue il campione effettivo.
+    report = {"scope": f"Slano, {len(dataset)} immagini, soli pixel annotati non ambigui",
               "threshold": args.threshold, "size": args.size,
               "manifest_sha256": hashlib.sha256((args.root / "manifest.csv").read_bytes()).hexdigest(),
               "prediction_index_sha256": hashlib.sha256(args.predictions_index.read_bytes()).hexdigest(),

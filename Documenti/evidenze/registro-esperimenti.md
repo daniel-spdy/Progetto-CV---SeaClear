@@ -738,3 +738,87 @@ Il budget cumulativo resta 2/6. La chiusura congiunta attende la ricezione
 nella copia di chi esegue A, l'avvio reale e la prima epoca tracciata.
 [Consegna del giorno 4](emilio/giorno-04-sviluppo-e-consegna.md)
 · [Rapporto dei controlli](emilio/giorno-04-verifica-sviluppo.json).
+
+## 2026-12-16 — Daniel riceve lo ZIP originale del giorno 4
+
+Revisionati i commit `3d4b206` e `d67f27a`: maschere, geometria, 40 overlay,
+controlli delle contaminazioni e consegna originale del pacchetto di sviluppo.
+Emilio ha anche verificato le nostre consegne e ripetuto il percorso sintetico.
+Lo ZIP ora è effettivamente condiviso da Git; in questa ricezione non viene
+rigenerato. SHA-256
+`dd0b10b02ce7e94d5c84bb5b79ea8c0e6323e72d86054e1d1d9140fa8b7858f8`,
+63.269.984 byte, identici alla consegna pubblicata. Confermati i due checksum,
+CRC e tutti i 1.504 hash. Estratto in una cartella nuova `outputs/sviluppo-ricevuto/`.
+
+Verificati 250 JPEG identici agli originali, COCO filtrato con 1.368 annotazioni,
+40 ID distinti nel registro e relativi checksum. Riesaminati documenti e tavole
+di sviluppo di Emilio, con cavo ROV, organismi e conflitti. Per duplicati e quasi
+duplicati vale il controllo documentato nel suo rapporto: 129 candidati iniziali
+tra split, nessuno corroborato. Questa ricezione non usa immagini di Lokrum.
+
+Preflight locale reale PASSED: 200 Bistrina, 50 Slano, supporto originale e
+ridimensionato identico a quello di Emilio, inizializzazione A/B verificata.
+Provato anche il primo batch train nel modello iniziale: logits `[2,2,256,256]`,
+target int64, validità bool, loss finita 1,437065 e pesi invariati. Nessun passo
+di ottimizzazione e nessuna nuova corsa consumata. `pip check` superato.
+Evidenza completa nella [ricezione originale](daniel/giorno-04-ricezione-originale.json);
+log e rapporti intermedi in `outputs/verifiche/giorno-04-preflight-originale.*`
+e `outputs/verifiche/giorno-04-batch-originale.json`.
+
+La copia è pronta per il prossimo incremento: avvio di A RAW con config a
+20 epoche e arresto dopo la prima epoca per verificare tempi, log e checkpoint.
+La successiva ripresa manterrà la stessa corsa e configurazione. Il controllo
+qui documentato non avvia A; le relative checklist e la chiusura del giorno 4
+restano aperte fino alla prima epoca reale.
+
+## 2026-12-16 — A RAW ufficiale, prima epoca completata
+
+Daniel ha autorizzato l'avvio di A. Corsa `A-raw-p12-cpu-v1-seed42`, base Git
+`d67f27a`, pacchetto originale estratto in `outputs/sviluppo-ricevuto/`, nota
+di readiness di Emilio e inizializzazione comune del giorno 3. CPU, batch 2,
+256 px, seed 42 e config a 20 epoche invariati; usato `--stop-after-epoch 1`.
+Questa è A ufficiale, non un nuovo pilota. Consuma una corsa: cumulativo 3/6.
+
+Completati 100 aggiornamenti sui 200 ID distinti Bistrina, nessun batch saltato.
+Verificati encoder e buffer congelati, decoder aggiornato e Adam al passo 100.
+Checkpoint ultimo/migliore riletti, con stati casuali, config, hash del manifest,
+ricevuta e inizializzazione. Prima epoca 34,147902 s, di cui validation
+10,159664 s; salvataggio e cronologia 0,101081 s. Ciclo ed esportazione
+40,655688 s, esclusi preflight iniziale e caricamento del modello.
+
+Validation Slano a soglia 0,5: TP 8.448.597, FP 558.000, FN 1.299, TN 1.857;
+IoU 0,937910, Dice 0,967960, precision 0,938045 e recall 0,999846.
+Falsi positivi bio 558.000/559.857 (99,668%); robot non definito, supporto nullo.
+Il riferimento tutto rifiuto vale 0,937861 IoU, con differenza di soli
+0,004914 punti percentuali: l'alta IoU preliminare riflette soprattutto il
+supporto sbilanciato. Predizione quasi interamente foreground. Non modificati
+iperparametri o durata; nessuna ricerca di soglia prima del completamento di A.
+
+Nuova inferenza dal migliore in un processo distinto: identici tutti i 50 NPY
+e 50 PNG, zero aggiornamenti. Il valutatore di Emilio conferma i conteggi della
+validation e genera 50 pannelli. Ispezionati i casi `seaclear_04371` e
+`seaclear_03924`. Corretto solo il testo del valutatore per descrivere il numero
+effettivo di immagini; calcoli e formato invariati.
+
+[Risultati e istruzioni](daniel/giorno-04-A-prima-epoca.md) ·
+[Evidenza completa](daniel/giorno-04-A-prima-epoca.json).
+Il packaging è stato controllato anche per nomi duplicati e poi rigenerato:
+nessun cambiamento ai pesi o alle predizioni. Pacchetto finale
+`outputs/consegna-emilio-A-raw-ep01.zip`, 53.086.908 byte,
+SHA-256 `b6976719626a774fb963219c12d120b47b1a2caaf68a9f9bd3f5dd8b16b3b523`,
+CRC e 180 hash verificati. [Ricevuta](daniel/giorno-04-A-consegna.json).
+Conserva anche attribuzione, sorgenti e inizializzazione, senza duplicare il
+pacchetto dati. ZIP e SHA-256 ammessi nel prossimo commit; ricezione e revisione
+di Emilio restano da attestare.
+
+Giorno 4 tecnico completato: maschere e 40 overlay di Emilio, prima epoca di A
+con log/checkpoint di Daniel. Il giorno 5 proseguirà la stessa corsa dalle
+epoche 2–20; non avviata una seconda corsa e non anticipata la chiusura di A.
+
+Pulizia prima del commit: eliminata la cartella duplicata della nuova inferenza
+`outputs/A-raw-p12-cpu-v1-seed42-inferenza-ep01/`, dopo avere verificato che tutti
+i suoi 113 file sono conservati identici nello ZIP finale. Restano intatti
+la corsa originale con checkpoint di ripresa, i dati di sviluppo e la valutazione.
+Il report di nuova inferenza è incluso nello ZIP come `replay_report.json`;
+per riconfezionare in futuro servirà ripetere l'inferenza, senza training,
+in una cartella nuova e passarla a `package_raw_epoch.py --replay`.

@@ -1,0 +1,10 @@
+{
+  "status": "READY_AWAITING_COMMIT_AND_RECEIPT",
+  "archive": "outputs/consegna-emilio-A-raw-ep01.zip",
+  "archive_sha256": "b6976719626a774fb963219c12d120b47b1a2caaf68a9f9bd3f5dd8b16b3b523",
+  "archive_bytes": 53086908,
+  "receipt_files_verified": 180,
+  "completed_epochs": 1,
+  "configured_epochs": 20,
+  "validation_samples": 50
+}

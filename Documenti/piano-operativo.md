@@ -188,14 +188,14 @@ La chiusura è tecnica: nuova ricezione e osservazioni di Emilio non sono presun
 
 **Daniel**
 
-- [x] Verificare normalizzazione, resize e padding. Casi sintetici con valori attesi analitici, geometrie orizzontale/verticale e padding asimmetrico; il pacchetto reale verra ricontrollato al ricevimento.
+- [x] Verificare normalizzazione, resize e padding. Casi sintetici con valori attesi analitici e preflight reale del pacchetto originale superato nella copia di Daniel; primo batch nel modello con logits e loss validi, senza aggiornamenti.
 - [x] Predisporre il percorso A RAW e verificarlo su fixture: preflight, validation originale, checkpoint migliore/ultimo, log, ripresa e inferenza in processi nuovi.
-- [ ] Avviare A RAW.
-- [ ] Salvare log e checkpoint a ogni epoca completata di A reale. Funzionalita gia verificata nel percorso sintetico; da attestare sulla corsa ufficiale.
+- [x] Avviare A RAW. Corsa `A-raw-p12-cpu-v1-seed42`, prima epoca reale completata su 200 Bistrina e validation su 50 Slano; configurazione a 20 epoche invariata.
+- [x] Salvare log e checkpoint a ogni epoca completata di A reale. Prima epoca salvata con ultimo/migliore, Adam, stati casuali e cronologia; verificata inferenza dai pesi in un processo nuovo.
 
 **Verifica congiunta della giornata**
 
-- [ ] Maschere controllate, registro dei 40 overlay e prima corsa A tracciata.
+- [x] Maschere controllate, registro dei 40 overlay e prima corsa A tracciata. Evidenze dati di Emilio e prima epoca di Daniel verificate; consegna delle nuove predizioni pronta, ricezione di Emilio da attestare.
 
 Preparazione di Daniel del 16 dicembre 2026:
 [nota e consegna](evidenze/daniel/giorno-04-preparazione-raw.md),
@@ -204,8 +204,17 @@ Preparazione di Daniel del 16 dicembre 2026:
 La parte di Emilio è completa. [Consegna e istruzioni per Daniel](evidenze/emilio/giorno-04-sviluppo-e-consegna.md)
 · [Registro dei 40 overlay](evidenze/emilio/giorno-04-registro-overlay.csv).
 Il pacchetto pronto per il passaggio è in `outputs/giorno-04-sviluppo/`.
-Restano da registrare la ricezione nella copia di chi esegue A, l'avvio
-di A RAW e il log con checkpoint della prima epoca reale completata.
+Ricezione nella copia di Daniel verificata sullo ZIP originale del commit
+`d67f27a`: [evidenza](evidenze/daniel/giorno-04-ricezione-originale.json).
+SHA-256 e CRC corrispondenti, 1.504 hash verificati; estratto in
+`outputs/sviluppo-ricevuto/`. Preflight reale PASSED su 200/50 immagini,
+inizializzazione comune confermata e batch nel modello verificato prima
+dell'avvio. A RAW ha poi completato la prima epoca: [risultati e consegna](evidenze/daniel/giorno-04-A-prima-epoca.md)
+e [verifica completa](evidenze/daniel/giorno-04-A-prima-epoca.json).
+100 aggiornamenti, checkpoint e 50 predizioni verificati. IoU preliminare
+0,937910 a soglia 0,5, quasi coincidente con il riferimento tutto rifiuto;
+falsi positivi bio circa 99,668%. Nessun tuning anticipato. Giorno 4 tecnico
+completato; continuazione di A alle epoche 2–20 prevista al giorno 5.
 
 ### Giorno 5
 

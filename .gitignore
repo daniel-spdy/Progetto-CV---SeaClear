@@ -42,3 +42,7 @@ __pycache__/
 # Preparazione del giorno 4: prove sintetiche e codice per Emilio
 !/outputs/consegna-emilio-day4-preparazione.zip
 !/outputs/consegna-emilio-day4-preparazione.zip.sha256
+
+# Prima epoca ufficiale di A RAW: pesi e predizioni per Emilio
+!/outputs/consegna-emilio-A-raw-ep01.zip
+!/outputs/consegna-emilio-A-raw-ep01.zip.sha256

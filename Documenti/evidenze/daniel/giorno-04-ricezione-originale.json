@@ -1,0 +1,93 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T13:59:05.312118+00:00",
+  "responsible": "Daniel Spedicato",
+  "commit": "d67f27adb2d432f61b6eb115940f03ecf43a678a",
+  "source_preparation_commit": "3d4b206f64e8f190627309464dbb597ee5a8e505",
+  "mode": "Ricezione ed estrazione dello ZIP originale condiviso da Emilio tramite Git. Nessuna rigenerazione.",
+  "original_archive_received": true,
+  "archive": "outputs/giorno-04-sviluppo/pacchetto-sviluppo-p12-cpu-v1.zip",
+  "archive_sha256": "dd0b10b02ce7e94d5c84bb5b79ea8c0e6323e72d86054e1d1d9140fa8b7858f8",
+  "archive_bytes": 63269984,
+  "published_archive_sha256_matches": true,
+  "crc_verified": true,
+  "receipt_files_verified": 1504,
+  "data_root": "outputs/sviluppo-ricevuto",
+  "preflight": {
+    "status": "PASSED",
+    "counts": {
+      "train": 200,
+      "val": 50
+    },
+    "valid_pixels": {
+      "train": 40711018,
+      "val": 9009753
+    },
+    "resized_valid_pixels": {
+      "train": 723835,
+      "val": 160274
+    },
+    "manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+    "receipt_sha256": "5df39abf60bd771c7dd60c6ed5ca94a7f07d42606cfd567c2fe94ef6176d3c3d",
+    "receipt_files_verified": 1504,
+    "synthetic": false,
+    "initialization_verified": true,
+    "optimizer_updates": 0
+  },
+  "preflight_matches_emilio": true,
+  "original_jpeg_hashes_verified": 250,
+  "filtered_development_annotations": 1368,
+  "overlay_registry_unique_ids": 40,
+  "overlay_registry_sha256": "14cd186b1c266418893cbad89951c6e8b9673dc2638830ed7b660e920974330d",
+  "visual_sheets_reviewed": 5,
+  "duplicate_review_source": "Documenti/evidenze/emilio/giorno-04-verifica-sviluppo.json",
+  "duplicate_review_cross_split_corroborated": 0,
+  "initial_batch": {
+    "status": "PASSED",
+    "kind": "initial_model_forward_only",
+    "device": "cpu",
+    "sample_ids": [
+      "seaclear_02432",
+      "seaclear_02440"
+    ],
+    "image_shape": [
+      2,
+      3,
+      256,
+      256
+    ],
+    "logits_shape": [
+      2,
+      2,
+      256,
+      256
+    ],
+    "target_dtype": "torch.int64",
+    "valid_dtype": "torch.bool",
+    "valid_pixels": 5308,
+    "loss": {
+      "total": 1.4370648860931396,
+      "ce": 0.7268792986869812,
+      "dice": 0.7101856470108032
+    },
+    "weights_unchanged": true,
+    "optimizer_updates": 0,
+    "initialization_sha256": "fde09de53659721d96b2925af5426a36964e02d486fbd58d5bfb6485dc548aad"
+  },
+  "versions_check": "pip check superato, nessuna dipendenza aggiunta o aggiornata.",
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "next_increment": {
+    "method": "A_RAW",
+    "output": "outputs/A-raw-p12-cpu-v1-seed42",
+    "configured_epochs": 20,
+    "proposed_first_stop_after_epoch": 1,
+    "readiness_evidence": "Documenti/evidenze/emilio/giorno-04-sviluppo-e-consegna.md",
+    "started": false
+  },
+  "limits": [
+    "Lokrum non e stato usato da questa ricezione o prova del modello.",
+    "Il controllo delle contaminazioni e degli overlay e quello documentato da Emilio, non un nuovo esperimento.",
+    "Il giorno 4 congiunto si chiude dopo avvio di A e prima epoca con log e checkpoint."
+  ]
+}

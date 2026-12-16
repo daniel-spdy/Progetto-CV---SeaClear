@@ -35,6 +35,7 @@ scripts/
   run_baseline.py               # controllo pacchetto, A RAW, ripresa e inferenza
   check_baseline.py             # percorso RAW completo su fixture sintetiche
   package_day4.py               # checkpoint e predizioni della preparazione sintetica
+  package_raw_epoch.py          # fotografia verificata della prima epoca ufficiale A RAW
 configs/                        # profilo, mapping, configurazioni delle corse
 manifests/                      # CSV selezionati e relative impronte
 src/seaclear/

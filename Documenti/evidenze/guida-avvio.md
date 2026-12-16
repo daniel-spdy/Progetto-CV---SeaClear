@@ -377,3 +377,16 @@ riferimento `--readiness-evidence` alla nota dei controlli del giorno 4.
 La ripresa richiede l'ultimo checkpoint nella stessa cartella; la sola inferenza
 usa `--predict-from` e un output nuovo. Le condizioni e i limiti sono nella nota:
 non applicare questi comandi a un pacchetto incompleto per iniziare A in anticipo.
+
+## A RAW: prima epoca reale completata
+
+La [nota della prima epoca](daniel/giorno-04-A-prima-epoca.md) documenta la
+corsa `outputs/A-raw-p12-cpu-v1-seed42/`, ferma dopo la prima epoca della
+configurazione a 20. Sono verificati dati reali, 100 aggiornamenti, log,
+ultimo/migliore, nuova inferenza e ricalcolo delle metriche sui 50 ID Slano.
+
+La consegna `outputs/consegna-emilio-A-raw-ep01.zip`, con SHA-256 adiacente,
+è ammessa nel prossimo commit. Contiene pesi, indice, probabilità, maschere,
+pannelli e codice; la nota indica i comandi di verifica e la successiva ripresa.
+Per continuare usare il checkpoint ultimo nella stessa cartella, conservando
+questa fotografia dell'epoca 1. Non rilanciare il training da zero.
