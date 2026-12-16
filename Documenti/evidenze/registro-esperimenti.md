@@ -1022,3 +1022,36 @@ fonti. I percorsi originali nei comandi documentano le esecuzioni precedenti
 alla pulizia; i risultati sono conservati negli archivi e nelle evidenze Git.
 Nessuna rimozione dei dati, dell'inizializzazione o dei checkpoint di A/B;
 conservate anche le nuove inferenze e valutazioni richieste dal controllo finale.
+
+## 2026-12-16 — Chiusura congiunta del giorno 6 e giorno 7 di Emilio
+
+Verificati SHA-256, CRC e ricevute degli ZIP Enhanced e B, con 27 e 284 hash.
+Ripetuto l'audit cromatico su 250 frame. I risultati fotometrici per immagine,
+i casi di clipping e tutti i controlli geometrici coincidono. Confermati i
+100 aggiornamenti della prima epoca di B e le tabelle per dominio e dimensione.
+[Verifica congiunta del giorno 6](emilio/giorno-06-verifica-congiunta.md).
+
+Incrociati i 50 ID di Slano e i supporti A/B. Una nuova inferenza B ha riprodotto
+tutte le mappe e maschere originali. Dal confronto a coppie risultano 512.023
+falsi positivi biologici comuni, 47.834 presenti solo in B e 34.822 pixel di
+rifiuto recuperati solo in B. La galleria include due casi di falsi allarmi, un
+recupero di rifiuti e un caso Paralenz con soli positivi validi. Ripetuta su
+fixture anche la prova tecnica delle due viste, con zero aggiornamenti. Budget
+4/6 e Lokrum riservato. [Analisi e galleria del giorno 7](emilio/giorno-07-errori-AB.md).
+
+## 2026-12-16 — Chiusura congiunta del giorno 7 e checkpoint tecnico del giorno 8
+
+Ripetuti controllo di parità A/B e prova delle due viste su fixture, entrambi
+superati. Le cronologie archiviate contano 20 epoche e 2.000 aggiornamenti per
+metodo. Il ricalcolo a coppie riproduce le metriche dei due metodi sui 50 ID
+Slano. [Chiusura congiunta del giorno 7](emilio/giorno-07-verifica-congiunta.md).
+
+Riletti i migliori e gli ultimi checkpoint di A e B con gli hash originali.
+Consolidato il confronto Slano per totale, telecamera e dimensione.
+L'incrocio dei 597 file locali di Bistrina con training e pilota mostra che
+tutti e tre i prefissi di acquisizione candidati sono già rappresentati nel
+training. Rilevati 19 min 20 s e 22 min 13 s per le invocazioni complete
+già eseguite da Daniel. Budget 4/6. La proposta di Emilio è mantenere A/B
+come perimetro operativo e tenere C in attesa della decisione condivisa.
+Nessun aggiornamento aggiunto e Lokrum riservato.
+[Checkpoint tecnico del giorno 8](emilio/giorno-08-confronto-e-decisione.md).

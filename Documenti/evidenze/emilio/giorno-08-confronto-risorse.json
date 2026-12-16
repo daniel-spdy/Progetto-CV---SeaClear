@@ -1,0 +1,208 @@
+{
+  "status": "TECHNICAL_CHECKS_COMPLETED_TEAM_DECISION_PENDING",
+  "architecture": "unet_mobilenet_v3_small",
+  "checkpoints": {
+    "A_RAW": {
+      "archive_local_extraction": "outputs/A-raw-finale-ricevuta",
+      "best_sha256": "030fde1d65e6c88e997f7b53ea6867df6139d16b87c28cc1a567b829c7ed3aa2",
+      "last_sha256": "1db3af10a4672472d5a4043b8575fd154d1de571962186d19d8da0238f7cb29b",
+      "best_epoch": 6,
+      "threshold": 0.45,
+      "last_completed_epoch": 20,
+      "updates": 2000
+    },
+    "B_ENHANCED": {
+      "archive_local_extraction": "outputs/B-enhanced-finale-ricevuta",
+      "best_sha256": "110bc01a87b75ef54007127cac436a8f88ddb829c2d50d1687dd1a3896afaf54",
+      "last_sha256": "e966ff088c201a2734d9cfd61bb42ccf233a8931ace3b4e859164fdf950069aa",
+      "best_epoch": 1,
+      "threshold": 0.45,
+      "last_completed_epoch": 20,
+      "updates": 2000
+    }
+  },
+  "validation_comparison": [
+    {
+      "method": "A_RAW",
+      "best_epoch": 6,
+      "threshold": 0.45,
+      "tp": 8415074,
+      "fp": 512023,
+      "fn": 34822,
+      "tn": 47834,
+      "valid_pixels": 9009753,
+      "iou": 0.9389812605983161,
+      "dice": 0.9685305161830934,
+      "precision": 0.942643952451732,
+      "recall": 0.995879002534469,
+      "bio_fp_rate": 0.9145603252259059,
+      "bio_valid": 559857,
+      "robot_fp_rate": null,
+      "robot_valid": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "best_epoch": 1,
+      "threshold": 0.45,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0,
+      "bio_fp_rate": 1.0,
+      "bio_valid": 559857,
+      "robot_fp_rate": null,
+      "robot_valid": 0
+    }
+  ],
+  "domains": [
+    {
+      "level": "gruppo",
+      "category": "Slano",
+      "images": 50,
+      "valid_pixels": 9009753,
+      "bio_valid": 559857,
+      "robot_valid": 0,
+      "a_iou": 0.9389812605983161,
+      "b_iou": 0.937861004624655,
+      "reference_all_debris_iou": 0.937861004624655,
+      "b_minus_a_iou_pp": -0.11202559736610551
+    },
+    {
+      "level": "telecamera",
+      "category": "Bluerobotics HD",
+      "images": 36,
+      "valid_pixels": 6368413,
+      "bio_valid": 559857,
+      "robot_valid": 0,
+      "a_iou": 0.9145564037725025,
+      "b_iou": 0.9120884590870598,
+      "reference_all_debris_iou": 0.9120884590870598,
+      "b_minus_a_iou_pp": -0.24679446854426468
+    },
+    {
+      "level": "telecamera",
+      "category": "Paralenz Vaquita",
+      "images": 14,
+      "valid_pixels": 2641340,
+      "bio_valid": 0,
+      "robot_valid": 0,
+      "a_iou": 0.9974285779187837,
+      "b_iou": 1.0,
+      "reference_all_debris_iou": 1.0,
+      "b_minus_a_iou_pp": 0.25714220812163013
+    },
+    {
+      "level": "totale",
+      "category": "tutte",
+      "images": 50,
+      "valid_pixels": 9009753,
+      "bio_valid": 559857,
+      "robot_valid": 0,
+      "a_iou": 0.9389812605983161,
+      "b_iou": 0.937861004624655,
+      "reference_all_debris_iou": 0.937861004624655,
+      "b_minus_a_iou_pp": -0.11202559736610551
+    }
+  ],
+  "sizes": [
+    {
+      "band": "piccola",
+      "instances": 113,
+      "frames_single_band": 7,
+      "a_mean_recall": 0.9969647863101175,
+      "b_mean_recall": 1.0,
+      "a_single_band_iou": 0.6437721257195596,
+      "b_single_band_iou": 0.628886841499128
+    },
+    {
+      "band": "media",
+      "instances": 70,
+      "frames_single_band": 6,
+      "a_mean_recall": 0.991818500949823,
+      "b_mean_recall": 1.0,
+      "a_single_band_iou": 0.7081456392113304,
+      "b_single_band_iou": 0.6844988209417662
+    },
+    {
+      "band": "grande",
+      "instances": 33,
+      "frames_single_band": 2,
+      "a_mean_recall": 0.9973071055627367,
+      "b_mean_recall": 1.0,
+      "a_single_band_iou": 0.9911765856406325,
+      "b_single_band_iou": 1.0
+    }
+  ],
+  "group_verification": {
+    "training_groups": {
+      "Bistrina": 200
+    },
+    "hints_and_counts": {
+      "without_documented_acquisition_hint": {
+        "available": 498,
+        "train": 167,
+        "pilot": 8,
+        "others": 323
+      },
+      "Bistrina/video/2021_09_16_16_15_03_Front": {
+        "available": 44,
+        "train": 15,
+        "pilot": 3,
+        "others": 26
+      },
+      "Bistrina/video/2021_09_16_17_00_17_Front_fixed_twice": {
+        "available": 17,
+        "train": 7,
+        "pilot": 0,
+        "others": 10
+      },
+      "Bistrina/video/2021_09_17_11_24_42_Front": {
+        "available": 38,
+        "train": 11,
+        "pilot": 1,
+        "others": 26
+      }
+    },
+    "known_held_out_independent_training_groups_for_learned_gate": 0
+  },
+  "timings_seconds_observed_Daniel": [
+    {
+      "method": "A_RAW",
+      "epoch_seconds_sum": 1071.554865199956,
+      "validation_seconds_sum": 305.770842399972,
+      "training_invocations_seconds_sum": 1160.0735823999858,
+      "final_export_seconds": 9.564340199984144
+    },
+    {
+      "method": "B_ENHANCED",
+      "epoch_seconds_sum": 1268.2439867999055,
+      "validation_seconds_sum": 305.3087487000739,
+      "training_invocations_seconds_sum": 1333.045698700007,
+      "final_export_seconds": 11.791252299968619
+    }
+  ],
+  "training_budget": {
+    "consumed": 4,
+    "maximum": 6,
+    "remaining": 2
+  },
+  "local_C_state": "NOT_STARTED",
+  "proposal_to_review": "Complete P12 with A and B. Keep C, learned fusion and dependent extensions pending a joint decision and explicit available time before day 10.",
+  "lokrum_images_used": 0,
+  "new_training_runs": 0,
+  "sources_sha256": {
+    "manifests/p12-cpu-v1-sviluppo.csv": "22a82eef89d34bebdeef6ac33a5ee016f66af41dd8bd851b11ba08a5a56c5051",
+    "Documenti/evidenze/emilio/giorno-01-associazione-immagini.csv": "4a5e0d6afd55a152fa213ce9bab1799fd9324b1814235293bb4513b7de842785",
+    "configs/pilot_day2.json": "cfa9d834ee2888ff0959af5d51827efcdacc1ab17e6c2a708e254e62b4d7c5d3",
+    "outputs/giorno-08-parita-AB/rapporto.json": "b901d0a5c1fa3c086c0d93419c476368e751e9fc3145664bf6e6c6034111825f",
+    "Documenti/evidenze/emilio/giorno-06-slano-A-domini.csv": "9df475faf9b582b1f04572f669c86ab5136ee284932a6f4cd6002deee97ef940",
+    "Documenti/evidenze/emilio/giorno-06-slano-A-dimensioni.csv": "c4885dc7e4040dbaad114a4705866ab5d82d49bb4ef75945840fb76d28ea73d6",
+    "outputs/verifica-emilio-B-domini/domini.csv": "a3505d1b9a632a5e7d5d888b45662e9fc758d530262a28e35cc5cfe1b0d92ff9",
+    "outputs/verifica-emilio-B-domini/dimensioni.csv": "cecd6d97220bae042f2d2124d59c3959718ffbfeaa5b683f6da58499663607ba"
+  }
+}

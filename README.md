@@ -15,3 +15,6 @@
 - [Chiusura del giorno 2 con metriche e pannello](Documenti/evidenze/emilio/giorno-02-chiusura.md)
 - [Giorno 3 di Emilio, campione e regole delle maschere](Documenti/evidenze/emilio/giorno-03-campione-e-maschere.md)
 - [Giorno 5, verifica di A RAW su Slano](Documenti/evidenze/emilio/giorno-05-verifica-RAW.md)
+- [Giorno 6, verifica congiunta della ricetta Enhanced](Documenti/evidenze/emilio/giorno-06-verifica-congiunta.md)
+- [Giorno 7 di Emilio, errori A/B e galleria di Slano](Documenti/evidenze/emilio/giorno-07-errori-AB.md)
+- [Giorno 8, confronto A/B e proposta sulle estensioni](Documenti/evidenze/emilio/giorno-08-confronto-e-decisione.md)

@@ -266,12 +266,11 @@ Evidenze salvate o note:
 
 **Verifica congiunta della giornata**
 
-- [ ] Ricetta di correzione documentata e codice di valutazione pronto per B.
+- [x] Ricetta di correzione documentata, audit ripetuto e codice di valutazione verificato sulle predizioni reali di B.
 
-Valutatore pronto per le predizioni di B. Con A riproduce i conteggi del giorno 5 e
-gestisce i denominatori nulli. La ricetta e i controlli di Daniel sono ora disponibili;
-resta da attestare la revisione incrociata della nuova consegna nella copia di Emilio.
-[Regole e ricalcolo](evidenze/emilio/giorno-06-fasce-e-domini.md).
+La [verifica congiunta](evidenze/emilio/giorno-06-verifica-congiunta.md) conferma
+250 frame con target, validità, geometria e padding identici, due casi di clipping
+rivisti e tabelle B riprodotte nella copia di Emilio. [Regole e ricalcolo](evidenze/emilio/giorno-06-fasce-e-domini.md).
 
 Daniel ha [verificato nella propria copia](evidenze/daniel/giorno-06-allineamento-emilio.md)
 le fasce e le tabelle di Emilio usando le predizioni finali di A: risultati
@@ -285,15 +284,15 @@ Batch nel modello verificato senza aggiornamenti. [Consegna per Emilio](evidenze
 pronta. [Collegamento e prima epoca di B verificati](evidenze/daniel/giorno-06-B-prima-epoca.md):
 100 aggiornamenti reali, 200 ID distinti e checkpoint riletti; collaudo sintetico
 di ripresa esatta superato. Budget ora 4/6. La stessa corsa è stata poi completata
-alle epoche 2–20 nel giorno 7; ricezione e revisione incrociata di Emilio da attestare.
+alle epoche 2–20 nel giorno 7. Ricezione e revisione incrociata verificate da Emilio.
 
 ### Giorno 7
 
 **Emilio**
 
-- [ ] Incrociare gli ID delle predizioni A e B disponibili.
-- [ ] Controllare che maschere e pixel validi coincidano.
-- [ ] Preparare analisi dei falsi positivi e galleria di sviluppo.
+- [x] Incrociare i 50 ID Slano delle predizioni A e B con il manifest congelato.
+- [x] Controllare maschere, pixel validi e geometria. La nuova inferenza di B riproduce 50 NPY e 50 PNG byte per byte.
+- [x] Preparare [analisi dei falsi positivi](evidenze/emilio/giorno-07-errori-AB.md) e [galleria di sviluppo](evidenze/emilio/giorno-07-galleria-slano.jpg).
 
 **Daniel**
 
@@ -304,7 +303,7 @@ alle epoche 2–20 nel giorno 7; ricezione e revisione incrociata di Emilio da a
 
 **Verifica congiunta della giornata**
 
-- [ ] Controllo di comparabilità, prime differenze su validation ed eventuale prova tecnica di C.
+- [x] Controllo di comparabilità, prime differenze su validation e prova tecnica delle due viste su fixture verificati nelle due copie.
 
 Evidenze salvate o note:
 
@@ -319,19 +318,22 @@ Evidenze salvate o note:
   percentuali e pari al riferimento tutto rifiuto. FP bio 100%, robot indefinito.
 - [Prova delle due viste su fixture](evidenze/daniel/giorno-07-due-viste-sintetico.json)
   superata senza aggiornamenti; C non attivata, decisione al giorno 8.
-  Budget complessivo 4/6. Lokrum chiuso. Le attività di Emilio e la verifica
-  incrociata della nuova consegna restano aperte.
+  Budget complessivo 4/6. Lokrum chiuso.
+- Emilio: [analisi a coppie e riproduzione](evidenze/emilio/giorno-07-errori-AB.md)
+  con [rapporto macchina](evidenze/emilio/giorno-07-verifica-AB.json).
+  B recupera 34.822 pixel di rifiuto persi da A e aggiunge 47.834 falsi
+  positivi biologici. [Chiusura della verifica congiunta](evidenze/emilio/giorno-07-verifica-congiunta.md).
 
 ### Giorno 8
 
 **Emilio**
 
-- [ ] Chiudere il confronto A/B su Slano con Daniel.
-- [ ] Verificare disponibilità dei gruppi interni, tempo e corse rimaste.
+- [x] Consolidare il confronto A/B su Slano con le verifiche di entrambi e la [tabella comune](evidenze/emilio/giorno-08-confronto-AB.csv).
+- [x] Verificare gruppi interni, tempi misurati e corse rimaste. I tre prefissi candidati Bistrina compaiono già nel training e restano due corse.
 
 **Daniel**
 
-- [ ] Chiudere B e salvare il checkpoint.
+- [x] Chiudere B e salvare il checkpoint. I file migliore e ultimo della consegna di Daniel sono stati riletti e verificati.
 - [ ] Decidere con Emilio se avviare C usando la stessa architettura.
 - [ ] Chiudere la scelta architetturale.
 
@@ -339,7 +341,12 @@ Evidenze salvate o note:
 
 - [ ] Tabella A/B. Decisione scritta su C e sulle estensioni. Da questo punto vale lo stop a nuove architetture.
 
-Evidenze salvate o note: _da compilare_.
+[Confronto, disponibilità e proposta per il giorno 8](evidenze/emilio/giorno-08-confronto-e-decisione.md)
+· [Rapporto con hash, gruppi e tempi](evidenze/emilio/giorno-08-confronto-risorse.json).
+La proposta è proseguire con A/B e tenere C in attesa. Restano da registrare la
+decisione condivisa sulle estensioni e la conferma architetturale del giorno 8.
+L'architettura in uso resta U-Net con MobileNetV3-Small e dopo il giorno 8 vale
+la regola del corso sulle nuove architetture.
 
 ### Giorno 9
 

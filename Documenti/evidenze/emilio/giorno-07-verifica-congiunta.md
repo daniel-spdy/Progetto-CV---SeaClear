@@ -1,0 +1,7 @@
+# Chiusura tecnica congiunta del giorno 7
+
+Ripetuto il controllo sulle consegne originali A e B. Coincidono manifest di sviluppo, maschere, inizializzazione, configurazione comune, loss, codice del ciclo di training, sequenza dei campioni e budget. Le due cronologie contengono ciascuna 20 epoche e aggiornamenti da 1 a 2.000. Il confronto usa gli stessi 50 ID Slano, la stessa geometria e gli stessi 9.009.753 pixel validi. I conteggi per immagine del ricalcolo di Emilio ricostruiscono le metriche riportate da Daniel. [Parità verificata da Daniel](../daniel/giorno-07-confronto-AB.json) · [Controllo incrociato](giorno-07-verifica-congiunta.json).
+
+La selezione ha scelto l'epoca 6 per A e 1 per B. Entrambi usano soglia 0,45, selezionata separatamente con la stessa regola. Su Slano B recupera 34.822 pixel di rifiuto persi da A e aggiunge 47.834 falsi positivi biologici. L'IoU di B è inferiore di 0,112 punti percentuali ed è uguale al riferimento «tutto rifiuto». Il tasso di falsi positivi su robot è indefinito per supporto nullo. [Analisi per immagine e galleria](giorno-07-errori-AB.md).
+
+Ripetuta anche la prova delle due viste sulla fixture nel pacchetto di B. Batch alternato, allineamento e formati di export superano i controlli. Mappe, maschere e indici coincidono con la precedente ripetizione locale. La prova ha eseguito zero aggiornamenti. C resta da decidere al giorno 8. Il budget cumulativo è 4/6 e Lokrum rimane riservato. [Prova di Daniel](../daniel/giorno-07-due-viste-sintetico.json) · [Passaggio al giorno 8](giorno-08-confronto-e-decisione.md).

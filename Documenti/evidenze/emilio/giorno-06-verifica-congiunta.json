@@ -1,0 +1,67 @@
+{
+  "status": "PASSED",
+  "responsible": "Emilio Pascadopoli",
+  "received_commit": "2659f6e0b604f1c02d9472670eb7de230150bdb5",
+  "archives": {
+    "outputs/consegna-emilio-day6-enhancement.zip": {
+      "sha256": "65a3e2abd8b1d2cf204a1364fc114714899dcbb272766712b73bec6bdfd693aa",
+      "verified_entries": 27,
+      "crc_ok": true
+    },
+    "outputs/consegna-emilio-B-enhanced-finale.zip": {
+      "sha256": "45fc5732218190ddf6542d1770fee493a2cf3062a1e6f6f1ad872aed7b96766a",
+      "verified_entries": 284,
+      "crc_ok": true
+    }
+  },
+  "recipe_reference_sha256": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+  "local_recipe_sha256": "39c91ba1d4f54d22ddddccb772385b8cf2ec6dfeae21c5a93a4ff736878fc1ab",
+  "recipe_matches_B_effective_configuration": true,
+  "audit_images": 250,
+  "audit_counts": {
+    "train": 200,
+    "val": 50
+  },
+  "audit_checks": {
+    "all_non_image_fields_identical_to_raw": true,
+    "all_original_shapes_preserved": true,
+    "letterbox_and_normalization_verified": true,
+    "inputs_unchanged": true
+  },
+  "manual_white_balance_rgb": [
+    75,
+    120,
+    144
+  ],
+  "numpy_opencv_torch_versions": {
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "4.13.0.92",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "pycocotools": "2.0.11"
+  },
+  "local_audit_report_sha256": "8b4e9047fcf8667a9a7badbcea32cba3e4e88fe020a7f548c4b1f80f7ca7d3b9",
+  "per_image_photometric_statistics_match_excluding_timings": true,
+  "flagged_ids": [
+    "seaclear_05157",
+    "seaclear_03964"
+  ],
+  "flagged_cases_reviewed": true,
+  "slano_board_04_reviewed": true,
+  "first_B_epoch": {
+    "updates": 100,
+    "distinct_training_ids": 200,
+    "same_effective_configuration_as_final": true
+  },
+  "B_domain_and_size_tables_match_Daniel": true,
+  "AB_comparability_report_sha256": "4c241385c241a09280f3a53018083ed8cd85bb085fc291025ab307d5d7b44b55",
+  "C_synthetic_replay": {
+    "status": "PASSED",
+    "activated": false,
+    "optimizer_updates": 0
+  },
+  "optimizer_updates": 0,
+  "training_budget_consumed": 4,
+  "lokrum_images_used": 0
+}
