@@ -717,3 +717,24 @@ ZIP. Rimosse le due copie intermedie della verifica e gli input volutamente
 invalidi; rapporti e log intermedi conservati in
 `outputs/verifiche/day4-iterazioni-locali/`. La prova finale valida e lo ZIP
 restano intatti. Nessun test su dati reali è stato avviato durante la pulizia.
+
+## Giorno 4 di Emilio — preparazione e preflight di A RAW
+
+Il 16 dicembre 2026 la copia di Emilio ha verificato le ricevute delle due
+consegne di Daniel, estratto l'inizializzazione fissata e ripetuto con esito
+positivo il percorso sintetico su CPU. La prova ha confermato la ripresa esatta
+e l'inferenza, con zero aggiornamenti su dati reali.
+
+Materializzate e verificate le 1.250 maschere dei 200 JPEG Bistrina e 50 Slano.
+Completato il registro P12 con 20 nuovi overlay che si aggiungono ai 20 del
+pilota. Il filtro automatico su 350 JPEG ha passato 129 candidati tra split
+alla verifica strutturale e nessuno è stato corroborato. Lokrum ha contribuito
+solo con le impronte automatiche dei JPEG per il controllo delle contaminazioni.
+
+Lo ZIP di sviluppo è stato rigenerato con lo stesso SHA-256. Verificati CRC,
+1.504 hash, copia dei JPEG originali ed esecuzione del preflight A RAW
+sulla copia estratta. Anche l'inizializzazione A/B è risultata verificata.
+Il budget cumulativo resta 2/6. La chiusura congiunta attende la ricezione
+nella copia di chi esegue A, l'avvio reale e la prima epoca tracciata.
+[Consegna del giorno 4](emilio/giorno-04-sviluppo-e-consegna.md)
+· [Rapporto dei controlli](emilio/giorno-04-verifica-sviluppo.json).

@@ -1,0 +1,197 @@
+{
+  "status": "PASSED",
+  "date": "2026-12-16",
+  "responsible": "Emilio Pascadopoli",
+  "python": "3.14.8",
+  "commit_base": "99fad45e2f298de6c6adbdd32de7d579f9fc62c8",
+  "source_sha256": {
+    "scripts/prepare_day4_development.py": "4746e701e208625798b9afef4f9ba762ba0cc1100d6a3bbf1124ec0bf91d4a66",
+    "scripts/prepare_pilot.py": "38cc86d7b6113a72a4b84010b261e7b441cd01c86d6194d9e66c8b5ed7fc929c",
+    "scripts/select_day3_sample.py": "4b1f385e2d1ca4afccf3cf2b2ea2dd5360415b9c5ac35a05868bb92a5d8b0b22",
+    "src/seaclear/data.py": "85576aadaabc5c7df33b7ee5b08bd758c821de5caf21a87606d63169a68ecb9e",
+    "scripts/run_baseline.py": "27105ac6b199a99f76e65c7e12e9eef02ef70d7b36da0dd0fe848294279dfc73",
+    "src/seaclear/baseline.py": "4af726a253b9012451ebe97b7729560e378a80feaafce7b01377f2f30bbe633c",
+    "configs/baseline_ab_cpu.json": "7ce9db286d8286efd9b6d22ae3529a05f58b96d0269fa1c154455b0558d86e6f",
+    "requirements-data.txt": "807aaa7f1bb13ce2af79fc552e7be1351a0a917ce3d8f13ba9f04d6b81091ef8"
+  },
+  "selection_id": "p12-cpu-v1",
+  "frozen_manifests_sha256": {
+    "p12-cpu-v1-sviluppo.csv": "22a82eef89d34bebdeef6ac33a5ee016f66af41dd8bd851b11ba08a5a56c5051",
+    "p12-cpu-v1-test.csv": "ceb81fc96ce2b0ab0ad80c98e6d29cb972bef9a20a0a73cbb4a966a88b5e3cb4"
+  },
+  "source_json_sha256": "86ec4dd27ef4ef57cd1e8099022b4a8bd4581743790995cab47057cba4c47103",
+  "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+  "stats": {
+    "train": {
+      "annotations": 1102,
+      "total_pixels": 414720000,
+      "valid_pixels": 40711018,
+      "valid_debris_pixels": 32795635,
+      "valid_bio_pixels": 7811968,
+      "valid_robot_pixels": 103415,
+      "conflict_pixels": 195507,
+      "images": 200,
+      "masks": 1000,
+      "resized_valid_pixels": 723835,
+      "images_without_valid_debris": 38
+    },
+    "val": {
+      "annotations": 266,
+      "total_pixels": 103680000,
+      "valid_pixels": 9009753,
+      "valid_debris_pixels": 8449896,
+      "valid_bio_pixels": 559857,
+      "valid_robot_pixels": 0,
+      "conflict_pixels": 10508,
+      "images": 50,
+      "masks": 250,
+      "resized_valid_pixels": 160274,
+      "images_without_valid_debris": 0
+    }
+  },
+  "archive": {
+    "name": "pacchetto-sviluppo-p12-cpu-v1.zip",
+    "sha256": "dd0b10b02ce7e94d5c84bb5b79ea8c0e6323e72d86054e1d1d9140fa8b7858f8",
+    "bytes": 63269984,
+    "receipt_files": 1504,
+    "manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+    "receipt_sha256": "5df39abf60bd771c7dd60c6ed5ca94a7f07d42606cfd567c2fe94ef6176d3c3d"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "pycocotools": "2.0.11"
+  },
+  "optimizer_updates": 0,
+  "duplicates": {
+    "status": "PASSED",
+    "images": {
+      "train": 200,
+      "val": 50,
+      "test": 100
+    },
+    "criteria": {
+      "dhash_lanczos_max_hamming_of_128": 16,
+      "rgb_32x32_lanczos_max_mae_of_255": 4.0,
+      "candidate_rule": "exact_jpeg OR exact_pixels OR dhash OR rgb_mae",
+      "confirmation_rule": "exact_jpeg OR exact_pixels OR rgb_mae OR gradient_match",
+      "gradient_size": 96,
+      "gradient_max_translation": 4,
+      "gradient_min_correlation_in_at_least_three_quadrants": 0.7
+    },
+    "pairs_by_split": {
+      "test/test": {
+        "pairs": 4950,
+        "exact_jpeg": 0,
+        "exact_pixels": 0,
+        "candidates": 46,
+        "min_hamming": 4,
+        "min_rgb_mae": 2.2874348958333335
+      },
+      "test/train": {
+        "pairs": 20000,
+        "exact_jpeg": 0,
+        "exact_pixels": 0,
+        "candidates": 128,
+        "min_hamming": 7,
+        "min_rgb_mae": 15.8310546875,
+        "corroborated": 0
+      },
+      "test/val": {
+        "pairs": 5000,
+        "exact_jpeg": 0,
+        "exact_pixels": 0,
+        "candidates": 0,
+        "min_hamming": 18,
+        "min_rgb_mae": 14.205078125
+      },
+      "train/train": {
+        "pairs": 19900,
+        "exact_jpeg": 0,
+        "exact_pixels": 0,
+        "candidates": 156,
+        "min_hamming": 2,
+        "min_rgb_mae": 0.3274739583333333
+      },
+      "train/val": {
+        "pairs": 10000,
+        "exact_jpeg": 0,
+        "exact_pixels": 0,
+        "candidates": 1,
+        "min_hamming": 16,
+        "min_rgb_mae": 10.156575520833334,
+        "corroborated": 0
+      },
+      "val/val": {
+        "pairs": 1225,
+        "exact_jpeg": 0,
+        "exact_pixels": 0,
+        "candidates": 6,
+        "min_hamming": 13,
+        "min_rgb_mae": 8.20703125
+      }
+    },
+    "test_annotations_used": 0,
+    "test_previews_written": 0,
+    "cross_split_screened": 129,
+    "cross_split_corroborated": 0,
+    "cross_split_max_gradient_match": 0.1630278080701828,
+    "positive_control": {
+      "sample_id": "seaclear_02432",
+      "jpeg_quality": 65,
+      "brightness_factor": 0.88,
+      "hamming": 1,
+      "rgb_mae": 15.866861979166666,
+      "gradient_match": 0.9943130016326904
+    }
+  },
+  "preflight_on_verified_extraction": {
+    "status": "PASSED",
+    "counts": {
+      "train": 200,
+      "val": 50
+    },
+    "valid_pixels": {
+      "train": 40711018,
+      "val": 9009753
+    },
+    "resized_valid_pixels": {
+      "train": 723835,
+      "val": 160274
+    },
+    "manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+    "receipt_sha256": "5df39abf60bd771c7dd60c6ed5ca94a7f07d42606cfd567c2fe94ef6176d3c3d",
+    "receipt_files_verified": 1504,
+    "synthetic": false,
+    "initialization_verified": true,
+    "optimizer_updates": 0
+  },
+  "archive_crc_verified": true,
+  "development_images_verified_against_originals": 250,
+  "canonical_masks_materialized": 1250,
+  "counts_match_day3": true,
+  "regeneration_sha256_equal": true,
+  "regeneration_files_compared": 28,
+  "full_local_report_sha256": "6c13ec95e6df19152430287290446d7cbe113f8eeb51dec9ec904c492901f744",
+  "overlay_unique_total": 40,
+  "overlay_newly_reviewed": 20,
+  "overlay_registry_sha256": "14cd186b1c266418893cbad89951c6e8b9673dc2638830ed7b660e920974330d",
+  "daniel_archives_received": {
+    "outputs/consegna-emilio-day3-daniel.zip": {
+      "sha256": "1624600b38485fa7c19e00ccd5bd68648803c891197c85613989114706b7eadc",
+      "verified_entries": 45
+    },
+    "outputs/consegna-emilio-day4-preparazione.zip": {
+      "sha256": "67fcb2d7e08849d37f0a5620a95dae4676be13be08ddf173e91f83975bbca1a0",
+      "verified_entries": 179
+    }
+  },
+  "daniel_synthetic_replay": {
+    "status": "PASSED",
+    "output": "outputs/giorno-04-ricezione-daniel/report.json",
+    "report_sha256": "3c870d65f9b327e2ab55b7845bb0482dcf208956276c0eb5d0784b6abca51674",
+    "real_optimizer_updates": 0
+  },
+  "training_budget_consumed_before": 2,
+  "training_budget_consumed_after": 2
+}

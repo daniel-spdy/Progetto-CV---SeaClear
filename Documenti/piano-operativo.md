@@ -28,6 +28,7 @@ Emilio può costruire inventario, maschere e metriche su CPU usando anche probab
 | Giorno 2 | Emilio → Daniel | Manifest pilota con pochi campioni di Bistrina e Slano, visualizzazione annotata e maschere verificate. Daniel legge un batch reale e verifica l'allineamento dopo il ridimensionamento. |
 | Giorno 2 | Daniel → Emilio | Prima maschera predetta e mappa di probabilità sui campioni pilota di validation, con ID, geometria e soglia usata. Emilio ricalcola una metrica preliminare e prepara il pannello per il checkpoint. |
 | Giorno 3 | Emilio → Daniel | Manifest definitivo del profilo scelto, con impronta SHA-256 e conteggi effettivi. Daniel controlla percorsi e leggibilità dello sviluppo. Lokrum resta fuori dal pacchetto di sviluppo. |
+| Giorno 4 | Emilio → Daniel | Pacchetto di sviluppo con 250 JPEG, maschere, COCO filtrato e ricevuta. Preflight sulla copia estratta, registro dei 40 overlay e verifica delle contaminazioni. |
 | Giorni 5 e 8 | Daniel → Emilio | Predizioni di Slano, configurazioni e checkpoint, prima per A e poi per B. Emilio le valuta con lo stesso codice e verifica che gli ID coincidano. |
 | Giorni 10 e 11 | Entrambi | Congelare i metodi e fare una prova di ripartenza su Slano. Solo dopo aprire l'accesso a Lokrum per la valutazione finale. |
 | Giorni 13 e 14 | Entrambi | Incrociare risultati, figure e artefatti. Chi ripete un calcolo usa i comandi e i file che saranno consegnati. |
@@ -144,7 +145,10 @@ A/B e la prova di ripresa del training. Budget usato 2 corse su 6.
 
 **Verifica congiunta della giornata**
 
-- [x] Manifest con hash, mapping verificato, profilo scelto e configurazione. Controllo tecnico incrociato delle evidenze di Emilio e Daniel nella copia di Daniel, con sua autorizzazione; 15 controlli superati. Ricezione del nuovo incremento e osservazioni di Emilio da registrare dopo la condivisione, senza presumere una sua firma.
+- [x] Manifest con hash, mapping verificato, profilo scelto e configurazione. Daniel ha completato il controllo tecnico incrociato delle evidenze di entrambi con 15 controlli superati.
+
+Ricezione nella copia di Emilio verificata al giorno 4 con checksum, CRC
+e coincidenza dell'inizializzazione A/B. [Evidenza della ricezione](evidenze/emilio/giorno-04-sviluppo-e-consegna.md#ricezione-del-lavoro-di-daniel).
 
 La parte dati di Emilio è pronta nel [rapporto del giorno 3](evidenze/emilio/giorno-03-campione-e-maschere.md).
 Il campione di recupero `p12-cpu-v1` riporta 200 Bistrina, 50 Slano e 100 Lokrum.
@@ -177,10 +181,10 @@ La chiusura è tecnica: nuova ricezione e osservazioni di Emilio non sono presun
 
 **Emilio**
 
-- [ ] Generare le maschere di sviluppo.
-- [ ] Controllare dimensioni, valori ammessi e allineamento.
-- [ ] Verificare duplicati e quasi duplicati.
-- [ ] Completare il controllo P12 di 40 overlay di sviluppo complessivi, con cavi e organismi.
+- [x] Generare le 1.250 maschere dei 250 frame di sviluppo e il pacchetto con COCO filtrato.
+- [x] Controllare dimensioni, valori 0/1, allineamento e supporto dopo resize. Il preflight di Daniel è passato nella copia di Emilio sul pacchetto estratto.
+- [x] Verificare duplicati e quasi duplicati. Nessun candidato fra split è stato corroborato nei controlli automatici applicati ai 350 ID congelati.
+- [x] Completare il controllo P12 di 40 overlay di sviluppo complessivi, con cavi e organismi. 20 del pilota e 20 nuovi dal campione congelato.
 
 **Daniel**
 
@@ -197,9 +201,11 @@ Preparazione di Daniel del 16 dicembre 2026:
 [nota e consegna](evidenze/daniel/giorno-04-preparazione-raw.md),
 [percorso sintetico](evidenze/daniel/giorno-04-percorso-raw-sintetico.json),
 [regressione della ripresa](evidenze/daniel/giorno-04-regressione-ripresa.json).
-Il codice riusa lettore e metriche di Emilio senza modificare il contratto.
-Nessun aggiornamento su immagini reali; A e la verifica congiunta del giorno 4
-restano aperti fino alle maschere, ai quasi duplicati e agli overlay di Emilio.
+La parte di Emilio è completa. [Consegna e istruzioni per Daniel](evidenze/emilio/giorno-04-sviluppo-e-consegna.md)
+· [Registro dei 40 overlay](evidenze/emilio/giorno-04-registro-overlay.csv).
+Il pacchetto pronto per il passaggio è in `outputs/giorno-04-sviluppo/`.
+Restano da registrare la ricezione nella copia di chi esegue A, l'avvio
+di A RAW e il log con checkpoint della prima epoca reale completata.
 
 ### Giorno 5
 
