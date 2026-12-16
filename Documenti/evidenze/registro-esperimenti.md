@@ -510,3 +510,39 @@ Conservati i rapporti `outputs/verifiche/colab-day2-locale/profilo.json`,
 `metriche.json`, snapshot e log, oltre a
 `outputs/verifiche/profilo-pilota-cpu-locale.json`. Gli archivi originali,
 la consegna e le evidenze versionate restano intatti.
+
+## 2026-12-16 — Chiusura tecnica congiunta del giorno 2
+
+Nella copia di Emilio sono stati verificati SHA-256, CRC e ricevute del
+pacchetto dati di Emilio e degli archivi CPU e T4 di Daniel, condivisi nei
+commit `23a6e40` e `a0ff708`. Le probabilità reali sono state valutate
+separatamente con il manifest originale e soglia 0,5. I risultati coincidono
+con i due rapporti archiviati. Sugli otto campioni Slano si ottengono
+0 TP, 0 FP, 687.746 FN e 48.691 TN. IoU, Dice e recall valgono 0.
+Precision e tasso di falsi positivi sui robot restano indefiniti.
+
+Sono stati riesaminati gli otto pannelli con assistenza di Codex. Il pannello
+del checkpoint, le metriche e il controllo della consegna sono nella
+[chiusura del giorno 2](emilio/giorno-02-chiusura.md). Registrato il recupero
+CPU a 256 px come opzione preliminare. La revisione usa le predizioni
+consegnate e lascia il budget a due corse consumate su sei. La conferma
+del profilo A/B e la prova di ripresa restano al giorno 3.
+
+## 2026-12-16 — Giorno 3 di Emilio, campione del recupero CPU
+
+Selezione `p12-cpu-v1` congelata con seed 42 e quote proporzionali per camera.
+I 20 campioni del pilota sono esclusi dallo sviluppo. I manifest separano
+200 Bistrina/train, 50 Slano/val e 100 Lokrum/test. Una seconda generazione
+ha riprodotto i file byte per byte e la verifica non ha rilevato JPEG identici
+fra gli split. Il gruppo conservativo è il sito. Le acquisizioni disponibili
+non permettono di riservare un gruppo indipendente per apprendere il gate.
+
+Rasterizzazione COCO e validità verificate in memoria sui 250 campioni di
+sviluppo, tutti con supporto dopo resize a 256 px. Su Slano risultano
+9.009.753 pixel validi, di cui 8.449.896 rifiuti e zero robot. Con la stessa
+policy il riferimento «tutto rifiuto» raggiunge 93,79% IoU su Slano.
+Le immagini e le annotazioni di Lokrum restano riservate alla fase finale.
+Dettagli, interpretazione e SHA-256 nei
+[risultati del giorno 3 di Emilio](emilio/giorno-03-campione-e-maschere.md).
+Il profilo definitivo A/B attende misure e configurazione di Daniel.
+Corse di rete consumate da questa verifica pari a zero.

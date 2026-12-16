@@ -32,8 +32,12 @@ Nel pilota del giorno 2 la policy adottata è
 `annotated_only_exclude_cross_group_overlap_v1`. Include soltanto pixel annotati
 non ambigui ed esclude il fondo senza etichetta e i conflitti debris/negativi.
 Le metriche preliminari vanno riferite a quel supporto. La convenzione per il
-protocollo definitivo rimane da consolidare prima degli addestramenti A/B.
-Dettagli nel [rapporto del pilota](evidenze/emilio/giorno-02-pilota-e-maschere.md).
+profilo di recupero CPU conserva la stessa regola per A e B. Il campione
+`p12-cpu-v1` ha 200 immagini di Bistrina, 50 di Slano e 100 di Lokrum e usa
+manifest distinti con SHA-256. Nel campione Slano la policy copre l'8,69% dei
+pixel originali, dei quali il 93,79% è rifiuto. Il supporto robot di Slano
+è nullo. La conferma del profilo definitivo A/B resta alla verifica congiunta
+del giorno 3. [Campione e regole](evidenze/emilio/giorno-03-campione-e-maschere.md).
 
 ## CPU locale e Google Colab
 

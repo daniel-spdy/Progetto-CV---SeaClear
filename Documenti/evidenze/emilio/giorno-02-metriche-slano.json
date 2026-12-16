@@ -1,0 +1,136 @@
+{
+  "scope": "Slano, otto immagini pilota, soli pixel annotati non ambigui",
+  "threshold": 0.5,
+  "size": 256,
+  "manifest_sha256": "1a01cb0e7a85069eae94e86244c753445e905ddf72e6b65ab8ee5a4b6e74a7d6",
+  "prediction_index_sha256": "11efb9b9129ece8134c8c85d76be0b358f1144e2e6c4f91cd65514519f702531",
+  "global": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 687746,
+    "tn": 48691,
+    "valid_pixels": 736437,
+    "iou": 0.0,
+    "dice": 0.0,
+    "precision": null,
+    "recall": 0.0
+  },
+  "negative_groups": {
+    "bio": {
+      "fp": 0,
+      "denominator": 48691,
+      "fp_rate": 0.0
+    },
+    "robot": {
+      "fp": 0,
+      "denominator": 0,
+      "fp_rate": null
+    }
+  },
+  "per_image": [
+    {
+      "sample_id": "seaclear_00002",
+      "tp": 0,
+      "fp": 0,
+      "fn": 99788,
+      "tn": 23961,
+      "valid_pixels": 123749,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "probability_sha256": "bad5466cb5fe993d9491979b867ebb379a34d1ad726aa7d9ba50e0fd04021dc3"
+    },
+    {
+      "sample_id": "seaclear_00357",
+      "tp": 0,
+      "fp": 0,
+      "fn": 184245,
+      "tn": 11853,
+      "valid_pixels": 196098,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "probability_sha256": "b599696b49fc7d21911a27097ac622c2700699802706613632f129b830370954"
+    },
+    {
+      "sample_id": "seaclear_00579",
+      "tp": 0,
+      "fp": 0,
+      "fn": 59582,
+      "tn": 0,
+      "valid_pixels": 59582,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "probability_sha256": "cd40014b89cb94fedf8a3740f00a3cfa54cffe2285425646855141d5038ecf81"
+    },
+    {
+      "sample_id": "seaclear_00656",
+      "tp": 0,
+      "fp": 0,
+      "fn": 17223,
+      "tn": 12877,
+      "valid_pixels": 30100,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "probability_sha256": "7cdf3a8feb1ffda945d1f32fc4e6f1d56e9a9128255b116641835a21b3cab9c6"
+    },
+    {
+      "sample_id": "seaclear_03894",
+      "tp": 0,
+      "fp": 0,
+      "fn": 20823,
+      "tn": 0,
+      "valid_pixels": 20823,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "probability_sha256": "22036c6a7c43514c1df0b001a690192caf41199be549cb3ac3351871a983f8a4"
+    },
+    {
+      "sample_id": "seaclear_03910",
+      "tp": 0,
+      "fp": 0,
+      "fn": 149279,
+      "tn": 0,
+      "valid_pixels": 149279,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "probability_sha256": "aad8c84ae47b7c6ff12c66dc7f89ffcd67e6a33b3f76f1815ac5b265c377d729"
+    },
+    {
+      "sample_id": "seaclear_03913",
+      "tp": 0,
+      "fp": 0,
+      "fn": 29161,
+      "tn": 0,
+      "valid_pixels": 29161,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "probability_sha256": "899bea187ff63358b9fc497a529b2891565112b544952fa9660f8b9aa4ed9fab"
+    },
+    {
+      "sample_id": "seaclear_03971",
+      "tp": 0,
+      "fp": 0,
+      "fn": 127645,
+      "tn": 0,
+      "valid_pixels": 127645,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "probability_sha256": "8bc1eeda877d388d5b5fa11afd6485b50984abd933a370d3abad6c82cbafccc0"
+    }
+  ]
+}

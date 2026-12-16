@@ -188,9 +188,9 @@ di Emilio. L'esecuzione deve usare il manifest contenuto nel pacchetto.
 Il [rapporto del giorno 2](emilio/giorno-02-pilota-e-maschere.md) descrive regole,
 supporto delle maschere e limiti. La [consegna per Daniel](emilio/giorno-02-consegna-daniel.md)
 specifica come leggere il pilota e restituire gli otto file di probabilità di
-Slano. Alla loro ricezione, `scripts/evaluate_pilot.py` genererà metriche e figure
-con i percorsi indicati nella consegna. Le predizioni reali di Daniel sono ora
-preparate; il trasferimento e la ricezione da parte di Emilio restano da attestare.
+Slano. Il 16 dicembre 2026 Emilio ha verificato la ricezione e ricalcolato
+metriche e figure dalle predizioni CPU e T4. I comandi per ripetere il ricalcolo
+sono nella [chiusura del giorno 2](emilio/giorno-02-chiusura.md#riproduzione-delle-metriche).
 
 ## Giorno 2 di Daniel, ricezione e pilota reale
 
@@ -260,8 +260,8 @@ corsa 002 e alle sue cartelle di valutazione e riproduzione.
 ```
 
 Il pacchetto `outputs/consegna-emilio-day2-pilot-002.zip` e il suo file
-`.zip.sha256` sono ammessi da un'eccezione in `.gitignore`: includerli nel commit
-da condividere con Emilio. Gli altri output generati restano esclusi.
+`.zip.sha256` sono condivisi dal commit `a0ff708` tramite un'eccezione in
+`.gitignore`. La ricezione è documentata nella chiusura del giorno 2.
 La [nota di consegna](daniel/giorno-02-consegna-emilio.md) contiene
 percorso, hash, formato dei file e comandi di verifica. Gli esiti sono nel
 [registro](registro-esperimenti.md) e nell'evidenza personale di Daniel.
@@ -304,10 +304,21 @@ risolto riavviando il training: il notebook non esegue aggiornamenti.
 La sessione reale T4 del 14 dicembre 2026 è stata importata e verificata:
 [evidenza completa](daniel/giorno-02-colab-t4.json). Il suo ZIP originale
 `outputs/colab/day2-colab-profile-20261214T215628Z-b0432d47.zip` e il relativo
-SHA-256 sono ammessi nel prossimo commit per Emilio. Per questa verifica
-non è necessario ripetere l'esecuzione.
+SHA-256 sono condivisi dal commit `a0ff708` e verificati nella copia di Emilio.
+Lo stesso commit contiene il pacchetto di avvio e l'archivio del giorno 1.
 
-Per la riproduzione da parte di Emilio è ammessa nel prossimo commit l'intera
-cartella `outputs/colab/`, compresi pacchetto di avvio e archivio del giorno 1.
-Dopo l'aggiornamento Git, Emilio può usare direttamente i file condivisi e il
-notebook aggiornato seguendo i passaggi sopra, senza rigenerare il pacchetto.
+## Giorno 3 di Emilio, selezione del campione CPU
+
+Per riprodurre le liste congelate a partire dall'inventario versionato e dalla
+copia locale dei dati, eseguire dalla radice con una destinazione nuova.
+
+```powershell
+.\.venv-data\Scripts\python.exe -X utf8 scripts/select_day3_sample.py --output outputs/giorno-03-manifest-riproduzione
+```
+
+Il riepilogo conferma 200 immagini di Bistrina, 50 di Slano e 100 di Lokrum.
+Confrontare i checksum con [p12-cpu-v1.sha256](../../manifests/p12-cpu-v1.sha256).
+Lo script seleziona per metadati e controlla i duplicati esatti sui byte JPEG.
+Il [rapporto di Emilio](emilio/giorno-03-campione-e-maschere.md) descrive i
+percorsi, i gruppi e il trattamento dei pixel. Il giorno 4 userà soltanto il
+manifest di sviluppo per generare e verificare i derivati.

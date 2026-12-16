@@ -97,54 +97,43 @@ L'accesso di Emilio alla cartella Drive resta da attestare. Zero corse consumate
 - [x] Confermare la ricezione del pacchetto da parte di Daniel. SHA-256, CRC e 125 hash interni verificati sullo ZIP originale.
 - [x] Completare il controllo dei 20 esempi. Ispezione assistita documentata con tavole e note per immagine.
 - [x] Preparare gli overlay di annotazioni e validità e verificare il programma di valutazione.
-- [ ] Preparare il pannello con la predizione e calcolare una prima metrica sull'output reale di Daniel.
+- [x] Preparare il pannello con la predizione e calcolare una prima metrica sull'output reale di Daniel. Ricalcolo su otto immagini Slano con soglia 0,5 e pannello di checkpoint salvato.
 
 **Daniel**
 
 - [x] Leggere il manifest pilota e verificare batch reale, geometria e loss.
 - [x] Eseguire pochi aggiornamenti su Bistrina. Nuova corsa `daniel-day2-pilot-002`, sei aggiornamenti CPU.
 - [x] Preparare le predizioni di tutti gli otto campioni Slano, checkpoint e pacchetto verificato per Emilio.
-- [ ] Confermare trasferimento e ricezione del pacchetto delle predizioni da parte di Emilio.
+- [x] Confermare trasferimento e ricezione del pacchetto delle predizioni da parte di Emilio. Consegne CPU e T4 ricevute tramite il commit `a0ff708`, con CRC e hash verificati.
 - [x] Misurare tempi e memoria del pilota su CPU.
 - [x] Misurare il profilo del pilota su GPU Colab. Tesla T4, batch 2 a 256 px, forward/loss/backward senza Adam.step; archivio originale e 51 hash verificati. Non costituisce un training GPU completo.
 
 **Verifica congiunta della giornata**
 
-- [ ] Pannello con frame annotato, maschera di riferimento e prima predizione, valore preliminare, manifest pilota e scelta preliminare sul recupero.
+- [x] Pannello con frame annotato, maschera di riferimento e prima predizione, valore preliminare, manifest pilota e scelta preliminare sul recupero. Verifica tecnica chiusa il 16 dicembre 2026.
 
-Evidenze di Emilio, 2026-12-14 nel [rapporto del pilota](evidenze/emilio/giorno-02-pilota-e-maschere.md).
-Pronti 12 campioni Bistrina/train e 8 Slano/val, con rasterizzazione COCO e
-validità limitata ai poligoni annotati non ambigui. Nessun aggiornamento dei pesi
-eseguito qui. La metrica reale e i pannelli sono stati prodotti da Daniel con
-il codice di Emilio; restano da verificare nella copia di Emilio.
-Pacchetto, hash e formato di restituzione nella
-[consegna per Daniel](evidenze/emilio/giorno-02-consegna-daniel.md).
+Il [rapporto del pilota](evidenze/emilio/giorno-02-pilota-e-maschere.md) documenta
+i 12 campioni di Bistrina e gli 8 di Slano, le maschere COCO e le 20 ispezioni.
+Daniel ha eseguito sei aggiornamenti CPU e ha misurato un profilo T4 a 256 px
+senza passi Adam. Nella copia di Emilio sono stati verificati i tre archivi
+e rieseguito il valutatore sulle predizioni CPU e T4. Entrambi danno
+IoU, Dice e recall pari a 0 sugli otto campioni Slano, con maschere vuote.
+[Pilota di Daniel](evidenze/daniel/giorno-02-pilota-originale.json) ·
+[Profilo T4](evidenze/daniel/giorno-02-colab-t4.json).
 
-Evidenze di Daniel: [pilota sullo ZIP originale](evidenze/daniel/giorno-02-pilota-originale.json)
-e [consegna a Emilio](evidenze/daniel/giorno-02-consegna-emilio.md). Pacchetto
-originale ricevuto e verificato; dipendenze integrate senza modificare PyTorch.
-Batch reale, sei aggiornamenti e inferenza su Slano completati. Probabilità e
-maschere identiche dopo ricarica del checkpoint in un processo nuovo. Valutatore
-di Emilio eseguito nella copia di Daniel e otto pannelli ispezionati con Codex.
-Esiti e limiti nel registro. Budget complessivo consumato: due corse su sei.
-La consegna materiale a Emilio e la sua revisione restano aperte;
-nessuna spunta aggiunta alla verifica congiunta del giorno 2.
-
-Predisposto il notebook `notebooks/seaclear_pilota_colab.ipynb` per misurare il
-pilota reale dai pesi esistenti, con forward/loss/backward senza aggiornamenti.
-Esecuzione reale T4 completata e archivio importato: [evidenza GPU](evidenze/daniel/giorno-02-colab-t4.json).
-Media forward/loss/backward 0,045325 s/batch dopo due batch iniziali, esportazione
-Slano 1,151703 s; nessun aggiornamento e pesi invariati. ZIP e SHA-256 in
-`outputs/colab/`, ammessi nel prossimo commit per Emilio. Rimangono da fissare
-profilo definitivo A/B e ripresa del training al giorno 3.
+Il recupero **CPU a 256 px con encoder congelato e campione 200/50/100** è
+l'opzione preliminare. Al giorno 3 restano la conferma del profilo definitivo
+A/B e la prova di ripresa del training. Budget usato 2 corse su 6.
+[Chiusura del giorno 2](evidenze/emilio/giorno-02-chiusura.md) ·
+[Pannello del checkpoint](evidenze/emilio/giorno-02-pannello-checkpoint.jpg).
 
 ### Giorno 3
 
 **Emilio**
 
-- [ ] Verificare disponibilità e gruppi.
-- [ ] Documentare casi ambigui e regole di rasterizzazione.
-- [ ] Congelare campione e split. Se Q2 è praticabile, assegnare i gruppi interni per il fitting prima delle corse ufficiali.
+- [x] Verificare disponibilità e gruppi. Le cartelle estratte bastano per 200/50/100. Il sito resta il gruppo conservativo e i prefissi video sono documentati come indizi.
+- [x] Documentare casi ambigui e regole di rasterizzazione. Verificata in memoria la regola dei pixel annotati non ambigui sulle 250 immagini di sviluppo.
+- [x] Congelare campione e split per il recupero CPU. Manifest distinti per sviluppo e Lokrum, con SHA-256. Nessun gruppo interno riservato al gate appreso perché mancano acquisizioni indipendenti verificate.
 
 **Daniel**
 
@@ -157,7 +146,12 @@ profilo definitivo A/B e ripresa del training al giorno 3.
 
 - [ ] Manifest con hash, mapping verificato, profilo scelto e configurazione. Il campione pilota resta identificabile separatamente.
 
-Evidenze salvate o note: _da compilare_.
+La parte dati di Emilio è pronta nel [rapporto del giorno 3](evidenze/emilio/giorno-03-campione-e-maschere.md).
+Il campione di recupero `p12-cpu-v1` riporta 200 Bistrina, 50 Slano e 100 Lokrum.
+I 20 ID del pilota sono separati dal nuovo campione e i manifest sono riproducibili
+con gli stessi hash. Per chiudere la verifica congiunta servono le misure e la
+configurazione di Daniel. Il controllo dei quasi duplicati e le maschere su disco
+restano al giorno 4.
 
 ### Giorno 4
 

@@ -1,6 +1,6 @@
 # Giorno 2 di Emilio, pacchetto pilota e maschere
 
-Attività del 14 dicembre 2026 con assistenza di Codex. Sono pronti 20 esempi di sviluppo con immagini originali, annotazioni e maschere verificate. Il pacchetto è disponibile nella copia locale per il passaggio a Daniel. La prima predizione del modello e la relativa metrica rimangono in attesa della sua parte.
+Attività del 14 dicembre 2026 con assistenza di Codex. Il pacchetto contiene 20 esempi di sviluppo con immagini originali, annotazioni e maschere verificate. Il ricalcolo sulle predizioni reali di Daniel è documentato nella [chiusura del giorno 2](giorno-02-chiusura.md).
 
 ## Campione e controllo visivo
 
@@ -59,7 +59,7 @@ La [copia di consultazione del manifest](giorno-02-manifest.csv) conserva gli st
 - Verificati maschere vuote, conflitti, validità, forme e tipi degli array del lettore, padding e presenza di pixel validi dopo resize a 256 pixel in tutti i 20 casi.
 - Un caso sintetico con due quadrati da 16 pixel conferma 9 pixel di conflitto esclusi e 14 pixel validi rimanenti.
 - La rigenerazione in una cartella separata ha prodotto uno ZIP identico byte per byte. CRC dello ZIP verificato e zero aperture di immagini di Lokrum durante la rigenerazione.
-- Il valutatore è stato provato con conteggi calcolabili a mano, denominatori nulli, probabilità non valide e otto mappe artificiali costanti nel suo percorso CLI completo. Le mappe artificiali verificano il programma. La prima valutazione del modello rimane aperta.
+- Il valutatore è stato provato con conteggi calcolabili a mano, denominatori nulli, probabilità non valide e otto mappe artificiali costanti nel suo percorso CLI completo. Le mappe artificiali verificano il programma.
 
 Rapporti disponibili in [preparazione](giorno-02-preparazione.json), [verifica del pacchetto](giorno-02-verifica-pacchetto.json), [verifica tecnica](giorno-02-verifica-tecnica.json), [ricevuta file](giorno-02-ricevuta-file.json) e [hash del codice](giorno-02-codice-sha256.json). Ambiente dati locale isolato in `.venv-data`, Python 3.14.8 con dipendenze fissate in [requirements-data.txt](../../../requirements-data.txt). `pip check` superato. Nessun aggiornamento dei pesi effettuato e zero corse di training consumate qui.
 
@@ -68,12 +68,12 @@ macchina conserva il commit di base precedente all'incremento. Lo ZIP originale
 è stato aggiunto nel commit `23a6e40`. Le istruzioni di riproduzione sono nella
 [guida comune](../guida-avvio.md#giorno-2-di-emilio-pacchetto-pilota).
 
-## Parte ancora aperta del giorno 2
+## Esito dopo la consegna di Daniel
 
 Daniel ha ricevuto e verificato il pacchetto originale, eseguito il pilota su
 Bistrina ed esportato gli otto campioni Slano, registrando aggiornamenti e
 risorse CPU. È completato anche il profilo T4 senza aggiornamenti. Evidenze e
 istruzioni nella [consegna di Daniel](../daniel/giorno-02-consegna-emilio.md).
-Il valutatore di Emilio è stato eseguito da Daniel; rimangono la ricezione del
-risultato nella copia di Emilio, il suo ricalcolo e la revisione congiunta delle
-otto figure. La checklist finale del giorno 2 resta aperta fino a questi controlli.
+Il 16 dicembre 2026 gli archivi CPU e T4 sono stati verificati nella copia di
+Emilio e le metriche sono state ricalcolate dalle probabilità consegnate.
+[Esito della verifica tecnica congiunta](giorno-02-chiusura.md).

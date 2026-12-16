@@ -23,6 +23,7 @@ scripts/
   prepare_pilot.py              # pacchetto reale del giorno 2 e tavole annotate
   check_pilot.py                # integrità, maschere e geometria del pilota
   evaluate_pilot.py             # metriche e pannelli dalle predizioni di Slano
+  select_day3_sample.py         # selezione ripetibile train/val/test per il recupero CPU
   receive_pilot.py              # ricezione e verifica dello ZIP originale di Emilio
   run_pilot.py                  # pilota CPU o sola inferenza dal checkpoint
   package_pilot.py              # archivio verificato da consegnare a Emilio

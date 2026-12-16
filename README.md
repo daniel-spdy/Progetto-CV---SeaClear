@@ -11,3 +11,5 @@
 - [Giorno 1 di Emilio e contratto iniziale](Documenti/evidenze/emilio/giorno-01-dati-e-contratto.md)
 - [Giorno 2 di Emilio e pacchetto pilota](Documenti/evidenze/emilio/giorno-02-pilota-e-maschere.md)
 - [Consegna del pilota a Daniel](Documenti/evidenze/emilio/giorno-02-consegna-daniel.md)
+- [Chiusura del giorno 2 con metriche e pannello](Documenti/evidenze/emilio/giorno-02-chiusura.md)
+- [Giorno 3 di Emilio, campione e regole delle maschere](Documenti/evidenze/emilio/giorno-03-campione-e-maschere.md)

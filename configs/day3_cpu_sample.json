@@ -1,0 +1,14 @@
+{
+  "selection_id": "p12-cpu-v1",
+  "seed": 42,
+  "size": 256,
+  "freeze_encoder": true,
+  "counts": {"train": 200, "val": 50, "test": 100},
+  "sites": {"train": "Bistrina", "val": "Slano", "test": "Lokrum"},
+  "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+  "exclude_pilot_from_development": true,
+  "source_json_sha256": "86ec4dd27ef4ef57cd1e8099022b4a8bd4581743790995cab47057cba4c47103",
+  "inventory_lf_sha256": "ba7f207a888d4ad224e8625d522ca318d0f772c736dba38fd967ad5c5a9ac609",
+  "taxonomy_lf_sha256": "afa66410141460659146ede3517a1801f9e8a54c0def97f1d6390ef5aedfe573",
+  "pilot_config_lf_sha256": "cfa9d834ee2888ff0959af5d51827efcdacc1ab17e6c2a708e254e62b4d7c5d3"
+}

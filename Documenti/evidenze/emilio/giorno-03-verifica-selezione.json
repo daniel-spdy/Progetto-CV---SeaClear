@@ -1,0 +1,108 @@
+{
+  "selection_id": "p12-cpu-v1",
+  "seed": 42,
+  "config_sha256_lf": "fc344fa3b95a44b4516409f67439650357091a0a5c6c2d68d9e60cbc56fd640b",
+  "available_by_camera_after_pilot_exclusion": {
+    "train": {
+      "Bluerobotics HD": 240,
+      "Paralenz Vaquita Gen 2": 250,
+      "SIP-E323CV": 95
+    },
+    "val": {
+      "Bluerobotics HD": 81,
+      "Paralenz Vaquita": 32
+    },
+    "test": {
+      "Bluerobotics HD": 270,
+      "Paralenz Vaquita Gen 2": 35,
+      "SIP-E323CV": 169
+    }
+  },
+  "selected_by_camera": {
+    "train": {
+      "Bluerobotics HD": 82,
+      "Paralenz Vaquita Gen 2": 85,
+      "SIP-E323CV": 33
+    },
+    "val": {
+      "Bluerobotics HD": 36,
+      "Paralenz Vaquita": 14
+    },
+    "test": {
+      "Bluerobotics HD": 57,
+      "Paralenz Vaquita Gen 2": 7,
+      "SIP-E323CV": 36
+    }
+  },
+  "selected_counts": {
+    "train": 200,
+    "val": 50,
+    "test": 100
+  },
+  "development_pilot_overlap": 0,
+  "groups": {
+    "Bistrina": 200,
+    "Slano": 50,
+    "Lokrum": 100
+  },
+  "training_gate_group_reserved": false,
+  "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+  "exact_jpeg_duplicate_groups_within_split": [],
+  "exact_jpeg_duplicates_across_splits": 0,
+  "test_decoded_images": 0,
+  "test_annotations_used_for_selection": 0,
+  "manifest_sha256": {
+    "p12-cpu-v1-sviluppo.csv": "22a82eef89d34bebdeef6ac33a5ee016f66af41dd8bd851b11ba08a5a56c5051",
+    "p12-cpu-v1-test.csv": "ceb81fc96ce2b0ab0ad80c98e6d29cb972bef9a20a0a73cbb4a966a88b5e3cb4"
+  },
+  "data_verifica": "2026-12-16",
+  "commit_base": "a0ff7087fa98e560afee68907f1b2cba8c449fb6",
+  "replica_byte_per_byte": true,
+  "verifica_sviluppo": {
+    "status": "PASSED",
+    "validation_support": {
+      "train": {
+        "images": 200,
+        "annotations": 1102,
+        "all_pixels": 414720000,
+        "valid_pixels": 40711018,
+        "debris_valid_pixels": 32795635,
+        "bio_valid_pixels": 7811968,
+        "robot_valid_pixels": 103415,
+        "bio_robot_intersection_pixels": 0,
+        "conflict_pixels": 195507,
+        "images_without_valid_debris": 38,
+        "images_without_valid_negative": 21,
+        "images_with_valid_robot": 6,
+        "images_with_conflicts": 80,
+        "pixels_valid_resize_256": 723835,
+        "debris_valid_resize_256": 583110
+      },
+      "val": {
+        "images": 50,
+        "annotations": 266,
+        "all_pixels": 103680000,
+        "valid_pixels": 9009753,
+        "debris_valid_pixels": 8449896,
+        "bio_valid_pixels": 559857,
+        "robot_valid_pixels": 0,
+        "bio_robot_intersection_pixels": 0,
+        "conflict_pixels": 10508,
+        "images_without_valid_debris": 0,
+        "images_without_valid_negative": 24,
+        "images_with_valid_robot": 0,
+        "images_with_conflicts": 5,
+        "pixels_valid_resize_256": 160274,
+        "debris_valid_resize_256": 150329
+      }
+    },
+    "development_jpeg_decoded": 250,
+    "lokrum_images_decoded": 0,
+    "lokrum_annotation_contents_used": 0,
+    "mask_files_written": 0,
+    "optimizer_updates": 0,
+    "json_sha256": "86ec4dd27ef4ef57cd1e8099022b4a8bd4581743790995cab47057cba4c47103"
+  },
+  "python": "3.14.8",
+  "pycocotools": "2.0.11"
+}

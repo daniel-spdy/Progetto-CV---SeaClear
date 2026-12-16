@@ -1,0 +1,93 @@
+{
+  "status": "PASSED",
+  "git_commit_revisione": "a0ff7087fa98e560afee68907f1b2cba8c449fb6",
+  "run_id": "daniel-day2-pilot-002",
+  "manifest_sha256": "1a01cb0e7a85069eae94e86244c753445e905ddf72e6b65ab8ee5a4b6e74a7d6",
+  "siti": [
+    "Bistrina",
+    "Slano"
+  ],
+  "optimizer_updates_nella_verifica": 0,
+  "budget_rete": {
+    "limite": 6,
+    "pilota_su_originale": 1,
+    "totale_consumato": 2,
+    "corse_rimanenti": 4
+  },
+  "archivi": {
+    "input": {
+      "path": "outputs/giorno-02-pilota/pacchetto-pilota.zip",
+      "sha256": "bbdbe1643299ec07412d19be1480fbf034ea6c821d8d089b2902d22291336ca8",
+      "crc_ok": true,
+      "hash_interni_verificati": 125
+    },
+    "cpu": {
+      "path": "outputs/consegna-emilio-day2-pilot-002.zip",
+      "sha256": "96372a334cb9645cdfa2cab0bdee399e48089c47806d285c8ad862adbbd88efb",
+      "crc_ok": true,
+      "hash_interni_verificati": 59
+    },
+    "gpu": {
+      "path": "outputs/colab/day2-colab-profile-20261214T215628Z-b0432d47.zip",
+      "sha256": "807964d29b091440748c42bcf75205c5119b3a7cba497386f0e5e3083db7de7a",
+      "crc_ok": true,
+      "hash_interni_verificati": 51
+    }
+  },
+  "checkpoint_sha256_source": "0e5eaae6c000b2ecd2aafb98a65370760c09dccf2b19228353db94dae83ac59a",
+  "checkpoint_sha256_copia_colab": "7b666886735efd798ff773a1c60f6063781fbf48c3cfa56c096ae05de3b0c851",
+  "ricalcolo": {
+    "coincide_report_archiviati_cpu_gpu": true,
+    "maschere_vuote_cpu_gpu": 8,
+    "scarto_massimo_assoluto_probabilita_cpu_gpu": 8.940696716308594e-08,
+    "intervallo_probabilita_cpu": [
+      0.4758966565132141,
+      0.49936336278915405
+    ],
+    "metriche": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 687746,
+      "tn": 48691,
+      "valid_pixels": 736437,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "negativi": {
+      "bio": {
+        "fp": 0,
+        "denominator": 48691,
+        "fp_rate": 0.0
+      },
+      "robot": {
+        "fp": 0,
+        "denominator": 0,
+        "fp_rate": null
+      }
+    },
+    "iou_riferimento_tutti_debris": 0.9338830069646148
+  },
+  "misure": {
+    "cpu_training_e_checkpoint_secondi": 1.5410995000274852,
+    "cpu_export_slano_secondi": 1.320549399999436,
+    "cpu_picco_processo_byte": 464433152,
+    "colab": {
+      "mean_load_seconds": 0.21730022566667154,
+      "mean_transfer_seconds": 0.0010634861666289908,
+      "mean_forward_loss_backward_seconds": 0.045324975999998664
+    },
+    "colab_export_slano_secondi": 1.151703475999966,
+    "colab_gpu": {
+      "name": "Tesla T4",
+      "total_memory_bytes": 15637086208,
+      "torch_cuda_version": "13.0",
+      "peak_allocated_bytes": 54048768,
+      "peak_reserved_bytes": 88080384
+    }
+  },
+  "scelta_preliminare": "Recupero CPU 256 px e encoder congelato. Profilo A/B da confermare al giorno 3 dopo prove adeguate a entrambi i metodi.",
+  "pannelli_cpu_riesaminati": 8,
+  "data_revisione_locale": "2026-12-16"
+}

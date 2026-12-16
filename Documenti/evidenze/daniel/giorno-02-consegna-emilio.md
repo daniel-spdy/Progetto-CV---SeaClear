@@ -1,5 +1,9 @@
 # Consegna del pilota di Daniel a Emilio
 
+Aggiornamento del 16 dicembre 2026. Gli archivi CPU e T4 sono stati ricevuti
+tramite il commit `a0ff708` e verificati nella copia di Emilio. Il ricalcolo
+delle metriche e il pannello sono nella [chiusura del giorno 2](../emilio/giorno-02-chiusura.md).
+
 Questa nota descrive i file da trasferire e come verificarli. La corsa è
 `daniel-day2-pilot-002`, eseguita da zero sullo ZIP originale di Emilio dopo
 l'autorizzazione di Daniel.
