@@ -1,0 +1,4 @@
+# Integrazione per White Balance e CLAHE nell'ambiente CPU o dati esistente.
+# Installare separatamente: i requisiti CPU usano l'indice dedicato di PyTorch.
+--index-url https://pypi.org/simple
+opencv-python-headless==4.13.0.92

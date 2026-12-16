@@ -1,0 +1,81 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T15:54:43.385859+00:00",
+  "responsible": "Daniel Spedicato",
+  "split": "val",
+  "site": "Slano",
+  "same_common_config_and_initialization": true,
+  "same_model_loss_cycle_and_geometry_sources": true,
+  "same_order_all_20_epochs": true,
+  "same_2000_updates_each": true,
+  "same_50_ids_and_positive_negative_support_per_image": true,
+  "same_bio_robot_denominators": true,
+  "comparison": [
+    {
+      "method": "A_RAW",
+      "best_epoch": 6,
+      "threshold": 0.45,
+      "tp": 8415074,
+      "fp": 512023,
+      "fn": 34822,
+      "tn": 47834,
+      "valid_pixels": 9009753,
+      "iou": 0.9389812605983161,
+      "dice": 0.9685305161830934,
+      "precision": 0.942643952451732,
+      "recall": 0.995879002534469,
+      "bio_fp_rate": 0.9145603252259059,
+      "bio_valid": 559857,
+      "robot_fp_rate": null,
+      "robot_valid": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "best_epoch": 1,
+      "threshold": 0.45,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0,
+      "bio_fp_rate": 1.0,
+      "bio_valid": 559857,
+      "robot_fp_rate": null,
+      "robot_valid": 0
+    }
+  ],
+  "costs": [
+    {
+      "method": "A_RAW",
+      "epoch_seconds_sum": 1071.554865199956,
+      "validation_seconds_sum": 305.770842399972,
+      "training_invocations_seconds_sum": 1160.0735823999858,
+      "final_export_seconds": 9.564340199984144
+    },
+    {
+      "method": "B_ENHANCED",
+      "epoch_seconds_sum": 1268.2439867999055,
+      "validation_seconds_sum": 305.3087487000739,
+      "training_invocations_seconds_sum": 1333.045698700007,
+      "final_export_seconds": 11.791252299968619
+    }
+  ],
+  "B_minus_A_iou_percentage_points": -0.11202559736610551,
+  "reference_all_debris_iou": 0.937861004624655,
+  "checkpoints": {
+    "A_RAW": "030fde1d65e6c88e997f7b53ea6867df6139d16b87c28cc1a567b829c7ed3aa2",
+    "B_ENHANCED": "110bc01a87b75ef54007127cac436a8f88ddb829c2d50d1687dd1a3896afaf54"
+  },
+  "source_sha256": "d3a44cf68dbfdf917f1a32f72c50b5759d7570cd3e78047f77aa7ba3ca0b268f",
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "limits": [
+    "Un solo seed, sviluppo Slano; nessun risultato su Lokrum.",
+    "Soglie operative selezionate separatamente con la stessa regola; supporto robot nullo.",
+    "Tempi delle epoche misurati in sessioni diverse sulla stessa CPU, senza preflight iniziali."
+  ]
+}

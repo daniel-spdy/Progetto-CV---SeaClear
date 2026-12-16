@@ -1,0 +1,3646 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T15:54:40.633318+00:00",
+  "responsible": "Daniel Spedicato",
+  "method": "B_ENHANCED",
+  "run_report": {
+    "status": "PASSED",
+    "timestamp_utc": "2026-12-16T15:32:00.648737+00:00",
+    "run_id": "B-enhanced-p12-cpu-v1-seed42",
+    "responsible": "Daniel Spedicato",
+    "synthetic": false,
+    "commit_base": "1399d79672d103ab2b6c15874ac46e574e7d8b15",
+    "source_sha256": {
+      "src/seaclear/baseline.py": "053d6739d2f2784c169bce6acec5a2e52a1c3a49ce06daa0d5adc27b09eeae6a",
+      "src/seaclear/data.py": "22311340e330693d997022d35d48d79310fd43ce1f33c1ee9a2f7bde2262b46d",
+      "src/seaclear/enhancement.py": "a6363ee2ebb2016742eca5c797453dbe558a21953237b1d19892dea792dc82bd",
+      "src/seaclear/evaluate.py": "dabf9eaa8e1d73bf002689a9f1f38a7ca16fceec312ccd27dff28e8cb82ef1cc",
+      "src/seaclear/model.py": "d2bfefef04b013bcfd8b57b6cdbaaa28c35b81a62f87691cc9e3e443b9b53488",
+      "src/seaclear/predict.py": "ded533eabe7b95305470058bd2387df112605efde643a090ca93af3f36f4e11f",
+      "src/seaclear/synthetic.py": "ed2a2ec03378407e3c27a71a30b085f87d64c313705df18cb674701dfcec1b8f",
+      "src/seaclear/train.py": "7f35cf85691040f080979487b6a37ee8c46540b184908be55c695c32a296a534",
+      "src/seaclear/__init__.py": "73ee898cbde74f4b3a53ac6f6db713666ee13e7d9fa7b76b238c88c338d0fac0",
+      "scripts/run_baseline.py": "aae34b0f7f95e43f492f91e896d5f7f0b3c93ea9766d570aef74c91c499d3ed4",
+      "configs/baseline_ab_cpu.json": "7ce9db286d8286efd9b6d22ae3529a05f58b96d0269fa1c154455b0558d86e6f",
+      "configs/enhancement_wb_clahe.json": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+      "Documenti/evidenze/daniel/giorno-06-enhancement.json": "8c9ef23cecf7a45596ad6bc705e28d42ec15cf287b56ed5384c00f21eab0526e",
+      "requirements-enhancement.txt": "8ae25c3a79d2d11c0ba8468fccc39326bd902958df6c3669ba99c71419b5e670",
+      "Documenti/evidenze/daniel/giorno-05-A-finale.json": "d9c4a82e80c8d11a9d7deb192dda7a5ace2a787a2455b5371ebf3e598e3bfceb"
+    },
+    "config": {
+      "description": "Configurazione tecnica A RAW e B Enhanced fissata da Daniel per il recupero P12, con verifica incrociata delle consegne di Emilio. Stessi dati, inizializzazione, loss e budget. Prima delle corse ufficiali completare pacchetto, maschere e quasi duplicati; prima di B congelare la ricetta Enhanced.",
+      "config_id": "p12-cpu-ab-v1",
+      "status": "fissata_da_daniel_verifica_tecnica_completata",
+      "selection_id": "p12-cpu-v1",
+      "development_manifest": "manifests/p12-cpu-v1-sviluppo.csv",
+      "development_manifest_sha256": "22a82eef89d34bebdeef6ac33a5ee016f66af41dd8bd851b11ba08a5a56c5051",
+      "development_counts": {
+        "train": 200,
+        "val": 50
+      },
+      "development_package": null,
+      "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+      "model": "unet_mobilenet_v3_small",
+      "encoder_weights": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+      "freeze_encoder": true,
+      "freeze_encoder_batchnorm": true,
+      "initialization_checkpoint": "outputs/day3-candidate-cpu/initialization.pt",
+      "initialization_receipt": "outputs/day3-candidate-cpu/initialization.json",
+      "seed": 42,
+      "device": "cpu",
+      "torch_threads": 2,
+      "num_workers": 0,
+      "size": 256,
+      "batch_size": 2,
+      "epochs": 20,
+      "expected_updates_per_epoch": 100,
+      "maximum_updates_per_run": 2000,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "scheduler": null,
+      "early_stopping": false,
+      "loss": "cross_entropy_plus_foreground_soft_dice",
+      "dice_weight": 1.0,
+      "dice_smooth": 1e-06,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "geometry": {
+        "resize": "letterbox",
+        "rgb_interpolation": "bilinear",
+        "mask_interpolation": "nearest",
+        "padding": "centered_zero",
+        "padding_valid": false
+      },
+      "augmentation": "none_for_both_methods",
+      "checkpoint_selection": {
+        "metric": "aggregated_debris_iou",
+        "split": "val",
+        "threshold": 0.5,
+        "tie_break": "earliest_epoch"
+      },
+      "threshold_selection": {
+        "after_checkpoint_selection": true,
+        "split": "val",
+        "grid": [
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95
+        ],
+        "tie_break": "closest_to_0.5_then_lower"
+      },
+      "checkpoint_policy": {
+        "last": "every_completed_epoch",
+        "best": "same_validation_rule_for_both_methods",
+        "resume": "last_completed_epoch",
+        "persistent_copy": "required_for_colab"
+      },
+      "variants": {
+        "A": {
+          "view": "RAW",
+          "preprocessing": "identity"
+        },
+        "B": {
+          "view": "Enhanced",
+          "preprocessing": "white_balance_then_clahe",
+          "recipe_status": "da_validare_e_congelare_al_giorno_6"
+        }
+      },
+      "preflight_required": [
+        "development_package_verified",
+        "masks_and_geometry_verified",
+        "near_duplicates_checked",
+        "day3_technical_review_passed",
+        "same_initialization_hash_for_A_and_B",
+        "enhanced_recipe_frozen_before_B"
+      ],
+      "skipped_invalid_batch_policy": "skip_without_optimizer_step_and_log_ids_for_both_methods",
+      "day3_review": "Documenti/evidenze/daniel/giorno-03-verifica-tecnica.json",
+      "package_manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+      "package_receipt_sha256": "5df39abf60bd771c7dd60c6ed5ca94a7f07d42606cfd567c2fe94ef6176d3c3d",
+      "initialization_sha256": "fde09de53659721d96b2925af5426a36964e02d486fbd58d5bfb6485dc548aad",
+      "method": "B_ENHANCED",
+      "enhancement_recipe": {
+        "description": "Ricetta deterministica di B Enhanced: corregge solo RGB, prima del resize e del padding condivisi con A. Non legge annotazioni e si applica identica in training e inferenza; validazione e congelamento sono documentati nelle evidenze del giorno 6.",
+        "recipe_id": "wb-bounded-clahe-lab-v1",
+        "input": "RGB_uint8_original_resolution",
+        "placement": "before_shared_letterbox_and_imagenet_normalization",
+        "white_balance": {
+          "method": "gray_world_on_encoded_rgb",
+          "gain_min": 0.8,
+          "gain_max": 1.25,
+          "epsilon": 1e-06,
+          "quantization": "clip_0_255_then_numpy_rint_uint8"
+        },
+        "clahe": {
+          "color_space": "OpenCV_RGB2LAB_uint8",
+          "channel": "L_only",
+          "clip_limit": 2.0,
+          "tile_grid_size": [
+            8,
+            8
+          ]
+        },
+        "opencv_distribution": "opencv-python-headless",
+        "opencv_distribution_version": "4.13.0.92",
+        "opencv_threads": 2,
+        "opencl": false
+      },
+      "enhancement_recipe_reference_sha256": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb"
+    },
+    "preflight": {
+      "status": "PASSED",
+      "counts": {
+        "train": 200,
+        "val": 50
+      },
+      "valid_pixels": {
+        "train": 40711018,
+        "val": 9009753
+      },
+      "resized_valid_pixels": {
+        "train": 723835,
+        "val": 160274
+      },
+      "manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+      "receipt_sha256": "5df39abf60bd771c7dd60c6ed5ca94a7f07d42606cfd567c2fe94ef6176d3c3d",
+      "receipt_files_verified": 1504,
+      "synthetic": false
+    },
+    "readiness_evidence": {
+      "path": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\Documenti\\evidenze\\emilio\\giorno-04-sviluppo-e-consegna.md",
+      "sha256": "577d0cd1b0aab859895fe742b6c12c6c6f741d64bb32a82cb2ecb83ad967e67e",
+      "scope": "Riferimento fornito dall'operatore; contenuto da riesaminare, non certificato dal software."
+    },
+    "device": "cpu",
+    "method": "B_ENHANCED",
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "numpy": "2.5.4",
+      "Pillow": "13.0.0",
+      "pycocotools": "2.0.11",
+      "opencv-python-headless": "4.13.0.92"
+    },
+    "optimizer_updates_this_invocation": 1900,
+    "network_training_budget_consumed": 0,
+    "resume": true,
+    "prediction_only": false,
+    "enhancement": {
+      "recipe_path": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\configs\\enhancement_wb_clahe.json",
+      "recipe_file_sha256": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+      "frozen_reference_sha256": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+      "evidence_path": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\Documenti\\evidenze\\daniel\\giorno-06-enhancement.json",
+      "evidence_file_sha256": "8c9ef23cecf7a45596ad6bc705e28d42ec15cf287b56ed5384c00f21eab0526e"
+    },
+    "comparison_with_A": {
+      "reference": "Documenti/evidenze/daniel/giorno-05-A-finale.json",
+      "reference_sha256": "d9c4a82e80c8d11a9d7deb192dda7a5ace2a787a2455b5371ebf3e598e3bfceb",
+      "common_config_matches_A": true
+    },
+    "training": {
+      "completed_epochs": 20,
+      "updates": 2000,
+      "updates_this_invocation": 1900,
+      "best_epoch": 1,
+      "best_iou_at_0_5": 0.9324500165234633,
+      "selected_threshold": 0.45,
+      "log": "batches-08ed2f57.jsonl",
+      "partial": false
+    },
+    "checkpoint_sha256": "110bc01a87b75ef54007127cac436a8f88ddb829c2d50d1687dd1a3896afaf54",
+    "predictions_directory": "outputs/B-enhanced-p12-cpu-v1-seed42/predictions-invocation-20261216T153200714784Z",
+    "validation_export": {
+      "samples": 50,
+      "geometry": [
+        {
+          "sample_id": "seaclear_00057",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00057.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00101",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00101.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00113",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00113.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00179",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00179.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00235",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00235.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00301",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00301.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00335",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00335.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00368",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00368.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00379",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00379.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00446",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00446.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00512",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00512.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00645",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00645.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00701",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00701.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00756",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00756.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00823",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00823.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00867",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00867.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00912",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00912.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00945",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00945.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00967",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00967.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01044",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01044.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01144",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01144.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01221",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01221.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01276",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01276.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01320",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01320.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01331",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01331.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01419",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01419.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01430",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01430.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01442",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01442.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03896",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03896.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03900",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03900.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03903",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03903.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03916",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03916.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03921",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03921.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03924",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03924.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03926",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03926.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03929",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03929.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03948",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03948.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03953",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03953.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03958",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03958.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03961",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03961.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03964",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03964.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03969",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03969.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04249",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04249.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04338",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04338.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04371",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04371.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04393",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04393.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04482",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04482.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04493",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04493.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04582",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04582.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04626",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04626.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        }
+      ],
+      "model_forward_seconds": 0.7890277000260539,
+      "inference_and_export_seconds": 11.791252299968619,
+      "probability_geometry": "model_resolution_with_padding",
+      "binary_mask_geometry": "original_resolution",
+      "threshold": 0.45
+    },
+    "seconds_this_invocation": 1257.6043217999977
+  },
+  "replay_report": {
+    "status": "PASSED",
+    "timestamp_utc": "2026-12-16T15:53:59.513960+00:00",
+    "run_id": "B-enhanced-p12-cpu-v1-seed42-inferenza-finale",
+    "responsible": "Daniel Spedicato",
+    "synthetic": false,
+    "commit_base": "1399d79672d103ab2b6c15874ac46e574e7d8b15",
+    "source_sha256": {
+      "src/seaclear/baseline.py": "053d6739d2f2784c169bce6acec5a2e52a1c3a49ce06daa0d5adc27b09eeae6a",
+      "src/seaclear/data.py": "22311340e330693d997022d35d48d79310fd43ce1f33c1ee9a2f7bde2262b46d",
+      "src/seaclear/enhancement.py": "a6363ee2ebb2016742eca5c797453dbe558a21953237b1d19892dea792dc82bd",
+      "src/seaclear/evaluate.py": "dabf9eaa8e1d73bf002689a9f1f38a7ca16fceec312ccd27dff28e8cb82ef1cc",
+      "src/seaclear/model.py": "d2bfefef04b013bcfd8b57b6cdbaaa28c35b81a62f87691cc9e3e443b9b53488",
+      "src/seaclear/predict.py": "ded533eabe7b95305470058bd2387df112605efde643a090ca93af3f36f4e11f",
+      "src/seaclear/synthetic.py": "ed2a2ec03378407e3c27a71a30b085f87d64c313705df18cb674701dfcec1b8f",
+      "src/seaclear/train.py": "7f35cf85691040f080979487b6a37ee8c46540b184908be55c695c32a296a534",
+      "src/seaclear/__init__.py": "73ee898cbde74f4b3a53ac6f6db713666ee13e7d9fa7b76b238c88c338d0fac0",
+      "scripts/run_baseline.py": "aae34b0f7f95e43f492f91e896d5f7f0b3c93ea9766d570aef74c91c499d3ed4",
+      "configs/baseline_ab_cpu.json": "7ce9db286d8286efd9b6d22ae3529a05f58b96d0269fa1c154455b0558d86e6f",
+      "configs/enhancement_wb_clahe.json": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+      "Documenti/evidenze/daniel/giorno-06-enhancement.json": "8c9ef23cecf7a45596ad6bc705e28d42ec15cf287b56ed5384c00f21eab0526e",
+      "requirements-enhancement.txt": "8ae25c3a79d2d11c0ba8468fccc39326bd902958df6c3669ba99c71419b5e670",
+      "Documenti/evidenze/daniel/giorno-05-A-finale.json": "d9c4a82e80c8d11a9d7deb192dda7a5ace2a787a2455b5371ebf3e598e3bfceb"
+    },
+    "config": {
+      "description": "Configurazione tecnica A RAW e B Enhanced fissata da Daniel per il recupero P12, con verifica incrociata delle consegne di Emilio. Stessi dati, inizializzazione, loss e budget. Prima delle corse ufficiali completare pacchetto, maschere e quasi duplicati; prima di B congelare la ricetta Enhanced.",
+      "config_id": "p12-cpu-ab-v1",
+      "status": "fissata_da_daniel_verifica_tecnica_completata",
+      "selection_id": "p12-cpu-v1",
+      "development_manifest": "manifests/p12-cpu-v1-sviluppo.csv",
+      "development_manifest_sha256": "22a82eef89d34bebdeef6ac33a5ee016f66af41dd8bd851b11ba08a5a56c5051",
+      "development_counts": {
+        "train": 200,
+        "val": 50
+      },
+      "development_package": null,
+      "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+      "model": "unet_mobilenet_v3_small",
+      "encoder_weights": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+      "freeze_encoder": true,
+      "freeze_encoder_batchnorm": true,
+      "initialization_checkpoint": "outputs/day3-candidate-cpu/initialization.pt",
+      "initialization_receipt": "outputs/day3-candidate-cpu/initialization.json",
+      "seed": 42,
+      "device": "cpu",
+      "torch_threads": 2,
+      "num_workers": 0,
+      "size": 256,
+      "batch_size": 2,
+      "epochs": 20,
+      "expected_updates_per_epoch": 100,
+      "maximum_updates_per_run": 2000,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "scheduler": null,
+      "early_stopping": false,
+      "loss": "cross_entropy_plus_foreground_soft_dice",
+      "dice_weight": 1.0,
+      "dice_smooth": 1e-06,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "geometry": {
+        "resize": "letterbox",
+        "rgb_interpolation": "bilinear",
+        "mask_interpolation": "nearest",
+        "padding": "centered_zero",
+        "padding_valid": false
+      },
+      "augmentation": "none_for_both_methods",
+      "checkpoint_selection": {
+        "metric": "aggregated_debris_iou",
+        "split": "val",
+        "threshold": 0.5,
+        "tie_break": "earliest_epoch"
+      },
+      "threshold_selection": {
+        "after_checkpoint_selection": true,
+        "split": "val",
+        "grid": [
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95
+        ],
+        "tie_break": "closest_to_0.5_then_lower"
+      },
+      "checkpoint_policy": {
+        "last": "every_completed_epoch",
+        "best": "same_validation_rule_for_both_methods",
+        "resume": "last_completed_epoch",
+        "persistent_copy": "required_for_colab"
+      },
+      "variants": {
+        "A": {
+          "view": "RAW",
+          "preprocessing": "identity"
+        },
+        "B": {
+          "view": "Enhanced",
+          "preprocessing": "white_balance_then_clahe",
+          "recipe_status": "da_validare_e_congelare_al_giorno_6"
+        }
+      },
+      "preflight_required": [
+        "development_package_verified",
+        "masks_and_geometry_verified",
+        "near_duplicates_checked",
+        "day3_technical_review_passed",
+        "same_initialization_hash_for_A_and_B",
+        "enhanced_recipe_frozen_before_B"
+      ],
+      "skipped_invalid_batch_policy": "skip_without_optimizer_step_and_log_ids_for_both_methods",
+      "day3_review": "Documenti/evidenze/daniel/giorno-03-verifica-tecnica.json",
+      "package_manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+      "package_receipt_sha256": "5df39abf60bd771c7dd60c6ed5ca94a7f07d42606cfd567c2fe94ef6176d3c3d",
+      "initialization_sha256": "fde09de53659721d96b2925af5426a36964e02d486fbd58d5bfb6485dc548aad",
+      "method": "B_ENHANCED",
+      "enhancement_recipe": {
+        "description": "Ricetta deterministica di B Enhanced: corregge solo RGB, prima del resize e del padding condivisi con A. Non legge annotazioni e si applica identica in training e inferenza; validazione e congelamento sono documentati nelle evidenze del giorno 6.",
+        "recipe_id": "wb-bounded-clahe-lab-v1",
+        "input": "RGB_uint8_original_resolution",
+        "placement": "before_shared_letterbox_and_imagenet_normalization",
+        "white_balance": {
+          "method": "gray_world_on_encoded_rgb",
+          "gain_min": 0.8,
+          "gain_max": 1.25,
+          "epsilon": 1e-06,
+          "quantization": "clip_0_255_then_numpy_rint_uint8"
+        },
+        "clahe": {
+          "color_space": "OpenCV_RGB2LAB_uint8",
+          "channel": "L_only",
+          "clip_limit": 2.0,
+          "tile_grid_size": [
+            8,
+            8
+          ]
+        },
+        "opencv_distribution": "opencv-python-headless",
+        "opencv_distribution_version": "4.13.0.92",
+        "opencv_threads": 2,
+        "opencl": false
+      },
+      "enhancement_recipe_reference_sha256": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb"
+    },
+    "preflight": {
+      "status": "PASSED",
+      "counts": {
+        "train": 200,
+        "val": 50
+      },
+      "valid_pixels": {
+        "train": 40711018,
+        "val": 9009753
+      },
+      "resized_valid_pixels": {
+        "train": 723835,
+        "val": 160274
+      },
+      "manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+      "receipt_sha256": "5df39abf60bd771c7dd60c6ed5ca94a7f07d42606cfd567c2fe94ef6176d3c3d",
+      "receipt_files_verified": 1504,
+      "synthetic": false
+    },
+    "readiness_evidence": null,
+    "device": "cpu",
+    "method": "B_ENHANCED",
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "numpy": "2.5.4",
+      "Pillow": "13.0.0",
+      "pycocotools": "2.0.11",
+      "opencv-python-headless": "4.13.0.92"
+    },
+    "optimizer_updates_this_invocation": 0,
+    "network_training_budget_consumed": 0,
+    "resume": false,
+    "prediction_only": true,
+    "enhancement": {
+      "recipe_path": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\configs\\enhancement_wb_clahe.json",
+      "recipe_file_sha256": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+      "frozen_reference_sha256": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+      "evidence_path": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\Documenti\\evidenze\\daniel\\giorno-06-enhancement.json",
+      "evidence_file_sha256": "8c9ef23cecf7a45596ad6bc705e28d42ec15cf287b56ed5384c00f21eab0526e"
+    },
+    "comparison_with_A": {
+      "reference": "Documenti/evidenze/daniel/giorno-05-A-finale.json",
+      "reference_sha256": "d9c4a82e80c8d11a9d7deb192dda7a5ace2a787a2455b5371ebf3e598e3bfceb",
+      "common_config_matches_A": true
+    },
+    "checkpoint_sha256": "110bc01a87b75ef54007127cac436a8f88ddb829c2d50d1687dd1a3896afaf54",
+    "predictions_directory": "outputs/B-enhanced-p12-cpu-v1-seed42-inferenza-finale/predictions-invocation-20261216T155359573219Z",
+    "validation_export": {
+      "samples": 50,
+      "geometry": [
+        {
+          "sample_id": "seaclear_00057",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00057.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00101",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00101.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00113",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00113.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00179",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00179.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00235",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00235.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00301",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00301.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00335",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00335.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00368",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00368.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00379",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00379.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00446",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00446.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00512",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00512.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00645",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00645.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00701",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00701.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00756",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00756.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00823",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00823.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00867",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00867.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00912",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00912.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00945",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00945.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_00967",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_00967.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01044",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01044.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01144",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01144.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01221",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01221.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01276",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01276.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01320",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01320.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01331",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01331.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01419",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01419.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01430",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01430.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_01442",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_01442.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03896",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03896.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03900",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03900.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03903",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03903.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03916",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03916.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03921",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03921.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03924",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03924.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03926",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03926.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03929",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03929.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03948",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03948.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03953",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03953.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03958",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03958.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03961",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03961.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03964",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03964.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_03969",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_03969.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04249",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04249.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04338",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04338.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04371",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04371.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04393",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04393.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04482",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04482.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04493",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04493.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04582",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04582.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "seaclear_04626",
+          "original_hw": [
+            1080,
+            1920
+          ],
+          "resized_hw": [
+            144,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            56,
+            0,
+            56
+          ],
+          "mask_path": "masks/seaclear_04626.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        }
+      ],
+      "model_forward_seconds": 0.7608386998181231,
+      "inference_and_export_seconds": 11.785804999992251,
+      "probability_geometry": "model_resolution_with_padding",
+      "binary_mask_geometry": "original_resolution",
+      "threshold": 0.45
+    },
+    "seconds_this_invocation": 11.811715000018012
+  },
+  "environment_verified": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "executable": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+    "scope": "Verifica con lo stesso interprete .venv usato per la corsa."
+  },
+  "verification": {
+    "completed_epochs": 20,
+    "optimizer_updates_total": 2000,
+    "order_matches_seed_all_20_epochs": true,
+    "same_config_as_epoch_1": true,
+    "encoder_and_buffers_unchanged": true,
+    "adam_steps": 2000,
+    "best_epoch_rule_verified": true,
+    "threshold_rule_verified": true,
+    "identical_probability_maps": 50,
+    "identical_binary_masks": 50,
+    "independent_counts_match_at_selected_threshold_and_0_5": true
+  },
+  "checkpoints": {
+    "checkpoint_last.pt": {
+      "sha256": "e966ff088c201a2734d9cfd61bb42ccf233a8931ace3b4e859164fdf950069aa",
+      "bytes": 27032529
+    },
+    "checkpoint_best.pt": {
+      "sha256": "110bc01a87b75ef54007127cac436a8f88ddb829c2d50d1687dd1a3896afaf54",
+      "bytes": 8619319
+    }
+  },
+  "metrics": {
+    "scope": "Slano, 50 immagini, soli pixel annotati non ambigui",
+    "threshold": 0.45,
+    "size": 256,
+    "manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+    "prediction_index_sha256": "3ca68bfce6cd6f7784e32586e1c971418c19ca8681cd65369b6d1ea8f02a4f76",
+    "global": {
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    "negative_groups": {
+      "bio": {
+        "fp": 559857,
+        "denominator": 559857,
+        "fp_rate": 1.0
+      },
+      "robot": {
+        "fp": 0,
+        "denominator": 0,
+        "fp_rate": null
+      }
+    },
+    "per_image": [
+      {
+        "sample_id": "seaclear_00057",
+        "tp": 155430,
+        "fp": 12120,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 167550,
+        "iou": 0.9276633840644584,
+        "dice": 0.9624744566227011,
+        "precision": 0.9276633840644584,
+        "recall": 1.0,
+        "probability_sha256": "f047dbc4476493970fd9f96330fb76cb6c2d967592db2a19fc754b1fcfa1aca5"
+      },
+      {
+        "sample_id": "seaclear_00101",
+        "tp": 237230,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 237230,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "1d7332bf8e048276ce7a83c75367be7b06ecb82a9945d18a175cbb2bdd4c1276"
+      },
+      {
+        "sample_id": "seaclear_00113",
+        "tp": 261009,
+        "fp": 4087,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 265096,
+        "iou": 0.9845829435374355,
+        "dice": 0.9922315887512949,
+        "precision": 0.9845829435374355,
+        "recall": 1.0,
+        "probability_sha256": "df7a08dd9d8c3b7f375012cd82e55e4b8cea7c532161ede65dcc27a27eba8611"
+      },
+      {
+        "sample_id": "seaclear_00179",
+        "tp": 152351,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 152351,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "3982fe51155e5417f2c09f18c0b1f607bad173680ea47dc64c135106cbbdfacc"
+      },
+      {
+        "sample_id": "seaclear_00235",
+        "tp": 391972,
+        "fp": 12615,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 404587,
+        "iou": 0.9688200560077314,
+        "dice": 0.984163131670096,
+        "precision": 0.9688200560077314,
+        "recall": 1.0,
+        "probability_sha256": "141b64faa99d005999475755163fd70d24cd0074838f2132eb7a011e8ed1e4ea"
+      },
+      {
+        "sample_id": "seaclear_00301",
+        "tp": 180118,
+        "fp": 6073,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 186191,
+        "iou": 0.9673829562116322,
+        "dice": 0.9834211007646549,
+        "precision": 0.9673829562116322,
+        "recall": 1.0,
+        "probability_sha256": "0c948702f1a75e8cc9c12816e7b70f2fef0dedf27bdc21e02c1a3f77ee86fc2e"
+      },
+      {
+        "sample_id": "seaclear_00335",
+        "tp": 66192,
+        "fp": 42644,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 108836,
+        "iou": 0.6081811165423205,
+        "dice": 0.75635898256279,
+        "precision": 0.6081811165423205,
+        "recall": 1.0,
+        "probability_sha256": "cce2d70870f08d577dd5454a293acbb33a7ee7554b1ab2f6a620e43f388b82c9"
+      },
+      {
+        "sample_id": "seaclear_00368",
+        "tp": 220849,
+        "fp": 15492,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 236341,
+        "iou": 0.9344506454656619,
+        "dice": 0.966114744416982,
+        "precision": 0.9344506454656619,
+        "recall": 1.0,
+        "probability_sha256": "ee78d845f59e7751e3093c0589fbfda0458808a84be123e114923ebe073d3276"
+      },
+      {
+        "sample_id": "seaclear_00379",
+        "tp": 13550,
+        "fp": 6942,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 20492,
+        "iou": 0.6612336521569393,
+        "dice": 0.7960754362258387,
+        "precision": 0.6612336521569393,
+        "recall": 1.0,
+        "probability_sha256": "c2e119b06fc73b38489977149d6feee0e84c499ec47c1c5019dde2a1e46d67ad"
+      },
+      {
+        "sample_id": "seaclear_00446",
+        "tp": 135420,
+        "fp": 41987,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 177407,
+        "iou": 0.763329519128332,
+        "dice": 0.8657820456674136,
+        "precision": 0.763329519128332,
+        "recall": 1.0,
+        "probability_sha256": "3a3b93cae8b49195065a41cc71b97b1de8f040483d216e31a26668703f499ed4"
+      },
+      {
+        "sample_id": "seaclear_00512",
+        "tp": 39780,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 39780,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "a9b9bd4e239f9e5e154f0fb649ea80462ced1c7d54ab4cde803dc83d9a920c70"
+      },
+      {
+        "sample_id": "seaclear_00645",
+        "tp": 16519,
+        "fp": 11877,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 28396,
+        "iou": 0.5817368643470912,
+        "dice": 0.7355671824557497,
+        "precision": 0.5817368643470912,
+        "recall": 1.0,
+        "probability_sha256": "a4891395fd2371d98cbb4a54f0f4761209301eefb450e0af80aa73413467f642"
+      },
+      {
+        "sample_id": "seaclear_00701",
+        "tp": 72588,
+        "fp": 11677,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 84265,
+        "iou": 0.8614252655313595,
+        "dice": 0.9255545000733171,
+        "precision": 0.8614252655313595,
+        "recall": 1.0,
+        "probability_sha256": "2690eea27b2a4cbad601621b04aa12f06d5dedc47ad02a9a30046914bd3fb51c"
+      },
+      {
+        "sample_id": "seaclear_00756",
+        "tp": 114492,
+        "fp": 24550,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 139042,
+        "iou": 0.8234346456466392,
+        "dice": 0.9031688057617518,
+        "precision": 0.8234346456466392,
+        "recall": 1.0,
+        "probability_sha256": "f623892a5b233d1de446c886ac535dfaef8641f0fd24a42372e1e48c46686167"
+      },
+      {
+        "sample_id": "seaclear_00823",
+        "tp": 61387,
+        "fp": 19792,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 81179,
+        "iou": 0.7561931041279149,
+        "dice": 0.8611730707181235,
+        "precision": 0.7561931041279149,
+        "recall": 1.0,
+        "probability_sha256": "b7a18c7413613bcd8552ee0213776c3236b2c974abb3766e0748a2571942eda5"
+      },
+      {
+        "sample_id": "seaclear_00867",
+        "tp": 65946,
+        "fp": 7206,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 73152,
+        "iou": 0.9014927821522309,
+        "dice": 0.9481947979122632,
+        "precision": 0.9014927821522309,
+        "recall": 1.0,
+        "probability_sha256": "58bf011077d540f5e2291460ff611d5a36e541675a4d2ed3f2eb75a3ff40871b"
+      },
+      {
+        "sample_id": "seaclear_00912",
+        "tp": 37898,
+        "fp": 12725,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 50623,
+        "iou": 0.7486320447227545,
+        "dice": 0.8562487997198405,
+        "precision": 0.7486320447227545,
+        "recall": 1.0,
+        "probability_sha256": "15f8ef72aadd4caa2176718b978d82dd130b0f9f0e9cfae010cba53008f0d473"
+      },
+      {
+        "sample_id": "seaclear_00945",
+        "tp": 39603,
+        "fp": 49042,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 88645,
+        "iou": 0.4467595465057251,
+        "dice": 0.6176002744682179,
+        "precision": 0.4467595465057251,
+        "recall": 1.0,
+        "probability_sha256": "0f997c7212cd2eeaf389f2c257dea49cc116748f5e180f7b5cb0832c8ad3accc"
+      },
+      {
+        "sample_id": "seaclear_00967",
+        "tp": 32152,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 32152,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "3e18a29a3dc1a3bfe22c0ee83f82d76ea8bd3e7caa6967a2922e97bbe92ede0f"
+      },
+      {
+        "sample_id": "seaclear_01044",
+        "tp": 266928,
+        "fp": 9351,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 276279,
+        "iou": 0.9661537793317625,
+        "dice": 0.9827855679326666,
+        "precision": 0.9661537793317625,
+        "recall": 1.0,
+        "probability_sha256": "16d5d0ce6b76ff705cfb5e829062537c02885478a17e84a919b13b09656f9e48"
+      },
+      {
+        "sample_id": "seaclear_01144",
+        "tp": 541271,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 541271,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "fb4a7f16d7e0db4cff6ec8992839867bb21a7aba6b1867437a350c2ed5ac20c8"
+      },
+      {
+        "sample_id": "seaclear_01221",
+        "tp": 221539,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 221539,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "af0b3da4d907d5124dbad5c005fffcb3fc069058bd41e393fc62a37494994e1c"
+      },
+      {
+        "sample_id": "seaclear_01276",
+        "tp": 157617,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 157617,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "8384ed5ac6e34031ee06a1d3eea3f9ed58fc0eb7564be7fcd375d170cc93a4a1"
+      },
+      {
+        "sample_id": "seaclear_01320",
+        "tp": 235984,
+        "fp": 39552,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 275536,
+        "iou": 0.856454329016898,
+        "dice": 0.9226775101657804,
+        "precision": 0.856454329016898,
+        "recall": 1.0,
+        "probability_sha256": "db7ecb25ea8db34270e077033a2cc3c708150523f67e312ac4e4905db7ace32a"
+      },
+      {
+        "sample_id": "seaclear_01331",
+        "tp": 52086,
+        "fp": 12718,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 64804,
+        "iou": 0.8037466823035615,
+        "dice": 0.891196851740953,
+        "precision": 0.8037466823035615,
+        "recall": 1.0,
+        "probability_sha256": "48efc5bd805494ca922cf34e67975c7095570e46667c18e39bb696569d75e568"
+      },
+      {
+        "sample_id": "seaclear_01419",
+        "tp": 145447,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 145447,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "0c30ea08a986568ab9248bbafeaedbb7f1a67e4fefad5ce18f70a2e341b1a47d"
+      },
+      {
+        "sample_id": "seaclear_01430",
+        "tp": 80719,
+        "fp": 114546,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 195265,
+        "iou": 0.413381814457276,
+        "dice": 0.5849542002434924,
+        "precision": 0.413381814457276,
+        "recall": 1.0,
+        "probability_sha256": "28dd0d5c48230149fb79311dc1e03399fe0e6ff7463405e1cbec65d13abe63e1"
+      },
+      {
+        "sample_id": "seaclear_01442",
+        "tp": 68333,
+        "fp": 12103,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 80436,
+        "iou": 0.8495325476154956,
+        "dice": 0.9186456855931007,
+        "precision": 0.8495325476154956,
+        "recall": 1.0,
+        "probability_sha256": "93d26595bf1061c4e551032ae137425a21817568ce668f1ecfcceae7fc88b88e"
+      },
+      {
+        "sample_id": "seaclear_03896",
+        "tp": 38445,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 38445,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "bc4956f2a56d07377ed75aeee078900abbeedfda09bc7a70d0511c1c47dab36d"
+      },
+      {
+        "sample_id": "seaclear_03900",
+        "tp": 56227,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 56227,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "25904ce12467a820fbac37e50f2f5e5732e17551fdaa6aa39bb3b7e8339311d5"
+      },
+      {
+        "sample_id": "seaclear_03903",
+        "tp": 122820,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 122820,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "7c0623c16f317a44b3879c08c1ce00809a95478d74b1e45d9d786ec4cde26af7"
+      },
+      {
+        "sample_id": "seaclear_03916",
+        "tp": 148273,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 148273,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "47b5ddec536766f9f1a963f7412f7fb3e28700361e8abe58feaff610ebcfb4cf"
+      },
+      {
+        "sample_id": "seaclear_03921",
+        "tp": 297827,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 297827,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "1f901b58f4c42e13199ec543f6271f844349a8756b4636b4e2b9148fdc8646a3"
+      },
+      {
+        "sample_id": "seaclear_03924",
+        "tp": 254997,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 254997,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "905aeefb4b7fffdf3423c6b314f158aac5275149f5a7b2df515a38afc82a0ac3"
+      },
+      {
+        "sample_id": "seaclear_03926",
+        "tp": 170660,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 170660,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "27cc87a56df1d169f59fb9728ac44c4e8ffa09fc5f12cfecfb5a9615e1cea790"
+      },
+      {
+        "sample_id": "seaclear_03929",
+        "tp": 47499,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 47499,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "4903fc745dcbc2dfdf969adf94d8be61b7be7a6b51425c347acc49edf899b4a9"
+      },
+      {
+        "sample_id": "seaclear_03948",
+        "tp": 354576,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 354576,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "658bc5a3461f39bb762b118dfcda7c3ced7e3ce1824cb07c85bf14c2436e952a"
+      },
+      {
+        "sample_id": "seaclear_03953",
+        "tp": 447454,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 447454,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "7e14262995035d7cc378e5cb793f9ee620aba3bdaf1898b232d2a259d4307929"
+      },
+      {
+        "sample_id": "seaclear_03958",
+        "tp": 44599,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 44599,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "32a4c47d5fc734ba4d8d52df6bad0fe8edabd49a7ad94011d6e3bac8c028e4e4"
+      },
+      {
+        "sample_id": "seaclear_03961",
+        "tp": 192162,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 192162,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "6eddfe778fd61a6679339cc0e8279a19179392677a29844007c793825e17680a"
+      },
+      {
+        "sample_id": "seaclear_03964",
+        "tp": 367977,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 367977,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "5821d75d720545d7c8b598e7d6458b102881452bd847a35b768e9c226dd22a99"
+      },
+      {
+        "sample_id": "seaclear_03969",
+        "tp": 97824,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 97824,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "b9da03012627f0263096dff008fae6414610c8c4be4e17665a3b47081fa18481"
+      },
+      {
+        "sample_id": "seaclear_04249",
+        "tp": 316500,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 316500,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "d9bf9d5bb3f9451f32707d8e6c3d55c964ea43db425ef5c1a52b898665c95e23"
+      },
+      {
+        "sample_id": "seaclear_04338",
+        "tp": 3904,
+        "fp": 32199,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 36103,
+        "iou": 0.10813505802841869,
+        "dice": 0.19516584597695402,
+        "precision": 0.10813505802841869,
+        "recall": 1.0,
+        "probability_sha256": "e871970cb0ba72b82192d931d564f9c624cfd2d710fee9086844cacc92e7d7a4"
+      },
+      {
+        "sample_id": "seaclear_04371",
+        "tp": 64321,
+        "fp": 16393,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 80714,
+        "iou": 0.7969001660182868,
+        "dice": 0.8869721101803013,
+        "precision": 0.7969001660182868,
+        "recall": 1.0,
+        "probability_sha256": "28fedb59dbb85cededd289fe20caf1237d30b3a86ef57331a087691f91835508"
+      },
+      {
+        "sample_id": "seaclear_04393",
+        "tp": 28290,
+        "fp": 11035,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 39325,
+        "iou": 0.719389701207883,
+        "dice": 0.8367965688086964,
+        "precision": 0.719389701207883,
+        "recall": 1.0,
+        "probability_sha256": "bfe0b2abd768c4002fc96a0218805e00b944722bd3c97f6df10fd24afc686717"
+      },
+      {
+        "sample_id": "seaclear_04482",
+        "tp": 385449,
+        "fp": 8730,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 394179,
+        "iou": 0.9778527014376717,
+        "dice": 0.9888023518909018,
+        "precision": 0.9778527014376717,
+        "recall": 1.0,
+        "probability_sha256": "0e2351e4fc87cee8a9a05ecdd8ba7e76a7916108b8da3c0d92e21ac173582bd0"
+      },
+      {
+        "sample_id": "seaclear_04493",
+        "tp": 320505,
+        "fp": 21073,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 341578,
+        "iou": 0.9383069167218029,
+        "dice": 0.9681716642777416,
+        "precision": 0.9383069167218029,
+        "recall": 1.0,
+        "probability_sha256": "f683997eb13c74a4a0b2cde9d515d596ec4ae0b0ee3ee13034755379c99f90c5"
+      },
+      {
+        "sample_id": "seaclear_04582",
+        "tp": 438129,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 438129,
+        "iou": 1.0,
+        "dice": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "probability_sha256": "b1808f4646d5f60d4ec28a2c7b5383cb19a6b00fe3e4d604c921b26b3b0ba47a"
+      },
+      {
+        "sample_id": "seaclear_04626",
+        "tp": 187048,
+        "fp": 3328,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 190376,
+        "iou": 0.9825188048913729,
+        "dice": 0.9911823307473823,
+        "precision": 0.9825188048913729,
+        "recall": 1.0,
+        "probability_sha256": "219f40bd7659ab9a6def6e931ba0e377d28310dd91126c304ffe0988c8d438ac"
+      }
+    ]
+  },
+  "threshold_grid": [
+    {
+      "threshold": 0.05,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.1,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.15,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.2,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.25,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.3,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.35,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.4,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.45,
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.5,
+      "tp": 8397063,
+      "fp": 555480,
+      "fn": 52833,
+      "tn": 4377,
+      "valid_pixels": 9009753,
+      "iou": 0.9324500165234633,
+      "dice": 0.9650443825718912,
+      "precision": 0.9379528252475302,
+      "recall": 0.993747497010614
+    },
+    {
+      "threshold": 0.55,
+      "tp": 8025439,
+      "fp": 490319,
+      "fn": 424457,
+      "tn": 69538,
+      "valid_pixels": 9009753,
+      "iou": 0.897678523391216,
+      "dice": 0.9460807110648373,
+      "precision": 0.9424221543167385,
+      "recall": 0.9497677841242069
+    },
+    {
+      "threshold": 0.6,
+      "tp": 6755181,
+      "fp": 296118,
+      "fn": 1694715,
+      "tn": 263739,
+      "valid_pixels": 9009753,
+      "iou": 0.772372534505433,
+      "dice": 0.8715690629012796,
+      "precision": 0.9580051845766291,
+      "recall": 0.7994395433979306
+    },
+    {
+      "threshold": 0.65,
+      "tp": 3693963,
+      "fp": 69138,
+      "fn": 4755933,
+      "tn": 490719,
+      "valid_pixels": 9009753,
+      "iou": 0.43361289554660776,
+      "dice": 0.6049232633071145,
+      "precision": 0.981627386562306,
+      "recall": 0.4371607650555699
+    },
+    {
+      "threshold": 0.7,
+      "tp": 524,
+      "fp": 0,
+      "fn": 8449372,
+      "tn": 559857,
+      "valid_pixels": 9009753,
+      "iou": 6.201259755149649e-05,
+      "dice": 0.00012401750445539984,
+      "precision": 1.0,
+      "recall": 6.201259755149649e-05
+    },
+    {
+      "threshold": 0.75,
+      "tp": 0,
+      "fp": 0,
+      "fn": 8449896,
+      "tn": 559857,
+      "valid_pixels": 9009753,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "tp": 0,
+      "fp": 0,
+      "fn": 8449896,
+      "tn": 559857,
+      "valid_pixels": 9009753,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.85,
+      "tp": 0,
+      "fp": 0,
+      "fn": 8449896,
+      "tn": 559857,
+      "valid_pixels": 9009753,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "tp": 0,
+      "fp": 0,
+      "fn": 8449896,
+      "tn": 559857,
+      "valid_pixels": 9009753,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "tp": 0,
+      "fp": 0,
+      "fn": 8449896,
+      "tn": 559857,
+      "valid_pixels": 9009753,
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": null,
+      "recall": 0.0
+    }
+  ],
+  "trivial_all_debris_reference": {
+    "iou": 0.937861004624655,
+    "difference_percentage_points": 0.0
+  },
+  "foreground_fraction_full_images": 0.9999997395833333,
+  "timing": {
+    "epoch_seconds_sum": 1268.2439867999055,
+    "validation_seconds_sum": 305.3087487000739,
+    "training_invocations_seconds_sum": 1333.045698700007,
+    "training_invocations_count": 2,
+    "scope": "Somma epoche: training, validation e salvataggio, esclusi preflight, export finale e ricerca soglia. Somma invocazioni: include export e ricerca soglia, esclude preparazione iniziale."
+  },
+  "observed_memory": null,
+  "budget_rete": {
+    "total_consumed": 4,
+    "limit": 6,
+    "remaining": 2,
+    "new_runs_this_resume": 0
+  },
+  "verification_source_sha256": {
+    "scripts/check_raw_final.py": "f5aab581226793ac9e18abf66bfd175dd9e300161ecc108d4548884d35be8de8",
+    "scripts/evaluate_pilot.py": "0f33aefb806715c5da5d01fd43409d34c6c4abb04895da0027408721c8f21ddf"
+  },
+  "limits": [
+    "Solo sviluppo Slano; test Lokrum non eseguito.",
+    "Soli pixel annotati non ambigui e supporto robot nullo in validation."
+  ]
+}

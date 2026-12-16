@@ -1,4 +1,4 @@
-"""Consegna uno stato parziale o finale di A RAW con pesi, predizioni e verifiche.
+"""Consegna uno stato parziale o finale di A/B con pesi, predizioni e verifiche.
 
 L'indice resta alla radice e usa gli stessi due campi concordati con Emilio.
 La fotografia dell'epoca 1 resta distinta dalla consegna finale. La stessa
@@ -22,22 +22,26 @@ def sha256(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("ep01", "finale"), default="ep01")
+    parser.add_argument("--method", choices=("A_RAW", "B_ENHANCED"), default="A_RAW")
     parser.add_argument("--run", type=Path, default=Path("outputs/A-raw-p12-cpu-v1-seed42"))
     parser.add_argument("--replay", type=Path)
     parser.add_argument("--evaluation", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    enhanced = args.method == "B_ENHANCED"
+    label = "B Enhanced" if enhanced else "A RAW"
+    artifact = "B-enhanced" if enhanced else "A-raw"
     run = ROOT / args.run
     replay = ROOT / args.replay if args.replay else run.with_name(run.name + "-inferenza-" + args.stage)
     evaluation = ROOT / args.evaluation if args.evaluation else run.with_name(run.name + "-valutazione-" + args.stage)
-    output = ROOT / (args.output or Path("outputs/consegna-emilio-A-raw-" + args.stage + ".zip"))
+    output = ROOT / (args.output or Path("outputs/consegna-emilio-" + artifact + "-" + args.stage + ".zip"))
     if output.exists() or not output.resolve().is_relative_to((ROOT / "outputs").resolve()):
         raise ValueError("Scegliere uno ZIP nuovo dentro outputs/.")
     report = json.loads((run / "report.json").read_text(encoding="utf-8"))
     repeat = json.loads((replay / "report.json").read_text(encoding="utf-8"))
     metrics = json.loads((evaluation / "metriche.json").read_text(encoding="utf-8"))
     completed = 1 if args.stage == "ep01" else 20
-    if report["status"] != "PASSED" or report["synthetic"] or report["training"]["completed_epochs"] != completed:
+    if report["status"] != "PASSED" or report["synthetic"] or report["method"] != args.method or report["training"]["completed_epochs"] != completed:
         raise ValueError("Le epoche reali completate non corrispondono alla consegna richiesta.")
     if report["config"]["epochs"] != 20 or report["training"]["partial"] != (args.stage == "ep01"):
         raise ValueError("La configurazione deve conservare il budget a 20 epoche.")
@@ -75,11 +79,19 @@ def main():
     paths["code/scripts/package_raw_epoch.py"] = Path(__file__).resolve()
     if args.stage == "finale":
         paths["code/scripts/check_raw_final.py"] = ROOT / "scripts/check_raw_final.py"
-    prefix = "giorno-04-A-prima-epoca" if args.stage == "ep01" else "giorno-05-A-finale"
+    prefix = (("giorno-06-B-prima-epoca" if args.stage == "ep01" else "giorno-07-B-finale") if enhanced
+              else ("giorno-04-A-prima-epoca" if args.stage == "ep01" else "giorno-05-A-finale"))
     for name in ("giorno-04-ricezione-originale.json", prefix + ".json", prefix + ".md"):
         paths["provenance/" + name] = ROOT / "Documenti/evidenze/daniel" / name
     for name in ("initialization.pt", "initialization.json"):
         paths["initialization/" + name] = ROOT / "outputs/day3-candidate-cpu" / name
+    if enhanced:
+        for name in ("check_enhanced_training.py", "check_ab_comparability.py", "check_two_views.py", "check_baseline.py", "evaluate_day6_domains.py", "review_day5_raw.py", "prepare_pilot.py"):
+            paths["code/scripts/" + name] = ROOT / "scripts" / name
+        paths["provenance/giorno-06-B-verifica-sintetica.json"] = ROOT / "Documenti/evidenze/daniel/giorno-06-B-verifica-sintetica.json"
+        if args.stage == "finale":
+            for name in ("giorno-06-B-prima-epoca.json", "giorno-06-B-prima-epoca.md"):
+                paths["provenance/" + name] = ROOT / "Documenti/evidenze/daniel" / name
     receipt = {name: sha256(p) for name, p in sorted(paths.items())}
     attribution = (ROOT / "outputs/sviluppo-ricevuto/ATTRIBUZIONE.txt").read_text(encoding="utf-8")
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
@@ -87,7 +99,7 @@ def main():
             archive.write(path, name)
         generated = {
             "ATTRIBUZIONE.txt": attribution + "Ulteriori derivati: pannelli RGB/riferimento/predizione, probabilita e maschere del modello.\n",
-            "LEGGIMI.md": f"# A RAW: consegna {args.stage}, {completed} epoche completate su 20\n\n"
+            "LEGGIMI.md": f"# {label}: consegna {args.stage}, {completed} epoche completate su 20\n\n"
             f"Tutti i 50 campioni Slano, soglia {threshold}. "
             + ("Soglia selezionata sulla griglia fissata, dopo la scelta del checkpoint migliore.\n"
                if args.stage == "finale" else "Nessuna ricerca di soglia a questa epoca.\n") +
@@ -100,8 +112,9 @@ def main():
             "L'inizializzazione comune e inclusa sotto initialization/ per chi non "
             "l'avesse gia ripristinata dal giorno 3. Il pacchetto dati originale e "
             "condiviso nel repository; non e duplicato in questa consegna.\n" +
-            ("A completata: non rilanciare il training per riprodurre le predizioni.\n"
-             if args.stage == "finale" else "A non e conclusa: proseguire la stessa corsa da epoca 2 con config invariata.\n"),
+            (f"{label} completata: non rilanciare il training per riprodurre le predizioni.\n"
+             if args.stage == "finale" else f"{label} non e conclusa: proseguire la stessa corsa da epoca 2 con config invariata.\n")
+            + ("Per B usare --method B_ENHANCED, la ricetta congelata e requirements-enhancement.txt.\n" if enhanced else ""),
         }
         if "effective_config.json" not in paths:
             generated["effective_config.json"] = json.dumps(report["config"], indent=2, ensure_ascii=False) + "\n"
@@ -124,8 +137,9 @@ def main():
                "archive_sha256": digest, "archive_bytes": output.stat().st_size,
                "receipt_files_verified": len(receipt), "completed_epochs": completed,
                "configured_epochs": 20, "validation_samples": 50,
-               "selected_epoch": report["training"]["best_epoch"], "selected_threshold": threshold}
-    receipt_name = "giorno-04-A-consegna.json" if args.stage == "ep01" else "giorno-05-A-consegna.json"
+               "method": args.method, "selected_epoch": report["training"]["best_epoch"], "selected_threshold": threshold}
+    receipt_name = (("giorno-06-B-consegna.json" if args.stage == "ep01" else "giorno-07-B-consegna.json") if enhanced
+                    else ("giorno-04-A-consegna.json" if args.stage == "ep01" else "giorno-05-A-consegna.json"))
     (ROOT / "Documenti/evidenze/daniel" / receipt_name).write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))

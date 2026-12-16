@@ -1,0 +1,389 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T15:22:26.605557+00:00",
+  "responsible": "Daniel Spedicato",
+  "commit_base": "1399d79672d103ab2b6c15874ac46e574e7d8b15",
+  "source_status": "Nuovi sorgenti non ancora committati; hash e copie nel rapporto automatico e nella consegna.",
+  "audit_directory": "outputs/giorno-06-enhancement",
+  "audit_report_sha256": "9f314a5b6cc611f566bc3f427c31b141bc61b8506033f497c65bdeb136b0a540",
+  "recipe_path": "configs/enhancement_wb_clahe.json",
+  "recipe_sha256": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+  "recipe_frozen_before_B": true,
+  "recipe": {
+    "description": "Ricetta deterministica di B Enhanced: corregge solo RGB, prima del resize e del padding condivisi con A. Non legge annotazioni e si applica identica in training e inferenza; validazione e congelamento sono documentati nelle evidenze del giorno 6.",
+    "recipe_id": "wb-bounded-clahe-lab-v1",
+    "input": "RGB_uint8_original_resolution",
+    "placement": "before_shared_letterbox_and_imagenet_normalization",
+    "white_balance": {
+      "method": "gray_world_on_encoded_rgb",
+      "gain_min": 0.8,
+      "gain_max": 1.25,
+      "epsilon": 1e-06,
+      "quantization": "clip_0_255_then_numpy_rint_uint8"
+    },
+    "clahe": {
+      "color_space": "OpenCV_RGB2LAB_uint8",
+      "channel": "L_only",
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "opencv_distribution": "opencv-python-headless",
+    "opencv_distribution_version": "4.13.0.92",
+    "opencv_threads": 2,
+    "opencl": false
+  },
+  "automated_report": {
+    "status": "AUTOMATED_CHECKS_PASSED_VISUAL_REVIEW_PENDING",
+    "timestamp_utc": "2026-12-16T15:20:38.502610+00:00",
+    "responsible": "Daniel Spedicato",
+    "commit_base": "1399d79672d103ab2b6c15874ac46e574e7d8b15",
+    "recipe": {
+      "description": "Ricetta deterministica di B Enhanced: corregge solo RGB, prima del resize e del padding condivisi con A. Non legge annotazioni e si applica identica in training e inferenza; validazione e congelamento sono documentati nelle evidenze del giorno 6.",
+      "recipe_id": "wb-bounded-clahe-lab-v1",
+      "input": "RGB_uint8_original_resolution",
+      "placement": "before_shared_letterbox_and_imagenet_normalization",
+      "white_balance": {
+        "method": "gray_world_on_encoded_rgb",
+        "gain_min": 0.8,
+        "gain_max": 1.25,
+        "epsilon": 1e-06,
+        "quantization": "clip_0_255_then_numpy_rint_uint8"
+      },
+      "clahe": {
+        "color_space": "OpenCV_RGB2LAB_uint8",
+        "channel": "L_only",
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ]
+      },
+      "opencv_distribution": "opencv-python-headless",
+      "opencv_distribution_version": "4.13.0.92",
+      "opencv_threads": 2,
+      "opencl": false
+    },
+    "recipe_sha256": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+    "preflight": {
+      "status": "PASSED",
+      "counts": {
+        "train": 200,
+        "val": 50
+      },
+      "valid_pixels": {
+        "train": 40711018,
+        "val": 9009753
+      },
+      "resized_valid_pixels": {
+        "train": 723835,
+        "val": 160274
+      },
+      "manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+      "receipt_sha256": "5df39abf60bd771c7dd60c6ed5ca94a7f07d42606cfd567c2fe94ef6176d3c3d",
+      "receipt_files_verified": 1504,
+      "synthetic": false
+    },
+    "versions": {
+      "numpy": "2.5.4",
+      "Pillow": "13.0.0",
+      "opencv-python-headless": "4.13.0.92",
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "pycocotools": "2.0.11"
+    },
+    "python": "3.13.14",
+    "device": "cpu",
+    "opencv_threads": 2,
+    "opencl_used": false,
+    "synthetic_checks": {
+      "manual_wb_rgb": [
+        75,
+        120,
+        144
+      ],
+      "manual_clipped_pixel_fraction": 0.01,
+      "edge_cases": [
+        "nero",
+        "bianco",
+        "grigio",
+        "canali_nulli",
+        "pixel_singolo",
+        "non_divisibile_per_griglia"
+      ],
+      "input_unchanged": true,
+      "deterministic": true,
+      "invalid_inputs_rejected": true,
+      "lab_chroma_unchanged_before_rgb_conversion": true
+    },
+    "images_verified": 250,
+    "counts": {
+      "train": 200,
+      "val": 50
+    },
+    "checks": {
+      "all_non_image_fields_identical_to_raw": true,
+      "all_original_shapes_preserved": true,
+      "letterbox_and_normalization_verified": true,
+      "inputs_unchanged": true
+    },
+    "model_check": {
+      "batch_ids": [
+        "seaclear_02432",
+        "seaclear_02440"
+      ],
+      "logits_shape": [
+        2,
+        2,
+        256,
+        256
+      ],
+      "loss": {
+        "total": 1.4370083808898926,
+        "ce": 0.7268385887145996,
+        "dice": 0.7101698517799377
+      },
+      "weights_and_buffers_unchanged": true,
+      "initialization_sha256": "fde09de53659721d96b2925af5426a36964e02d486fbd58d5bfb6485dc548aad"
+    },
+    "statistics": {
+      "mean_correction_seconds": 0.127338865599595,
+      "audit_seconds": 104.7384815000114,
+      "max_wb_clipped_pixel_fraction": 0.037470582561728395,
+      "max_endpoint_channel_fraction_delta": 0.015757780349794238,
+      "attention_threshold_each_fraction": 0.01,
+      "flagged_count": 2,
+      "flagged_ids": [
+        "seaclear_05157",
+        "seaclear_03964"
+      ],
+      "top_3_wb_clipping": [
+        {
+          "sample_id": "seaclear_05157",
+          "site": "Bistrina",
+          "camera": "SIP-E323CV",
+          "split": "train",
+          "raw_mean": 124.87541264789094,
+          "enhanced_mean": 111.24140978652264,
+          "raw_endpoint_channel_fraction": 0.00010706018518518519,
+          "enhanced_endpoint_channel_fraction": 0.015864840534979423,
+          "wb_clipped_pixel_fraction": 0.037470582561728395,
+          "gain_r": 1.25,
+          "gain_g": 0.8,
+          "gain_b": 0.909362023991161,
+          "correction_seconds": 0.12791350000770763,
+          "endpoint_channel_fraction_delta": 0.015757780349794238
+        },
+        {
+          "sample_id": "seaclear_03964",
+          "site": "Slano",
+          "camera": "Paralenz Vaquita",
+          "split": "val",
+          "raw_mean": 97.16988265174898,
+          "enhanced_mean": 95.05424141589506,
+          "raw_endpoint_channel_fraction": 0.013809960133744857,
+          "enhanced_endpoint_channel_fraction": 0.013306809413580247,
+          "wb_clipped_pixel_fraction": 0.022945119598765433,
+          "gain_r": 1.25,
+          "gain_g": 0.8977412718295386,
+          "gain_b": 0.8172745350998244,
+          "correction_seconds": 0.12923760002013296,
+          "endpoint_channel_fraction_delta": -0.0005031507201646093
+        },
+        {
+          "sample_id": "seaclear_05168",
+          "site": "Bistrina",
+          "camera": "SIP-E323CV",
+          "split": "train",
+          "raw_mean": 129.17679783950618,
+          "enhanced_mean": 125.61967946244856,
+          "raw_endpoint_channel_fraction": 0.00043338477366255143,
+          "enhanced_endpoint_channel_fraction": 0.003286233281893004,
+          "wb_clipped_pixel_fraction": 0.00911892361111111,
+          "gain_r": 1.25,
+          "gain_g": 0.8423603057014868,
+          "gain_b": 0.9455666649277569,
+          "correction_seconds": 0.13208480004686862,
+          "endpoint_channel_fraction_delta": 0.002852848508230453
+        }
+      ],
+      "top_3_endpoint_delta": [
+        {
+          "sample_id": "seaclear_05157",
+          "site": "Bistrina",
+          "camera": "SIP-E323CV",
+          "split": "train",
+          "raw_mean": 124.87541264789094,
+          "enhanced_mean": 111.24140978652264,
+          "raw_endpoint_channel_fraction": 0.00010706018518518519,
+          "enhanced_endpoint_channel_fraction": 0.015864840534979423,
+          "wb_clipped_pixel_fraction": 0.037470582561728395,
+          "gain_r": 1.25,
+          "gain_g": 0.8,
+          "gain_b": 0.909362023991161,
+          "correction_seconds": 0.12791350000770763,
+          "endpoint_channel_fraction_delta": 0.015757780349794238
+        },
+        {
+          "sample_id": "seaclear_05064",
+          "site": "Bistrina",
+          "camera": "SIP-E323CV",
+          "split": "train",
+          "raw_mean": 137.78286249356995,
+          "enhanced_mean": 136.87139756944444,
+          "raw_endpoint_channel_fraction": 4.018775720164609e-05,
+          "enhanced_endpoint_channel_fraction": 0.005150784465020576,
+          "wb_clipped_pixel_fraction": 0.0007725694444444444,
+          "gain_r": 0.9697032794480285,
+          "gain_g": 0.9535906621182935,
+          "gain_b": 1.0868517075354696,
+          "correction_seconds": 0.1313256000285037,
+          "endpoint_channel_fraction_delta": 0.0051105967078189304
+        },
+        {
+          "sample_id": "seaclear_05168",
+          "site": "Bistrina",
+          "camera": "SIP-E323CV",
+          "split": "train",
+          "raw_mean": 129.17679783950618,
+          "enhanced_mean": 125.61967946244856,
+          "raw_endpoint_channel_fraction": 0.00043338477366255143,
+          "enhanced_endpoint_channel_fraction": 0.003286233281893004,
+          "wb_clipped_pixel_fraction": 0.00911892361111111,
+          "gain_r": 1.25,
+          "gain_g": 0.8423603057014868,
+          "gain_b": 0.9455666649277569,
+          "correction_seconds": 0.13208480004686862,
+          "endpoint_channel_fraction_delta": 0.002852848508230453
+        }
+      ]
+    },
+    "boards": [
+      {
+        "path": "tavola-01.jpg",
+        "site": "Bistrina",
+        "camera": "Bluerobotics HD",
+        "sample_ids_dark_median_bright": [
+          "seaclear_04310",
+          "seaclear_04228",
+          "seaclear_04495"
+        ]
+      },
+      {
+        "path": "tavola-02.jpg",
+        "site": "Bistrina",
+        "camera": "Paralenz Vaquita Gen 2",
+        "sample_ids_dark_median_bright": [
+          "seaclear_02497",
+          "seaclear_02684",
+          "seaclear_02744"
+        ]
+      },
+      {
+        "path": "tavola-03.jpg",
+        "site": "Bistrina",
+        "camera": "SIP-E323CV",
+        "sample_ids_dark_median_bright": [
+          "seaclear_05153",
+          "seaclear_04999",
+          "seaclear_05113"
+        ]
+      },
+      {
+        "path": "tavola-04.jpg",
+        "site": "Slano",
+        "camera": "Bluerobotics HD",
+        "sample_ids_dark_median_bright": [
+          "seaclear_04371",
+          "seaclear_00912",
+          "seaclear_00101"
+        ]
+      },
+      {
+        "path": "tavola-05.jpg",
+        "site": "Slano",
+        "camera": "Paralenz Vaquita",
+        "sample_ids_dark_median_bright": [
+          "seaclear_03969",
+          "seaclear_03896",
+          "seaclear_03961"
+        ]
+      }
+    ],
+    "optimizer_updates": 0,
+    "network_training_budget_consumed": 0,
+    "limits": [
+      "Costo della sola correzione RGB, esclusi I/O e modello; audit_seconds include verifiche duplicate.",
+      "Saturazione finale RGB osservata, senza separare clipping di gamut e arrotondamento Lab.",
+      "Nessuna prova che la correzione migliori la segmentazione prima del confronto A/B."
+    ],
+    "source_sha256": {
+      "src/seaclear/baseline.py": "053d6739d2f2784c169bce6acec5a2e52a1c3a49ce06daa0d5adc27b09eeae6a",
+      "src/seaclear/data.py": "22311340e330693d997022d35d48d79310fd43ce1f33c1ee9a2f7bde2262b46d",
+      "src/seaclear/enhancement.py": "a6363ee2ebb2016742eca5c797453dbe558a21953237b1d19892dea792dc82bd",
+      "src/seaclear/evaluate.py": "dabf9eaa8e1d73bf002689a9f1f38a7ca16fceec312ccd27dff28e8cb82ef1cc",
+      "src/seaclear/model.py": "d2bfefef04b013bcfd8b57b6cdbaaa28c35b81a62f87691cc9e3e443b9b53488",
+      "src/seaclear/predict.py": "ded533eabe7b95305470058bd2387df112605efde643a090ca93af3f36f4e11f",
+      "src/seaclear/synthetic.py": "ed2a2ec03378407e3c27a71a30b085f87d64c313705df18cb674701dfcec1b8f",
+      "src/seaclear/train.py": "7f35cf85691040f080979487b6a37ee8c46540b184908be55c695c32a296a534",
+      "src/seaclear/__init__.py": "73ee898cbde74f4b3a53ac6f6db713666ee13e7d9fa7b76b238c88c338d0fac0",
+      "scripts/check_enhancement.py": "8f244c86eba2eec32c4980e69051d3f318cd4bb5dee5c1b04b371d8a17960ae1",
+      "configs/enhancement_wb_clahe.json": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+      "configs/baseline_ab_cpu.json": "7ce9db286d8286efd9b6d22ae3529a05f58b96d0269fa1c154455b0558d86e6f",
+      "requirements-enhancement.txt": "8ae25c3a79d2d11c0ba8468fccc39326bd902958df6c3669ba99c71419b5e670"
+    }
+  },
+  "visual_review": {
+    "completed": true,
+    "reviewer": "Ispezione assistita Codex per Daniel",
+    "timestamp_utc": "2026-12-16T15:22:26.605538+00:00",
+    "boards": [
+      "tavola-01.jpg",
+      "tavola-02.jpg",
+      "tavola-03.jpg",
+      "tavola-04.jpg",
+      "tavola-05.jpg",
+      "tavola-segnalazioni.jpg"
+    ],
+    "sample_ids": [
+      "seaclear_04310",
+      "seaclear_04228",
+      "seaclear_04495",
+      "seaclear_02497",
+      "seaclear_02684",
+      "seaclear_02744",
+      "seaclear_05153",
+      "seaclear_04999",
+      "seaclear_05113",
+      "seaclear_04371",
+      "seaclear_00912",
+      "seaclear_00101",
+      "seaclear_03969",
+      "seaclear_03896",
+      "seaclear_03961",
+      "seaclear_05157",
+      "seaclear_03964"
+    ],
+    "observations": [
+      "Nei 15 esempi di tutte le coppie sito/telecamera sono preservati campo visivo e posizione dei dettagli; il contrasto locale aumenta, con rumore e dominante residua in alcuni frame.",
+      "seaclear_05157: riflessi in superficie rosati dopo WB; massimo clipping WB 3,747% dei pixel e incremento dei canali a 0/255 di 1,576 punti percentuali.",
+      "seaclear_03964: aree chiare del sacco cambiano colore; clipping WB 2,295% dei pixel, quota finale di canali agli estremi inferiore al RAW."
+    ],
+    "decision": "Adottata questa sola ricetta per il confronto controllato, conservando i due casi critici come limiti; nessuna selezione tramite IoU o nuove corse."
+  },
+  "raw_baseline_sources_and_config_unchanged": true,
+  "pip_check": {
+    "returncode": 0,
+    "output": "No broken requirements found."
+  },
+  "budget": {
+    "total_consumed": 3,
+    "limit": 6,
+    "new_runs": 0
+  },
+  "B_started": false,
+  "Lokrum_opened": false,
+  "next_increment": "Collegare la ricetta congelata a training, ripresa e inferenza di B, verificare la parita con A e poi avviare B."
+}

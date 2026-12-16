@@ -890,3 +890,135 @@ per entrambe le telecamere.
 Le due copie delle predizioni A producono tabelle e rapporto identici.
 Budget cumulativo 3/6. La verifica congiunta resta in attesa della ricetta
 Enhanced da parte di Daniel. [Regole, tabelle e comandi di verifica](emilio/giorno-06-fasce-e-domini.md).
+
+## 2026-12-16 — Allineamento di Daniel con il lavoro di Emilio
+
+Controllato il commit `1399d79`: chiusura del giorno 5 e attività dati/metriche
+del giorno 6 di Emilio. Nella `.venv` di Daniel sono state rigenerate le fasce
+su Bistrina e le tabelle di A RAW su Slano per dominio e dimensione.
+Configurazione delle fasce, righe dei CSV e tutti i 50 hash delle probabilità
+coincidono con le evidenze di Emilio. Il rapporto differisce soltanto per
+l'hash del sorgente con fine riga CRLF anziché LF; identità del contenuto
+verificata normalizzando i fine riga. Riprodotti anche gli esempi manuali
+delle metriche. Nessuna modifica ai dati o al contratto, zero aggiornamenti,
+nessuna nuova inferenza, budget invariato a 3/6. Lokrum non aperto.
+
+[Nota di ricezione e prossimo incremento](daniel/giorno-06-allineamento-emilio.md)
+· [Evidenza completa](daniel/giorno-06-allineamento-emilio.json).
+Il lavoro successivo di Daniel riguarda la validazione della correzione
+White Balance + CLAHE e i controlli di clipping/geometria; B non avviata.
+
+## 2026-12-16 — Giorno 6 di Daniel, validazione Enhanced
+
+Implementata una sola ricetta deterministica: Gray World su RGB originale
+con guadagni limitati a 0,8–1,25, seguito da CLAHE sul canale L di Lab uint8,
+limite 2,0 e griglia 8×8. Correzione prima del letterbox condiviso con A;
+annotazioni e padding non partecipano al calcolo dei guadagni. Configurazione
+separata in `configs/enhancement_wb_clahe.json`, SHA-256
+`f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb`.
+Base Git `1399d79`; hash e copie dei sorgenti effettivi nel rapporto.
+
+Aggiunto `requirements-enhancement.txt` con OpenCV headless 4.13.0.92,
+installato nella `.venv` senza cambiare NumPy/PyTorch. `pip check` superato.
+Verificati tutti i 200 frame Bistrina e 50 Slano: stessi ID, target, validità,
+bio, robot, geometria e padding di RAW. Casi sintetici con WB e clipping
+calcolati a mano, frame nero/bianco, canali nulli e dimensioni limite.
+Batch Enhanced nel modello iniziale: output `[2,2,256,256]`, loss finita
+1,43700838, pesi e buffer invariati, nessun backward o passo Adam.
+
+Ispezionate cinque tavole su tutte le coppie sito/telecamera, con 15 esempi
+scelti per luminosità, e i due casi segnalati dalle soglie di attenzione.
+Massimo clipping WB 3,747% dei pixel in `seaclear_05157`, con riflessi rosati;
+`seaclear_03964` raggiunge il 2,295%. Entrambi conservati nella consegna.
+La ricetta è congelata con questi limiti; nessuna selezione tramite IoU.
+Media CPU della sola correzione 0,127339 s/frame, esclusi I/O e modello.
+L'audit, escluso preflight, dura 104,738482 s con controlli duplicati;
+non è una misura del costo completo di B.
+
+[Metodo, limiti e istruzioni](daniel/giorno-06-enhancement.md) ·
+[Evidenza e revisione visiva](daniel/giorno-06-enhancement.json) ·
+[Ricevuta della consegna](daniel/giorno-06-enhancement-consegna.json).
+ZIP `outputs/consegna-emilio-day6-enhancement.zip`, 1.258.112 byte,
+SHA-256 `65a3e2abd8b1d2cf204a1364fc114714899dcbb272766712b73bec6bdfd693aa`:
+CRC e 27 hash interni verificati. ZIP e impronta ammessi in Git.
+
+Completate le prime due attività di Daniel del giorno 6. Restano integrazione
+e avvio di B, ricezione e revisione incrociata della ricetta da parte di Emilio.
+Budget rete invariato a 3/6. Lokrum non aperto; dati, moduli e configurazione
+della corsa A invariati.
+
+## 2026-12-16 — Collegamento e avvio di B Enhanced
+
+Esteso `run_baseline.py` con `--method B_ENHANCED`; RAW resta il default.
+Modello, loss, lettore, ciclo di training, geometria, export e configurazione
+comune invariati rispetto alla corsa A. Il launcher vincola ricetta e codice
+all'evidenza congelata e confronta i parametri comuni con A completata.
+Config effettiva, comando, Python, dipendenze, working tree e sorgenti salvati.
+Base Git `1399d79`, modifiche locali non ancora committate; hash effettivi nei rapporti.
+
+Il collaudo sintetico verifica training continuo e ripreso identici, migliore
+mancante ricostruito, inferenza riprodotta, batch ignorati e rifiuto di ricetta
+modificata, checkpoint del metodo errato e sovrascrittura. Verificata anche
+la modalità RAW. [Collaudo](daniel/giorno-06-B-verifica-sintetica.json).
+
+B reale avviata nella corsa `B-enhanced-p12-cpu-v1-seed42`, con arresto dopo
+la prima epoca della configurazione a 20: 100 aggiornamenti, 200 ID distinti,
+encoder e buffer congelati, decoder aggiornato, checkpoint riletti e 50
+predizioni Slano esportate. IoU preliminare a 0,5 pari a 0,93245002.
+Prima epoca 63,853245 s, di cui validation 15,282574 s; esclusi preflight
+ed export finale. [Nota e ripresa](daniel/giorno-06-B-prima-epoca.md) ·
+[Evidenza](daniel/giorno-06-B-prima-epoca.json).
+Nuova corsa reale: cumulativo 4/6. La ripresa 2–20 mantiene lo stesso identificativo.
+
+## 2026-12-16 — B completata e verifiche del giorno 7 di Daniel
+
+Completate tutte le 20 epoche e 2.000 aggiornamenti; 1.900 nella ripresa,
+zero nuove corse. Migliore epoca 1 a soglia 0,5; successiva griglia comune
+seleziona 0,45. IoU finale Slano 0,93786100, Dice 0,96793424, precision
+0,93786100 e recall 1,0. TP 8.449.896, FP 559.857, FN 0, TN 0: B coincide
+con tutto rifiuto sul supporto annotato. Differenza B–A: −0,112026 punti
+percentuali IoU; FP bio 100% contro 91,456% di A, robot indefinito con supporto 0.
+Foreground sul 99,999974% dei pixel interi. Nessun tuning o cambio di durata
+dopo il risultato; nessuna valutazione di Lokrum.
+
+Verificati stato Adam, encoder e buffer, selezione, soglia, configurazione,
+identico ordine di campionamento per tutte le epoche e parità dei supporti.
+Nuova inferenza B: 50 NPY/PNG identici, conteggi indipendenti coerenti a 0,5
+e 0,45. Usato il valutatore di Emilio per telecamera, gruppo e dimensione.
+Ispezionati i pannelli `seaclear_04371` e `seaclear_03924`, coerenti con il
+foreground quasi completo. Nuova inferenza A con il launcher aggiornato:
+anche i suoi 50 NPY/PNG risultano identici alla consegna originale.
+
+Tempi CPU B: somma epoche 1.268,243987 s, di cui validation 305,308749 s;
+somma invocazioni con ricerca soglia ed export 1.333,045699 s. Esclusi
+preflight iniziali. Le epoche includono caricamento, correzione e salvataggi;
+le sessioni A/B sono diverse. Curve e tabella comparativa conservate.
+[Risultati e istruzioni](daniel/giorno-07-B-finale.md) ·
+[Verifica finale](daniel/giorno-07-B-finale.json) ·
+[Comparabilità](daniel/giorno-07-confronto-AB.json).
+
+La prova tecnica delle due viste prevista al giorno 7 usa soltanto fixture
+e inizializzazione comune: batch alternato, stessa rete, due mappe ed export
+verificati senza aggiornamenti. C non attivata, decisione al giorno 8.
+[Evidenza tecnica](daniel/giorno-07-due-viste-sintetico.json).
+
+Consegna `outputs/consegna-emilio-B-enhanced-finale.zip`, 53.308.229 byte,
+SHA-256 `45fc5732218190ddf6542d1770fee493a2cf3062a1e6f6f1ad872aed7b96766a`:
+CRC e 284 hash verificati. Include pesi, inizializzazione, predizioni, metriche,
+pannelli, log, curve, sorgenti e verifiche. [Ricevuta](daniel/giorno-07-B-consegna.json).
+ZIP e impronta ammessi in Git. Le consegne di A e della ricetta restano invariate.
+Attività di Daniel dei giorni 6 e 7 completate; restano ricezione, revisione
+incrociata e analisi degli errori di Emilio. Budget complessivo 4/6.
+
+Pulizia prima del commit: eliminate le cartelle duplicate del ricalcolo
+dei domini di B, del confronto A/B e della prova sintetica delle due viste,
+dopo confronto degli hash di tutti i loro 17 file con lo ZIP finale di B.
+Le copie restano anche nella corsa principale, rispettivamente in
+`analisi-domini/`, `confronto-AB/` e `verifiche/due-viste/`.
+Eliminati inoltre i 101 file duplicati nella sottocartella delle predizioni
+della verifica aggiuntiva di A con il launcher aggiornato: tutti identici
+alla consegna finale di A. Restano il rapporto di quella verifica e le sue
+fonti. I percorsi originali nei comandi documentano le esecuzioni precedenti
+alla pulizia; i risultati sono conservati negli archivi e nelle evidenze Git.
+Nessuna rimozione dei dati, dell'inizializzazione o dei checkpoint di A/B;
+conservate anche le nuove inferenze e valutazioni richieste dal controllo finale.

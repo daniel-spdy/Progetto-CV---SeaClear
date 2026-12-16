@@ -1,0 +1,201 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T15:28:39.914241+00:00",
+  "responsible": "Daniel Spedicato",
+  "kind": "synthetic_enhanced_training_pipeline",
+  "artifacts": "outputs/giorno-06-B-sintetico",
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "B_ENHANCED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "continuo",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "B_ENHANCED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\continuo"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "prima-epoca",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "B_ENHANCED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\ripreso",
+        "--stop-after-epoch",
+        "1"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ripresa",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "B_ENHANCED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\ripreso",
+        "--resume",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\ripreso\\checkpoint_last.pt"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "inferenza",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "B_ENHANCED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--predict-from",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\continuo\\checkpoint_best.pt",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\inferenza"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ricetta-diversa-rifiutata",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "B_ENHANCED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--recipe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\ricetta-modificata.json",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\non-deve-partire"
+      ],
+      "returncode": 1
+    },
+    {
+      "name": "metodo-diverso-rifiutato",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "A_RAW",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--predict-from",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\continuo\\checkpoint_best.pt",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\metodo-errato"
+      ],
+      "returncode": 1
+    },
+    {
+      "name": "sovrascrittura-rifiutata",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "B_ENHANCED",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\continuo"
+      ],
+      "returncode": 1
+    },
+    {
+      "name": "ricetta-senza-metodo-rifiutata",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "A_RAW",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--recipe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\ricetta-modificata.json"
+      ],
+      "returncode": 1
+    },
+    {
+      "name": "RAW",
+      "argv": [
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\scripts\\run_baseline.py",
+        "--method",
+        "A_RAW",
+        "--config",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\config.json",
+        "--data-root",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\package",
+        "--train",
+        "--output",
+        "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-06-B-sintetico\\RAW"
+      ],
+      "returncode": 0
+    }
+  ],
+  "exact_last_and_best_resume_equality": true,
+  "missing_best_reconstructed": true,
+  "identical_probability_maps": 3,
+  "identical_binary_masks": 3,
+  "same_data_masks_geometry_and_common_config_as_RAW": true,
+  "changed_recipe_rejected_before_updates": true,
+  "cross_method_checkpoint_rejected": true,
+  "overwrite_rejected": true,
+  "invalid_batches_skipped": true,
+  "updates_per_path": 3,
+  "real_optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "source_sha256": {
+    "scripts/check_enhanced_training.py": "53fd18df753d6df2c0b9702853d8dfe2143231f7f961db86e24f434ba807a853",
+    "scripts/run_baseline.py": "aae34b0f7f95e43f492f91e896d5f7f0b3c93ea9766d570aef74c91c499d3ed4",
+    "src/seaclear/enhancement.py": "a6363ee2ebb2016742eca5c797453dbe558a21953237b1d19892dea792dc82bd",
+    "src/seaclear/baseline.py": "053d6739d2f2784c169bce6acec5a2e52a1c3a49ce06daa0d5adc27b09eeae6a"
+  }
+}

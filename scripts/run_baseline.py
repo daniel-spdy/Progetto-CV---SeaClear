@@ -1,4 +1,4 @@
-"""Controlla il pacchetto ed esegue A RAW solo su richiesta esplicita.
+"""Controlla il pacchetto ed esegue A RAW o B Enhanced su richiesta esplicita.
 
 Senza --train o --predict-from esegue soltanto il controllo dei dati. Le prove
 sintetiche richiedono un marcatore coerente in tutti i campioni. La corsa reale
@@ -36,6 +36,9 @@ def main():
     parser.add_argument("--config", type=Path, default=Path("configs/baseline_ab_cpu.json"))
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--method", choices=("A_RAW", "B_ENHANCED"), default="A_RAW")
+    parser.add_argument("--recipe", type=Path)
+    parser.add_argument("--recipe-evidence", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--train", action="store_true")
     mode.add_argument("--predict-from", type=Path)
@@ -57,6 +60,28 @@ def main():
             or config["threshold_selection"]["tie_break"] != "closest_to_0.5_then_lower"):
         raise ValueError("Regola di selezione diversa da quella implementata.")
     synthetic = bool(config.get("synthetic_fixture", False))
+    recipe = None
+    recipe_sources = []
+    enhanced_provenance = None
+    if args.method == "B_ENHANCED":
+        from seaclear.enhancement import EnhancedDataset, load_recipe
+        recipe_path = ROOT / (args.recipe or Path("configs/enhancement_wb_clahe.json"))
+        frozen_path = ROOT / (args.recipe_evidence or Path("Documenti/evidenze/daniel/giorno-06-enhancement.json"))
+        frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
+        recipe = load_recipe(recipe_path)
+        if (frozen["status"] != "PASSED" or not frozen["recipe_frozen_before_B"]
+                or not frozen["visual_review"]["completed"] or recipe != frozen["recipe"]
+                or not config_checksum_matches(recipe_path, frozen["recipe_sha256"])):
+            raise ValueError("La ricetta Enhanced non coincide con quella congelata e verificata.")
+        code_hash = frozen["automated_report"]["source_sha256"]["src/seaclear/enhancement.py"]
+        if not config_checksum_matches(ROOT / "src/seaclear/enhancement.py", code_hash):
+            raise ValueError("Codice Enhanced diverso da quello verificato al giorno 6.")
+        recipe_sources = [recipe_path, frozen_path, ROOT / "requirements-enhancement.txt"]
+        enhanced_provenance = {"recipe_path": str(recipe_path), "recipe_file_sha256": sha256(recipe_path),
+                               "frozen_reference_sha256": frozen["recipe_sha256"],
+                               "evidence_path": str(frozen_path), "evidence_file_sha256": sha256(frozen_path)}
+    elif args.recipe or args.recipe_evidence:
+        raise ValueError("Specificare --method B_ENHANCED per usare una ricetta.")
     if not synthetic:
         review = json.loads((ROOT / config["day3_review"]).read_text(encoding="utf-8"))
         if review["status"] != "PASSED" or not config_checksum_matches(ROOT / args.config, review["fixed_config_sha256"]):
@@ -77,12 +102,13 @@ def main():
     if config["expected_updates_per_epoch"] != batches or config["maximum_updates_per_run"] != batches * config["epochs"]:
         raise ValueError("Budget non coerente con batch, conteggi ed epoche.")
     if not args.train and not args.predict_from:
-        print(json.dumps({**checked, "initialization_verified": True, "optimizer_updates": 0}, indent=2))
+        print(json.dumps({**checked, "initialization_verified": True, "method": args.method,
+                          "enhancement_recipe_verified": recipe is not None, "optimizer_updates": 0}, indent=2))
         return
     readiness = None
     if args.train and not synthetic:
         if args.readiness_evidence is None:
-            raise ValueError("Per A serve il riferimento ai controlli reali del giorno 4; il preflight non attesta i quasi duplicati.")
+            raise ValueError("Per A/B serve il riferimento ai controlli reali del giorno 4; il preflight non attesta i quasi duplicati.")
         evidence = (ROOT / args.readiness_evidence).resolve()
         if not evidence.is_file() or evidence.stat().st_size == 0:
             raise ValueError("Evidenza del giorno 4 assente o vuota.")
@@ -99,11 +125,25 @@ def main():
             raise ValueError("Riprendere solo checkpoint_last.pt nella stessa cartella della corsa.")
     elif output.exists():
         raise FileExistsError("Output esistente: scegliere una cartella nuova o riprendere la stessa corsa.")
-    else:
-        output.mkdir(parents=True)
     effective = dict(config, package_manifest_sha256=checked["manifest_sha256"],
                      package_receipt_sha256=checked["receipt_sha256"],
-                     initialization_sha256=receipt["checkpoint_sha256"], method="A_RAW")
+                     initialization_sha256=receipt["checkpoint_sha256"], method=args.method)
+    comparison = None
+    if recipe is not None:
+        effective.update(enhancement_recipe=recipe, enhancement_recipe_reference_sha256=frozen["recipe_sha256"])
+        if not synthetic:
+            reference_path = ROOT / "Documenti/evidenze/daniel/giorno-05-A-finale.json"
+            reference = json.loads(reference_path.read_text(encoding="utf-8"))["run_report"]
+            common = {k: v for k, v in effective.items()
+                      if k not in {"enhancement_recipe", "enhancement_recipe_reference_sha256"}}
+            common["method"] = "A_RAW"
+            if reference["status"] != "PASSED" or reference["training"]["completed_epochs"] != 20 or common != reference["config"]:
+                raise ValueError("Dati, inizializzazione, loss o budget di B diversi dalla A completata.")
+            comparison = {"reference": reference_path.relative_to(ROOT).as_posix(),
+                          "reference_sha256": sha256(reference_path), "common_config_matches_A": True}
+            recipe_sources.append(reference_path)
+    if not args.resume:
+        output.mkdir(parents=True)
     seed_everything(config["seed"], config["torch_threads"])
     model = MobileNetUNet(weights=None, freeze_encoder=True)
     initial = torch.load(initialization, map_location="cpu", weights_only=True)
@@ -114,11 +154,14 @@ def main():
             raise ValueError("Dati, inizializzazione o configurazione cambiati: non riprendere.")
     datasets = {s: PilotDataset(root / "manifest.csv", split=s, size=config["size"],
                                mean=config["mean"], std=config["std"]) for s in ("train", "val")}
+    if recipe is not None:
+        # Stessa vista in training, validation, ricerca della soglia e inferenza.
+        datasets = {s: EnhancedDataset(ds, recipe) for s, ds in datasets.items()}
     generator = torch.Generator().manual_seed(config["seed"])
     train_loader = DataLoader(datasets["train"], batch_size=config["batch_size"], shuffle=True,
                               generator=generator, num_workers=0)
     val_loader = DataLoader(datasets["val"], batch_size=config["batch_size"], shuffle=False, num_workers=0)
-    sources = list((ROOT / "src/seaclear").glob("*.py")) + [Path(__file__).resolve(), ROOT / args.config]
+    sources = list((ROOT / "src/seaclear").glob("*.py")) + [Path(__file__).resolve(), ROOT / args.config] + recipe_sources
     hashes = {}
     for source in sources:
         relative = source.relative_to(ROOT)
@@ -132,10 +175,21 @@ def main():
               "run_id": output.name, "responsible": "Daniel Spedicato", "synthetic": synthetic,
               "commit_base": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
               "source_sha256": hashes, "config": effective, "preflight": checked,
-              "readiness_evidence": readiness, "device": "cpu", "method": "A_RAW",
+              "readiness_evidence": readiness, "device": "cpu", "method": args.method,
               "versions": {p: version(p) for p in ("torch", "torchvision", "numpy", "Pillow", "pycocotools")},
               "optimizer_updates_this_invocation": 0, "network_training_budget_consumed": 0,
               "resume": bool(args.resume), "prediction_only": bool(args.predict_from)}
+    if recipe is not None:
+        report["enhancement"] = enhanced_provenance
+        report["comparison_with_A"] = comparison
+        report["versions"]["opencv-python-headless"] = version("opencv-python-headless")
+    # Configurazione e istruzioni effettive sono conservate anche prima del primo passo.
+    (output / "effective_config.json").write_text(json.dumps(effective, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (output / ("launch-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + ".json")).write_text(
+        json.dumps({"argv": sys.argv, "python": sys.version, "executable": sys.executable,
+                    "working_directory": str(ROOT), "commit_base": report["commit_base"],
+                    "working_tree_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True))},
+                   indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     invocation = output / ("invocation-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + ".json")
     begin = perf_counter()
     try:

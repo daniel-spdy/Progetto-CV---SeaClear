@@ -50,3 +50,11 @@ __pycache__/
 # Baseline RAW completata: consegna definitiva su Slano per Emilio
 !/outputs/consegna-emilio-A-raw-finale.zip
 !/outputs/consegna-emilio-A-raw-finale.zip.sha256
+
+# Ricetta Enhanced, statistiche e tavole di sviluppo per Emilio
+!/outputs/consegna-emilio-day6-enhancement.zip
+!/outputs/consegna-emilio-day6-enhancement.zip.sha256
+
+# B Enhanced completata: pesi, predizioni e verifiche del confronto A/B
+!/outputs/consegna-emilio-B-enhanced-finale.zip
+!/outputs/consegna-emilio-B-enhanced-finale.zip.sha256

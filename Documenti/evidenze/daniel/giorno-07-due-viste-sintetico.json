@@ -1,0 +1,143 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T15:55:27.387002+00:00",
+  "responsible": "Daniel Spedicato",
+  "sample_ids": [
+    "synthetic_val_00",
+    "synthetic_val_01"
+  ],
+  "source": "Fixture sintetiche, inizializzazione comune non addestrata",
+  "batch_shape": [
+    2,
+    3,
+    256,
+    256
+  ],
+  "probability_shape_each_view": [
+    2,
+    256,
+    256
+  ],
+  "aligned_views_and_targets": true,
+  "alternating_batch_verified": true,
+  "two_probability_exports_verified": true,
+  "weights_and_buffers_unchanged": true,
+  "exports": {
+    "RAW": {
+      "samples": 2,
+      "geometry": [
+        {
+          "sample_id": "synthetic_val_00",
+          "original_hw": [
+            80,
+            160
+          ],
+          "resized_hw": [
+            128,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            64,
+            0,
+            64
+          ],
+          "mask_path": "masks/synthetic_val_00.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "synthetic_val_01",
+          "original_hw": [
+            160,
+            80
+          ],
+          "resized_hw": [
+            256,
+            128
+          ],
+          "padding_ltrb": [
+            64,
+            0,
+            64,
+            0
+          ],
+          "mask_path": "masks/synthetic_val_01.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        }
+      ],
+      "model_forward_seconds": 0.02502749999985099,
+      "inference_and_export_seconds": 0.04253089998383075,
+      "probability_geometry": "model_resolution_with_padding",
+      "binary_mask_geometry": "original_resolution",
+      "threshold": 0.5
+    },
+    "Enhanced": {
+      "samples": 2,
+      "geometry": [
+        {
+          "sample_id": "synthetic_val_00",
+          "original_hw": [
+            80,
+            160
+          ],
+          "resized_hw": [
+            128,
+            256
+          ],
+          "padding_ltrb": [
+            0,
+            64,
+            0,
+            64
+          ],
+          "mask_path": "masks/synthetic_val_00.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "sample_id": "synthetic_val_01",
+          "original_hw": [
+            160,
+            80
+          ],
+          "resized_hw": [
+            256,
+            128
+          ],
+          "padding_ltrb": [
+            64,
+            0,
+            64,
+            0
+          ],
+          "mask_path": "masks/synthetic_val_01.png",
+          "probability_shape": [
+            256,
+            256
+          ]
+        }
+      ],
+      "model_forward_seconds": 0.028359999996609986,
+      "inference_and_export_seconds": 0.04615830001421273,
+      "probability_geometry": "model_resolution_with_padding",
+      "binary_mask_geometry": "original_resolution",
+      "threshold": 0.5
+    }
+  },
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "C_activated": false,
+  "source_sha256": "2870ca568fa30b7a1be8d8fc643dba6c2ca909a091c89e2df6f5b10371209f3f",
+  "limits": [
+    "Sola verifica tecnica prevista al giorno 7; nessun risultato di C.",
+    "Attivazione di C rinviata al checkpoint del giorno 8; fusione non attivata."
+  ]
+}

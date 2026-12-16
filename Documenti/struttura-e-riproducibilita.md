@@ -15,6 +15,7 @@ Documenti/                      # piano, protocollo, decisioni e scheda dati
 requirements-cpu.txt            # dipendenze fissate per Windows CPU
 requirements-colab.txt          # integrazioni del runtime Colab (Jedi e pycocotools)
 requirements-data.txt           # ambiente dati isolato di Emilio, con pycocotools
+requirements-enhancement.txt    # integrazione OpenCV per la correzione cromatica
 scripts/
   check_environment.py          # verifica ripetibile dell'ambiente
   check_synthetic.py            # prova giorno 1 senza aggiornamenti dei pesi
@@ -32,11 +33,16 @@ scripts/
   check_resume.py               # confronto sintetico continuo/ripreso in processi nuovi
   profile_candidate.py          # pesi ImageNet e costi CPU senza training reale
   package_day3.py               # inizializzazione comune e verifiche per Emilio
-  run_baseline.py               # controllo pacchetto, A RAW, ripresa e inferenza
+  run_baseline.py               # controllo pacchetto, A RAW/B Enhanced, ripresa e inferenza
   check_baseline.py             # percorso RAW completo su fixture sintetiche
   package_day4.py               # checkpoint e predizioni della preparazione sintetica
-  package_raw_epoch.py          # consegne parziale e finale di A RAW, con pesi e predizioni
-  check_raw_final.py            # verifica delle 20 epoche, selezione e inferenza di A
+  package_raw_epoch.py          # consegne parziale e finale di A/B, con pesi e predizioni
+  check_raw_final.py            # verifica delle 20 epoche, selezione e inferenza di A/B
+  check_enhanced_training.py    # ripresa esatta e inferenza di B su sole fixture
+  check_ab_comparability.py     # stessi dati, ordine, budget e riepilogo A/B su Slano
+  check_two_views.py            # prova tecnica delle due viste su fixture, senza attivare C
+  check_enhancement.py          # audit RGB, clipping, geometria e batch senza training
+  package_enhancement.py        # ricetta e tavole verificate da condividere con Emilio
 configs/                        # profilo, mapping, configurazioni delle corse
 manifests/                      # CSV selezionati e relative impronte
 src/seaclear/

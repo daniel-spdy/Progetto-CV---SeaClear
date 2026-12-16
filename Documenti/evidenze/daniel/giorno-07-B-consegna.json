@@ -1,0 +1,28 @@
+{
+  "status": "READY_AWAITING_COMMIT_AND_RECEIPT",
+  "archive": "outputs/consegna-emilio-B-enhanced-finale.zip",
+  "archive_sha256": "45fc5732218190ddf6542d1770fee493a2cf3062a1e6f6f1ad872aed7b96766a",
+  "archive_bytes": 53308229,
+  "receipt_files_verified": 284,
+  "completed_epochs": 20,
+  "configured_epochs": 20,
+  "validation_samples": 50,
+  "method": "B_ENHANCED",
+  "selected_epoch": 1,
+  "selected_threshold": 0.45,
+  "post_packaging_checks": {
+    "status": "PASSED",
+    "crc_and_all_284_hashes": true,
+    "checkpoint_load_cpu": true,
+    "completed_epochs_20_updates_2000": true,
+    "best_epoch_1_threshold_0_45": true,
+    "fifty_probability_maps_masks_and_panels": true,
+    "packaged_sources_and_provenance_match_working_files": true,
+    "training_sources_unchanged_during_B": true,
+    "A_and_enhancement_archives_unchanged": true,
+    "documentation_links_exist": true,
+    "python_compile_warnings_as_errors": true,
+    "pip_check_passed": true,
+    "git_diff_check_passed": true
+  }
+}

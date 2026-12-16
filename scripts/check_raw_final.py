@@ -1,4 +1,4 @@
-"""Verifica A completata, selezione, costi e nuova inferenza senza aggiornamenti.
+"""Verifica A o B completata, selezione, costi e nuova inferenza senza aggiornamenti.
 
 Controlla anche l'ordine reale dei 20 passaggi su Bistrina rispetto al sampler
 con seed fissato, cosi la ripresa non puo nascondere la ripetizione dell'epoca 1.
@@ -29,9 +29,15 @@ from seaclear.evaluate import original_probability
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, default=Path("outputs/A-raw-p12-cpu-v1-seed42"))
+    parser.add_argument("--first-epoch-evidence", type=Path)
+    parser.add_argument("--evidence-output", type=Path)
     args = parser.parse_args()
     run = ROOT / args.run
     report = json.loads((run / "report.json").read_text(encoding="utf-8"))
+    method = report["method"]
+    if method not in {"A_RAW", "B_ENHANCED"}:
+        raise ValueError("Metodo della corsa non riconosciuto.")
+    is_enhanced = method == "B_ENHANCED"
     replay = json.loads(run.with_name(run.name + "-inferenza-finale").joinpath("report.json").read_text(encoding="utf-8"))
     evaluation = run.with_name(run.name + "-valutazione-finale")
     metrics = json.loads((evaluation / "metriche.json").read_text(encoding="utf-8"))
@@ -39,7 +45,7 @@ def main():
     best = torch.load(run / "checkpoint_best.pt", map_location="cpu", weights_only=True)
     config = last["config"]
     if report["status"] != "PASSED" or config["epochs"] != 20 or last["completed_epochs"] != 20 or last["updates"] != 2000:
-        raise ValueError("A non risulta completata con il budget fissato.")
+        raise ValueError("La corsa non risulta completata con il budget fissato.")
     history = last["training_history"]
     if [e["epoch"] for e in history] != list(range(1, 21)):
         raise ValueError("Cronologia delle epoche incompleta o duplicata.")
@@ -48,9 +54,20 @@ def main():
         raise ValueError("Encoder o buffer modificati durante A.")
     if not all(s["step"].item() == 2000 for s in last["optimizer_state"]["state"].values()):
         raise ValueError("Stato Adam non corrispondente a 2000 aggiornamenti.")
-    first = json.loads((ROOT / "Documenti/evidenze/daniel/giorno-04-A-prima-epoca.json").read_text(encoding="utf-8"))
+    first_path = args.first_epoch_evidence or Path("Documenti/evidenze/daniel/" +
+                 ("giorno-06-B-prima-epoca.json" if is_enhanced else "giorno-04-A-prima-epoca.json"))
+    first = json.loads((ROOT / first_path).read_text(encoding="utf-8"))
     if first["run_report"]["config"] != config:
         raise ValueError("Configurazione cambiata rispetto alla prima epoca.")
+    if is_enhanced:
+        reference = json.loads((ROOT / "Documenti/evidenze/daniel/giorno-05-A-finale.json").read_text(encoding="utf-8"))["run_report"]
+        common = {k: v for k, v in config.items() if k not in {"enhancement_recipe", "enhancement_recipe_reference_sha256"}}
+        common["method"] = "A_RAW"
+        if common != reference["config"] or not report["comparison_with_A"]["common_config_matches_A"]:
+            raise ValueError("Il confronto B/A non mantiene i parametri comuni.")
+        for name, digest in reference["source_sha256"].items():
+            if name.startswith("src/") and report["source_sha256"].get(name) != digest:
+                raise ValueError("Modello, loss, ciclo o geometria condivisi modificati rispetto ad A: " + name)
     with (ROOT / "outputs/sviluppo-ricevuto/manifest.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     train_ids = [r["sample_id"] for r in rows if r["split"] == "train"]
@@ -137,13 +154,14 @@ def main():
             writer.writerow((e["epoch"], e["batches"][-1]["update"], sum(b["loss"]["total"] for b in e["batches"]) / len(e["batches"]),
                              e["validation"]["iou"], epoch_events[e["epoch"]]["epoch_seconds"], epoch_events[e["epoch"]]["validation_seconds"]))
     baseline = first["trivial_all_debris_reference"]["iou"]
-    memory_path = ROOT / "outputs/verifiche/giorno-05-A-memoria-osservata.json"
+    memory_path = ROOT / ("outputs/verifiche/giorno-07-B-memoria-osservata.json" if is_enhanced
+                          else "outputs/verifiche/giorno-05-A-memoria-osservata.json")
     invocations = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(run.glob("invocation-*.json"))]
     training_invocations = [r for r in invocations if not r["prediction_only"]]
     if sum(r["network_training_budget_consumed"] for r in training_invocations) != 1:
-        raise ValueError("Il conteggio delle invocazioni non descrive una sola corsa A.")
+        raise ValueError("Il conteggio delle invocazioni non descrive una sola corsa.")
     result = {"status": "PASSED", "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-              "responsible": "Daniel Spedicato", "run_report": report, "replay_report": replay,
+              "responsible": "Daniel Spedicato", "method": method, "run_report": report, "replay_report": replay,
               "environment_verified": {"python": platform.python_version(), "platform": platform.platform(),
                                        "executable": sys.executable,
                                        "scope": "Verifica con lo stesso interprete .venv usato per la corsa."},
@@ -163,11 +181,14 @@ def main():
                          "training_invocations_count": len(training_invocations),
                          "scope": "Somma epoche: training, validation e salvataggio, esclusi preflight, export finale e ricerca soglia. Somma invocazioni: include export e ricerca soglia, esclude preparazione iniziale."},
               "observed_memory": json.loads(memory_path.read_text(encoding="utf-8-sig")) if memory_path.exists() else None,
-              "budget_rete": {"total_consumed": 3, "limit": 6, "remaining": 3, "new_runs_this_resume": 0},
+              "budget_rete": {"total_consumed": 4 if is_enhanced else 3, "limit": 6,
+                              "remaining": 2 if is_enhanced else 3, "new_runs_this_resume": 0},
               "verification_source_sha256": {name: sha256(ROOT / name) for name in ("scripts/check_raw_final.py", "scripts/evaluate_pilot.py")},
-              "limits": ["A RAW su Slano; confronto con Enhanced e test Lokrum non eseguiti.",
+              "limits": ["Solo sviluppo Slano; test Lokrum non eseguito.",
                          "Soli pixel annotati non ambigui e supporto robot nullo in validation."]}
-    (ROOT / "Documenti/evidenze/daniel/giorno-05-A-finale.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    destination = args.evidence_output or Path("Documenti/evidenze/daniel/" +
+                  ("giorno-07-B-finale.json" if is_enhanced else "giorno-05-A-finale.json"))
+    (ROOT / destination).write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"status": result["status"], "best_epoch": best["selected_epoch"], "selected_threshold": threshold,
                       "metrics": metrics["global"], "verification": result["verification"], "timing": result["timing"]}, indent=2))
 

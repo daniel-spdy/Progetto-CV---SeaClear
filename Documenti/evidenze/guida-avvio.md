@@ -418,3 +418,74 @@ la rete. `scripts/package_raw_epoch.py --stage finale` confeziona questi
 risultati in uno ZIP nuovo; rifiuta la sovrascrittura di una consegna esistente.
 La nota finale distingue le verifiche di Daniel dalle attività ancora aperte
 per Emilio e dalla verifica congiunta del giorno 5.
+
+## Giorno 6 di Daniel: White Balance e CLAHE
+
+La [ricetta Enhanced verificata](daniel/giorno-06-enhancement.md) descrive
+parametri, ordine delle trasformazioni, costo e limiti. La configurazione
+`configs/enhancement_wb_clahe.json` contiene anche la spiegazione del suo uso.
+L'integrazione nell'ambiente CPU esistente si installa separatamente:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-enhancement.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe scripts/check_enhancement.py --output outputs/verifica-enhancement-nuova
+```
+
+Richiede il pacchetto di sviluppo originale e l'inizializzazione comune,
+come le verifiche di A. Usare una destinazione nuova. Controlla tutti i 250
+frame, maschere, geometria e batch nel modello; genera statistiche e cinque
+tavole da ispezionare. Non avvia addestramenti. Il rapporto automatico conserva
+lo stato di revisione visiva pendente; l'evidenza personale attesta la revisione
+successiva e conserva anche la tavola dei due casi segnalati.
+
+`outputs/consegna-emilio-day6-enhancement.zip` include codice, ricetta,
+rapporto, statistiche e tavole, con SHA-256 e `receipt.json`. La
+[ricevuta di confezionamento](daniel/giorno-06-enhancement-consegna.json) riporta
+hash e dimensione. La prova Enhanced è verificata su Windows CPU; non implica
+una verifica del runtime Colab. Il comando di audit non avvia addestramenti;
+il collegamento alla corsa B è descritto nella sezione seguente.
+
+## Giorno 6: collegamento e avvio di B
+
+Il [successivo incremento di B](daniel/giorno-06-B-prima-epoca.md) estende
+`run_baseline.py` con `--method B_ENHANCED`. La modalita predefinita resta RAW;
+per B non omettere il metodo nemmeno in inferenza o ripresa. La ricetta e
+l'evidenza congelata sono caricate automaticamente dai percorsi condivisi.
+Il comando controlla anche la parita dei parametri comuni con A completata.
+La configurazione del giorno 3 resta immutata: la ricetta effettiva di B e
+salvata come campo aggiuntivo della configurazione della corsa.
+
+Il collaudo con sole fixture, usando una cartella nuova, si ripete con:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_enhanced_training.py --output outputs/verifica-B-sintetica-nuova
+```
+
+La nota di avvio conserva i comandi effettivi della prima epoca e della ripresa.
+Non avviare altre copie reali per verificare il codice: B è già stata eseguita nella
+cartella `outputs/B-enhanced-p12-cpu-v1-seed42/`. La ripresa richiede l'ultimo
+checkpoint in quella stessa cartella, con codice e configurazione invariati.
+
+## Giorno 7: B completata, inferenza e confronto A/B
+
+La [nota finale di B](daniel/giorno-07-B-finale.md) riporta pesi selezionati,
+risultati, costi e istruzioni di verifica per Emilio. Consegna attuale:
+`outputs/consegna-emilio-B-enhanced-finale.zip`, con SHA-256 e `receipt.json`.
+La correzione è applicata automaticamente anche in inferenza, specificando
+il metodo; non usare il comando RAW con i pesi di B.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_baseline.py --method B_ENHANCED --data-root outputs/sviluppo-ricevuto --predict-from outputs/B-enhanced-p12-cpu-v1-seed42/checkpoint_best.pt --output outputs/verifica-inferenza-B-nuova
+```
+
+Usare l'indice nella cartella `predictions_directory` del rapporto per
+`evaluate_pilot.py`, con `--size 256 --threshold 0.45`. Il valutatore di Emilio
+`evaluate_day6_domains.py` accetta lo stesso indice e `--method B_ENHANCED`.
+La nota finale contiene i comandi completi e i prerequisiti per chi riceve lo ZIP.
+
+`check_raw_final.py --run outputs/B-enhanced-p12-cpu-v1-seed42` conserva il
+nome storico e verifica ora entrambe le baseline. `check_ab_comparability.py`
+confronta configurazioni, cronologie e risultati verificati. La prova
+`check_two_views.py` usa soltanto fixture e inizializzazione comune, senza
+addestrare o attivare C. Nessuno di questi controlli richiede nuove corse reali.

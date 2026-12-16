@@ -1,0 +1,23 @@
+{
+  "description": "Ricetta deterministica di B Enhanced: corregge solo RGB, prima del resize e del padding condivisi con A. Non legge annotazioni e si applica identica in training e inferenza; validazione e congelamento sono documentati nelle evidenze del giorno 6.",
+  "recipe_id": "wb-bounded-clahe-lab-v1",
+  "input": "RGB_uint8_original_resolution",
+  "placement": "before_shared_letterbox_and_imagenet_normalization",
+  "white_balance": {
+    "method": "gray_world_on_encoded_rgb",
+    "gain_min": 0.8,
+    "gain_max": 1.25,
+    "epsilon": 0.000001,
+    "quantization": "clip_0_255_then_numpy_rint_uint8"
+  },
+  "clahe": {
+    "color_space": "OpenCV_RGB2LAB_uint8",
+    "channel": "L_only",
+    "clip_limit": 2.0,
+    "tile_grid_size": [8, 8]
+  },
+  "opencv_distribution": "opencv-python-headless",
+  "opencv_distribution_version": "4.13.0.92",
+  "opencv_threads": 2,
+  "opencl": false
+}

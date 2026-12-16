@@ -1,0 +1,30 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T15:56:42.960559+00:00",
+  "responsible": "Daniel Spedicato",
+  "all_seven_final_commands_passed": true,
+  "A_backward_compatibility": {
+    "identical_probability_maps": 50,
+    "identical_binary_masks": 50,
+    "checkpoint_sha256": "030fde1d65e6c88e997f7b53ea6867df6139d16b87c28cc1a567b829c7ed3aa2",
+    "optimizer_updates": 0
+  },
+  "comparability_report_sha256": "34e90af32da07f098dfceebb255fb37823ef31bbdcd2300740d3bab874001d51",
+  "B_domains_report_sha256": "e9c537287b2e6910413dd7f0858f44a8dc8ff4e84ddebbb4a395b09ded21c831",
+  "two_views_report_sha256": "c379eb0cb57b17e881513975ae61801f2f7cc88e7ff7f8dc63fb4b8514e95064",
+  "visual_B_review": {
+    "panel_ids": [
+      "seaclear_04371",
+      "seaclear_03924"
+    ],
+    "observation": "Predizione quasi ovunque foreground; i pannelli sono coerenti con il 100% di falsi positivi bio sul supporto annotato."
+  },
+  "common_pipeline_scope": "Nuova modalita nel launcher; modello, loss, ciclo, lettore, geometria e export condivisi invariati rispetto alla corsa A.",
+  "C_activated": false,
+  "budget": {
+    "total_consumed": 4,
+    "limit": 6,
+    "new_runs_in_final_checks": 0
+  },
+  "test_opened": false
+}

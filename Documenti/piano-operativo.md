@@ -260,17 +260,32 @@ Evidenze salvate o note:
 
 **Daniel**
 
-- [ ] Validare White Balance e CLAHE sui dati di sviluppo.
-- [ ] Ispezionare clipping e geometria.
-- [ ] Fissare parametri e avviare B Enhanced.
+- [x] Validare White Balance e CLAHE sui dati di sviluppo.
+- [x] Ispezionare clipping e geometria.
+- [x] Fissare parametri e avviare B Enhanced.
 
 **Verifica congiunta della giornata**
 
 - [ ] Ricetta di correzione documentata e codice di valutazione pronto per B.
 
 Valutatore pronto per le predizioni di B. Con A riproduce i conteggi del giorno 5 e
-gestisce i denominatori nulli. La verifica congiunta attende la ricetta documentata
-di Daniel e i controlli sulla correzione. [Regole e ricalcolo](evidenze/emilio/giorno-06-fasce-e-domini.md).
+gestisce i denominatori nulli. La ricetta e i controlli di Daniel sono ora disponibili;
+resta da attestare la revisione incrociata della nuova consegna nella copia di Emilio.
+[Regole e ricalcolo](evidenze/emilio/giorno-06-fasce-e-domini.md).
+
+Daniel ha [verificato nella propria copia](evidenze/daniel/giorno-06-allineamento-emilio.md)
+le fasce e le tabelle di Emilio usando le predizioni finali di A: risultati
+coincidenti, nessuna nuova corsa.
+
+La [ricetta Enhanced](evidenze/daniel/giorno-06-enhancement.md) è ora congelata
+con [verifiche automatiche e revisione visiva](evidenze/daniel/giorno-06-enhancement.json)
+su 250 frame e 17 esempi visivi. Target, validità, geometria e padding identici
+a RAW. Conservati due casi critici di saturazione e i limiti della correzione.
+Batch nel modello verificato senza aggiornamenti. [Consegna per Emilio](evidenze/daniel/giorno-06-enhancement-consegna.json)
+pronta. [Collegamento e prima epoca di B verificati](evidenze/daniel/giorno-06-B-prima-epoca.md):
+100 aggiornamenti reali, 200 ID distinti e checkpoint riletti; collaudo sintetico
+di ripresa esatta superato. Budget ora 4/6. La stessa corsa è stata poi completata
+alle epoche 2–20 nel giorno 7; ricezione e revisione incrociata di Emilio da attestare.
 
 ### Giorno 7
 
@@ -282,16 +297,30 @@ di Daniel e i controlli sulla correzione. [Regole e ricalcolo](evidenze/emilio/g
 
 **Daniel**
 
-- [ ] Proseguire B.
-- [ ] Esportare le predizioni di Slano.
-- [ ] Verificare confronto a parità di budget.
-- [ ] Se B procede nei tempi, provare su un batch l'alternanza delle viste e lo scambio delle due probabilità per C.
+- [x] Proseguire B.
+- [x] Esportare le predizioni di Slano.
+- [x] Verificare confronto a parità di budget.
+- [x] Se B procede nei tempi, provare su un batch l'alternanza delle viste e lo scambio delle due probabilità per C.
 
 **Verifica congiunta della giornata**
 
 - [ ] Controllo di comparabilità, prime differenze su validation ed eventuale prova tecnica di C.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze salvate o note:
+
+- Daniel: [B completata e consegna](evidenze/daniel/giorno-07-B-finale.md),
+  [verifiche finali](evidenze/daniel/giorno-07-B-finale.json) e
+  [ricevuta dello ZIP](evidenze/daniel/giorno-07-B-consegna.json).
+  Venti epoche e 2.000 aggiornamenti; migliore epoca 1, soglia 0,45.
+  Cinquanta probabilità e maschere riprodotte identiche in nuova inferenza.
+- [Comparabilità A/B](evidenze/daniel/giorno-07-confronto-AB.json) verificata:
+  stessi dati, inizializzazione, loss, codice scientifico condiviso, ordine
+  dei campioni e budget. IoU B 0,937861, inferiore ad A di 0,112026 punti
+  percentuali e pari al riferimento tutto rifiuto. FP bio 100%, robot indefinito.
+- [Prova delle due viste su fixture](evidenze/daniel/giorno-07-due-viste-sintetico.json)
+  superata senza aggiornamenti; C non attivata, decisione al giorno 8.
+  Budget complessivo 4/6. Lokrum chiuso. Le attività di Emilio e la verifica
+  incrociata della nuova consegna restano aperte.
 
 ### Giorno 8
 
