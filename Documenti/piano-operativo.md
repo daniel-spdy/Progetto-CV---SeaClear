@@ -401,15 +401,17 @@ Evidenze salvate o note:
 
 - [ ] Se attivo, chiudere il gate locale e il confronto con media e singole viste.
 - [ ] Bloccare checkpoint, configurazioni e soglie.
-- [ ] Preparare il percorso di inferenza pulito.
+- [x] Preparare il percorso di inferenza pulito: pesi A/B/C e notebook verificati in due kernel CPU; primo avvio Colab su Tesla T4 e archivio verificati; ripresa Colab e secondo archivio verificati, correzione Dopamine confermata da Daniel.
 
 **Verifica congiunta della giornata**
 
 - [ ] Verbale di congelamento, elenco dei metodi finali e config con hash.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze: [inferenza autonoma e istruzioni Colab](evidenze/daniel/giorno-10-inferenza-pulita.md), [verifica locale](evidenze/daniel/giorno-10-inferenza-verifica.json), [pacchetto](evidenze/daniel/giorno-10-inferenza-consegna.json). Quattro RGB Slano, cinque uscite, nessun aggiornamento. [Esito Colab riportato](evidenze/daniel/giorno-10-inferenza-colab-esito.json): Tesla T4, confronto numerico PASSED. [ZIP e confronti verificati localmente](evidenze/daniel/giorno-10-inferenza-colab-verifica.json); [ripresa Colab e secondo ZIP verificati](evidenze/daniel/giorno-10-inferenza-colab-ripresa-verifica.json); congelamento congiunto e Lokrum pendenti.
 
 ### Giorno 11
+
+Nota anticipazione tecnica: inferenza e ripresa Colab verificate su quattro RGB Slano, cinque uscite. [Evidenza](evidenze/daniel/giorno-10-inferenza-colab-ripresa-verifica.json). La voce sulla ripetizione di Slano resta aperta per la verifica completa prevista dalla giornata; Lokrum resta chiuso.
 
 **Emilio**
 

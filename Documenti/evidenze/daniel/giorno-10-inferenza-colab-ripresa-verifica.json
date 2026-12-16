@@ -1,0 +1,29 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T23:15:15.853906+00:00",
+  "archive": "outputs/colab/inferenza-20261216T231043Z-5e30673a.zip",
+  "archive_bytes": 33057095,
+  "archive_sha256": "60c4a387db1c433ffa3b87afa6469b1c606506bb8b3006be98ae5b9a8dac54ed",
+  "sha256_sidecar_matches": true,
+  "crc_ok": true,
+  "receipt_files_verified": 108,
+  "first_receipt_file_count": 109,
+  "files_absent_from_second": [
+    "receipt.json"
+  ],
+  "files_added_in_second": [],
+  "files_changed_between_sessions": [
+    "predictions/report.json",
+    "session.json"
+  ],
+  "restored_source_data_weights_and_references_identical": true,
+  "identical_probability_maps_to_first_session": 20,
+  "identical_binary_masks_to_first_session": 20,
+  "comparison_report_identical": true,
+  "max_abs_probability_difference_from_original_cpu": 1.0251998901367188e-05,
+  "changed_mask_pixels_from_original_cpu": 1,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "dependency_fix_confirmed_by_daniel": true,
+  "dependency_fix_evidence": "Conferma testuale di Daniel sul funzionamento di Dopamine; lo ZIP conserva lo snapshot del codice ripristinato dalla prima sessione, non il log installazione del notebook corrente."
+}

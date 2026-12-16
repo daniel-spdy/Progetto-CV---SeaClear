@@ -62,3 +62,7 @@ __pycache__/
 # Modello condiviso C: pesi unici e tre viste per Emilio
 !/outputs/consegna-emilio-C-shared-finale.zip
 !/outputs/consegna-emilio-C-shared-finale.zip.sha256
+
+# Inferenza autonoma A/B/C: avvio Colab e prove locali per Emilio
+!/outputs/consegna-emilio-day10-inferenza.zip
+!/outputs/consegna-emilio-day10-inferenza.zip.sha256

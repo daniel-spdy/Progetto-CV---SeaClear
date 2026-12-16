@@ -1,0 +1,62 @@
+{
+  "description": "Profilo di verifica dell inferenza A/B/C su soli RGB di sviluppo: usa i migliori consegnati, ricette e soglie gia selezionate. Non e il verbale di congelamento finale e non autorizza Lokrum. Auto usa CUDA se disponibile, senza modificare i pesi; il confronto CPU locale e esatto, quello su altro runtime e numerico con tolleranza esplicita.",
+  "scope": "development_only",
+  "batch_size": 2,
+  "torch_threads": 2,
+  "seed": 42,
+  "size": 256,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "probability_atol": 0.0001,
+  "model_source_sha256": "d2bfefef04b013bcfd8b57b6cdbaaa28c35b81a62f87691cc9e3e443b9b53488",
+  "enhancement_source_sha256": "a6363ee2ebb2016742eca5c797453dbe558a21953237b1d19892dea792dc82bd",
+  "development_archive": "outputs/giorno-04-sviluppo/pacchetto-sviluppo-p12-cpu-v1.zip",
+  "development_archive_sha256": "dd0b10b02ce7e94d5c84bb5b79ea8c0e6323e72d86054e1d1d9140fa8b7858f8",
+  "models": {
+    "A_RAW": {
+      "archive": "outputs/consegna-emilio-A-raw-finale.zip",
+      "archive_sha256": "14b17ed00adc6858d23d06cff8c346fdb29ba143fdeb9ad8b4cd67662a9ce3c1",
+      "checkpoint_sha256": "030fde1d65e6c88e997f7b53ea6867df6139d16b87c28cc1a567b829c7ed3aa2",
+      "methods": [
+        "A_RAW"
+      ],
+      "thresholds": {
+        "A_RAW": 0.45
+      }
+    },
+    "B_ENHANCED": {
+      "archive": "outputs/consegna-emilio-B-enhanced-finale.zip",
+      "archive_sha256": "45fc5732218190ddf6542d1770fee493a2cf3062a1e6f6f1ad872aed7b96766a",
+      "checkpoint_sha256": "110bc01a87b75ef54007127cac436a8f88ddb829c2d50d1687dd1a3896afaf54",
+      "methods": [
+        "B_ENHANCED"
+      ],
+      "thresholds": {
+        "B_ENHANCED": 0.45
+      }
+    },
+    "C_SHARED": {
+      "archive": "outputs/consegna-emilio-C-shared-finale.zip",
+      "archive_sha256": "2096b4142b7979a59fdb6837ec5f280b55e85c5d724450ad1599433afed19812",
+      "checkpoint_sha256": "ac7a97b612d31233bd6f641a3fb6a00f40defe4a432f7b4c8d0d7a2dad785fc5",
+      "methods": [
+        "C_RAW",
+        "C_ENHANCED",
+        "C_MEAN"
+      ],
+      "thresholds": {
+        "C_RAW": 0.5,
+        "C_ENHANCED": 0.3,
+        "C_MEAN": 0.45
+      }
+    }
+  }
+}

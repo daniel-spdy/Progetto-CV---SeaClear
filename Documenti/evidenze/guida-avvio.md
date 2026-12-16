@@ -532,3 +532,16 @@ di Daniel. I valori delle tre soglie sono nel checkpoint e nel rapporto.
 come riferimento del trainer precedente; servono ambiente CPU e inizializzazione
 comune. Usare un output nuovo. `check_shared_final.py` verifica la corsa C
 locale dopo nuova inferenza e valutazione nei percorsi con suffissi finali.
+
+## Inferenza autonoma A/B/C e Colab
+
+Aprire `notebooks/seaclear_inferenza.ipynb` e seguire le
+[istruzioni di avvio e ripresa](daniel/giorno-10-inferenza-pulita.md).
+Caricare insieme `outputs/colab/avvio-inferenza-ABC.zip` e `.zip.sha256`.
+Il notebook seleziona il dispositivo effettivo e salva la sessione su Drive.
+Non riavvia le corse A/B/C. La verifica locale in due kernel è completata;
+Daniel ha riportato un primo avvio Colab riuscito su Tesla T4;
+[esito e limiti della verifica](daniel/giorno-10-inferenza-colab-esito.json).
+Entrambi gli ZIP acquisiti e ripresa Colab verificata: 20 probabilità e
+20 maschere identiche tra sessioni. Il percorso da impostare è nella nota
+di inferenza; Daniel conferma anche la correzione Dopamine.

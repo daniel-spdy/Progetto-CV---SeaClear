@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T23:08:18.426975+00:00",
+  "kind": "cella_colab_simulata_con_sottoprocessi_intercettati",
+  "checks": {
+    "trattino": true,
+    "underscore": true,
+    "maiuscole_punti": true,
+    "secondo_avvio": true,
+    "conflitto_residuo": true
+  },
+  "colab_execution_verified": false,
+  "note": "Regressione sui nomi normalizzati: trattino, underscore, punti e maiuscole. La prova reale del notebook aggiornato in un nuovo runtime Colab resta da eseguire."
+}

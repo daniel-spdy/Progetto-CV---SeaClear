@@ -1153,3 +1153,93 @@ del ricalcolo, inclusi 150 pannelli, coincidono con `evaluation/` nello ZIP.
 Conservate evidenza JSON della prova, log, dati, inizializzazione, checkpoint,
 cartelle della nuova inferenza e valutazione finale richieste dal controllo C.
 I percorsi temporanei nei rapporti descrivono le esecuzioni precedenti alla pulizia.
+
+## Giorno 10 — inferenza autonoma e notebook
+
+Stato finale: incremento verificato su CPU e Colab, compresa ripresa.
+Le annotazioni seguenti conservano gli esiti intermedi in ordine temporale.
+Per istruzioni correnti consultare la nota di consegna aggiornata.
+
+Daniel, base Git `3058b98` con i nuovi sorgenti: due kernel Jupyter CPU
+hanno riprodotto esattamente, ciascuno, 20 NPY e 20 PNG su quattro RGB Slano
+e cinque uscite A/B/C. Verificata ripartenza dalla copia persistente in un
+kernel nuovo, pesi invariati, ingresso senza annotazioni o inizializzazione.
+[Rapporto completo](daniel/giorno-10-inferenza-verifica.json),
+[consegna e impronta](daniel/giorno-10-inferenza-consegna.json),
+[istruzioni e limiti](daniel/giorno-10-inferenza-pulita.md).
+
+Avvio condiviso `outputs/colab/avvio-inferenza-ABC.zip` (28.978.366 byte), SHA-256
+`a27461d33adad7b72b37bfe11415b0860daa92af5f6e80a772e3e32c704edea3`.
+Le prove con notebook eseguiti sono in `outputs/consegna-emilio-day10-inferenza.zip`
+con ricevuta interna e impronta adiacente. Le versioni e i tempi effettivi
+sono nei rapporti delle due esecuzioni del pacchetto di prove.
+
+La prova reale su Colab/CUDA e la persistenza su Drive non sono ancora
+verificate. Nessun aggiornamento, budget aggiuntivo zero e totale 5/6.
+Nessun congelamento finale o accesso a Lokrum.
+
+Primo avvio Colab: conflitto riportato da Daniel tra `dopamine-rl 4.1.2`
+e assenza di `opencv-python`. Il notebook rimuove Dopamine, estraneo a
+SeaClear, mantenendo OpenCV headless e il controllo obbligatorio delle
+dipendenze. [Verifica della logica](daniel/giorno-10-correzione-dipendenze-colab.json)
+con sottoprocessi intercettati; esito reale Colab ancora pendente.
+
+Aggiornamento Colab del 2026-12-16, ore 22:58:04 UTC: Daniel riporta
+PASSED su Tesla T4, 4 RGB Slano e 20 confronti, massima differenza
+1,0251998901367188e-5 entro 1e-4; un pixel cambia classe entro la banda
+ammessa dalla verifica. Tempi A/B/C 2,322858/2,137402/2,531172 s.
+Salvataggio Drive verificato dal notebook su 109 file, ZIP SHA-256
+`8fff72dc3cfd2e33ad078a592f05289eb3007fce5ff903343fcebe485233ae96`.
+[Output registrato e versioni](daniel/giorno-10-inferenza-colab-esito.json).
+Archivio non ancora ricevuto localmente; ripresa da nuovo runtime Colab
+non ancora verificata. La correzione Dopamine è stata applicata manualmente
+nel runtime: il nuovo avvio automatico resta da provare da zero.
+Nessun training, budget 5/6 e Lokrum chiuso. La prova su quattro immagini
+non completa l'inferenza su tutto Slano prevista dal giorno 11.
+
+Archivio Colab ricevuto: `outputs/colab/inferenza-20261216T224903Z-1a8bf540.zip`,
+33.059.723 byte. SHA-256 uguale al sidecar e all'output originale, CRC
+e tutti i 109 file verificati. Ricalcolati 20 confronti, geometrie e soglie;
+confermati massimo errore e unico pixel diverso, C_ENHANCED/seaclear_00057.
+Tre checkpoint e RGB verificati, media C esatta.
+[Verifica locale dell'archivio](daniel/giorno-10-inferenza-colab-verifica.json).
+Snapshot del notebook precedente alla correzione automatica Dopamine;
+prova originale valida con correzione manuale. Ripresa Colab ancora pendente.
+ZIP e sidecar in `outputs/colab/` sono inclusi nella condivisione Git.
+
+Tentativo di ripresa Colab: nuovo arresto riportato da Daniel per Dopamine.
+Corretto il confronto dei metadati: `dopamine_rl`, `dopamine-rl` e
+`Dopamine.RL` ora sono riconosciuti come lo stesso pacchetto. I precedenti
+collaudi della cella usavano soltanto il nome con trattino. Aggiunta
+regressione per underscore/punti/maiuscole; non attestare la ripresa
+Colab finché non termina la sessione reale. Nessun aggiornamento della rete.
+
+Ripresa Colab riportata da Daniel, sessione `inferenza-20261216T231043Z-5e30673a`,
+2026-12-16 ore 23:12:44 UTC: Tesla T4, PASSED, quattro immagini e venti
+confronti. Errore massimo 1,0251998901367188e-5 e un pixel diverso.
+Tempi A/B/C 1,779235/1,441836/1,648283 s. Drive riporta 108 file verificati.
+SHA-256 del secondo ZIP: `60c4a387db1c433ffa3b87afa6469b1c606506bb8b3006be98ae5b9a8dac54ed`.
+[Esito registrato](daniel/giorno-10-inferenza-colab-ripresa-esito.json).
+Secondo archivio da acquisire per verifica locale e confronto delle ricevute.
+Rimozione Dopamine ancora manuale; installazione automatica aggiornata da
+verificare separatamente. Nessun training, budget 5/6, Lokrum chiuso.
+
+Verifica conclusiva della ripresa: secondo ZIP ricevuto in `outputs/colab/`,
+33.057.095 byte, SHA-256 conforme e CRC valido; verificati 108 hash interni.
+Venti probabilità e venti maschere identiche alla prima sessione, stesso
+rapporto dei confronti, stessi RGB, sorgenti ripristinati e checkpoint.
+Il file in meno è esclusivamente `receipt.json` dell'avvio; entrambe le
+sessioni hanno la propria ricevuta persistente completa. Cambiano solo
+i due rapporti di sessione e inferenza con ID, tempi e timestamp.
+[Verifica dell'archivio di ripresa](daniel/giorno-10-inferenza-colab-ripresa-verifica.json).
+Daniel conferma il funzionamento di Dopamine; registrata la conferma
+dell'utente, senza attribuirla al contenuto dei log non presenti nello ZIP.
+Incremento tecnico completato su quattro RGB Slano; inferenza completa
+su Slano e congelamento finale restano attività distinte. Budget 5/6.
+
+Revisione prima del commit: nota di consegna riordinata sullo stato finale;
+confezionamento verificato anche contro notebook e requisiti superati.
+Tentativo di eliminazione delle copie temporanee locali bloccato dal controllo
+automatico con motivazione "blocked by policy". Nessun file eliminato da
+quel tentativo; le copie restano escluse da Git. Conservati tutti gli archivi
+finali, gli originali Colab e i risultati del collaudo definitivo.

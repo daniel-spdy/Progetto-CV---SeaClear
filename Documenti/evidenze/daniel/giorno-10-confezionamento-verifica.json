@@ -1,0 +1,7 @@
+{
+  "status": "PASSED",
+  "pacchetto_sincronizzato_con_sorgenti": true,
+  "notebook_superato_rifiutato": true,
+  "percorso_output_colab_predefinito": true,
+  "note": "Confezionamento verificato senza ripetere inferenza o addestramento. La prova temporanea non sostituisce la consegna finale."
+}

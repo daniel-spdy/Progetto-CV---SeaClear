@@ -16,6 +16,7 @@ requirements-cpu.txt            # dipendenze fissate per Windows CPU
 requirements-colab.txt          # integrazioni del runtime Colab (Jedi e pycocotools)
 requirements-data.txt           # ambiente dati isolato di Emilio, con pycocotools
 requirements-enhancement.txt    # integrazione OpenCV per la correzione cromatica
+requirements-notebook.txt       # esecuzione dei collaudi Jupyter locali; escluso da Colab
 scripts/
   check_environment.py          # verifica ripetibile dell'ambiente
   check_synthetic.py            # prova giorno 1 senza aggiornamenti dei pesi
@@ -45,6 +46,12 @@ scripts/
   check_shared_final.py         # verifica finale C e confronto A/B/C
   evaluate_shared_views.py      # adattatore delle funzioni di Emilio ai tre indici C
   package_shared.py             # pesi unici C e tre viste verificate per Emilio
+  prepare_inference.py          # soli RGB e migliori checkpoint per la prova autonoma
+  run_inference.py              # inferenza A/B/C senza target o aggiornamenti
+  compare_inference.py          # confronto esatto o numerico con probabilità consegnate
+  inference_session.py          # copia persistente verificata e ripartenza
+  check_inference_notebook.py   # due kernel reali e controlli degli ingressi
+  package_inference.py          # pacchetto di avvio locale e Colab verificato
   check_enhancement.py          # audit RGB, clipping, geometria e batch senza training
   package_enhancement.py        # ricetta e tavole verificate da condividere con Emilio
 configs/                        # profilo, mapping, configurazioni delle corse
@@ -55,6 +62,7 @@ src/seaclear/
   data.py                       # lettura manifest e annotazioni, maschere
   enhancement.py                # White Balance e CLAHE
   shared_views.py               # alternanza C, validation sulle due viste ed export della media
+  inference.py                  # lettore RGB autonomo e dispositivo CPU/CUDA effettivo
   model.py                      # segmentatore e loss
   train.py                      # training, checkpoint e ripresa
   predict.py                    # inferenza da un checkpoint
@@ -64,6 +72,7 @@ src/seaclear/
 notebooks/
   seaclear_colab.ipynb           # ambiente e prova sintetica del giorno 1
   seaclear_pilota_colab.ipynb    # profilo reale GPU e salvataggio verificato su Drive
+  seaclear_inferenza.ipynb      # inferenza autonoma A/B/C, Drive e ripresa verificati
 data/                           # derivati locali, separati dagli originali
 outputs/                        # checkpoint, predizioni, metriche, log e figure
 app/                            # eventuale dimostratore
@@ -150,3 +159,11 @@ Effetto su confronti e scadenze
 ```
 
 Tenete traccia almeno di scelta del profilo CPU/Colab, regola per annotazioni ambigue, gruppi interni, corse disponibili e congelamento finale. Per ogni prova annotate se è sintetica, di sviluppo o parte della campagna finale. Questa traccia permette di ricostruire risultati e contributi individuali quando scrivete la relazione.
+
+## Artefatti Colab
+
+Conservare in `outputs/colab/` sia i pacchetti da caricare nel runtime
+sia gli archivi delle sessioni scaricate, con i rispettivi file `.sha256`.
+La cartella è condivisa tramite Git secondo le esclusioni del repository.
+Le evidenze testuali restano in `Documenti/evidenze/` per responsabile;
+i notebook sorgente restano in `notebooks/`.

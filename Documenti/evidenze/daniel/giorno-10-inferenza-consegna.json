@@ -1,0 +1,11 @@
+{
+  "status": "READY_FOR_COLAB_EXECUTION",
+  "archive": "outputs/colab/avvio-inferenza-ABC.zip",
+  "archive_sha256": "a27461d33adad7b72b37bfe11415b0860daa92af5f6e80a772e3e32c704edea3",
+  "archive_bytes": 28978366,
+  "receipt_files_verified": 51,
+  "local_kernels_verified": 2,
+  "colab_execution_verified": false,
+  "cuda_execution_verified": false,
+  "network_training_budget_consumed": 0
+}

@@ -1,0 +1,76 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T23:09:12.017217+00:00",
+  "responsible": "Daniel Spedicato",
+  "artifacts": "outputs/giorno-10-notebook-verifica-nomi-colab",
+  "real_jupyter_kernels": 2,
+  "kernel_python": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\.venv\\Scripts\\python.exe",
+  "all_cells_executed_twice": true,
+  "fresh_kernel_restore_verified": true,
+  "methods": [
+    "A_RAW",
+    "B_ENHANCED",
+    "C_RAW",
+    "C_ENHANCED",
+    "C_MEAN"
+  ],
+  "images": 4,
+  "identical_probability_maps_per_execution": 20,
+  "identical_masks_per_execution": 20,
+  "negative_checks": {
+    "sovrascrittura": true,
+    "training-assente": true,
+    "cuda-non-disponibile": true,
+    "pesi-alterati": true,
+    "test-rifiutato": true,
+    "config_JSON_identica_con_CRLF": true,
+    "import_sorgenti_da_copia_isolata": true
+  },
+  "sessions": [
+    "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-10-notebook-verifica-nomi-colab\\persistent\\inferenza-20261216T230822Z-25492244",
+    "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-10-notebook-verifica-nomi-colab\\persistent\\inferenza-20261216T230840Z-5b800057"
+  ],
+  "input_ground_truth_present": false,
+  "training_state_or_initialization_required": false,
+  "colab_execution_verified": false,
+  "cuda_execution_verified": false,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "additional_checks": {
+    "status": "PASSED",
+    "timestamp_utc": "2026-12-16T22:41:07.175127+00:00",
+    "checks": {
+      "upload_renamed_files_verified": true,
+      "sha-errato": true,
+      "sha-mancante": true,
+      "zip_traversal_rejected": true,
+      "numerical_comparison_cpu_branch_passed": true,
+      "numerical_difference_beyond_bound_rejected": true,
+      "persistent_session_tampering_rejected": true
+    },
+    "colab_execution_verified": false,
+    "cuda_execution_verified": false,
+    "scope": "Test locali delle funzioni di upload/persistenza e ramo numerico; nessuna simulazione attestata come esecuzione Colab.",
+    "optimizer_updates": 0
+  },
+  "base_commit": "3058b98",
+  "source_sha256": {
+    "notebooks/seaclear_inferenza.ipynb": "e2608c915627abfc52a2fecd926e8e847173959758625b9dd9b344a74c1f532f",
+    "configs/inference_development.json": "d077d8336ce36f4b492187da0387189ab0f5897e094219773f3fdcf974e9d525",
+    "src/seaclear/inference.py": "63a969602c71db0eb6e8084fcb19c47596359b507209c5a3779283289d22327e"
+  },
+  "colab_dependencies_check": {
+    "status": "PASSED",
+    "timestamp_utc": "2026-12-16T23:08:18.426975+00:00",
+    "kind": "cella_colab_simulata_con_sottoprocessi_intercettati",
+    "checks": {
+      "trattino": true,
+      "underscore": true,
+      "maiuscole_punti": true,
+      "secondo_avvio": true,
+      "conflitto_residuo": true
+    },
+    "colab_execution_verified": false,
+    "note": "Regressione sui nomi normalizzati: trattino, underscore, punti e maiuscole. La prova reale del notebook aggiornato in un nuovo runtime Colab resta da eseguire."
+  }
+}

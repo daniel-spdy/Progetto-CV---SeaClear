@@ -1,0 +1,48 @@
+{
+  "status": "PASSED_ARCHIVE_VERIFIED_LOCALLY",
+  "evidence_source": "Output di Daniel confermato dallo ZIP originale scaricato: SHA-256, CRC, ricevuta e ricalcolo locale dei confronti.",
+  "responsible": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-16T22:58:04.436253+00:00",
+  "run_id": "inferenza-20261216T224903Z-1a8bf540",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "4.13.0.92"
+  },
+  "seconds_per_model": {
+    "A_RAW": 2.3228581909997956,
+    "B_ENHANCED": 2.137401580999949,
+    "C_SHARED": 2.5311718939999537
+  },
+  "comparison": {
+    "status": "PASSED",
+    "mode": "numerical",
+    "images": 4,
+    "comparisons": 20,
+    "probability_atol": 0.0001,
+    "max_abs_probability_difference": 1.0251998901367188e-05,
+    "changed_mask_pixels_total": 1
+  },
+  "directory": "/content/drive/MyDrive/SeaClear/outputs/inferenza-20261216T224903Z-1a8bf540",
+  "archive": "/content/drive/MyDrive/SeaClear/outputs/inferenza-20261216T224903Z-1a8bf540.zip",
+  "archive_sha256": "8fff72dc3cfd2e33ad078a592f05289eb3007fce5ff903343fcebe485233ae96",
+  "files_verified_by_notebook": 109,
+  "persistence_kind": "google_drive",
+  "colab_execution_reported_passed": true,
+  "archive_verified_locally": true,
+  "fresh_colab_runtime_restore_verified": true,
+  "notebook_revision_verified_from_archive": true,
+  "dependency_fix": "Il notebook archiviato precede la correzione automatica Dopamine. La prova reale ha usato la correzione manuale; il notebook corrente automatizza il passaggio, da provare nel nuovo runtime.",
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "project_training_budget_used": 5,
+  "lokrum_opened": false,
+  "final_freeze_approved": false,
+  "local_archive": "outputs/colab/inferenza-20261216T224903Z-1a8bf540.zip",
+  "local_verification": "Documenti/evidenze/daniel/giorno-10-inferenza-colab-verifica.json",
+  "restore_verification": "Documenti/evidenze/daniel/giorno-10-inferenza-colab-ripresa-verifica.json"
+}
