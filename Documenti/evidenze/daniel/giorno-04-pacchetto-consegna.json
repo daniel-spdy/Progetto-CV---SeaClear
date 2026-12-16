@@ -1,0 +1,9 @@
+{
+  "status": "READY_AWAITING_COMMIT_AND_RECEIPT",
+  "archive": "outputs/consegna-emilio-day4-preparazione.zip",
+  "archive_sha256": "67fcb2d7e08849d37f0a5620a95dae4676be13be08ddf173e91f83975bbca1a0",
+  "archive_bytes": 74847730,
+  "receipt_files_verified": 179,
+  "contains_real_images": false,
+  "real_optimizer_updates": 0
+}

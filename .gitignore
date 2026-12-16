@@ -28,13 +28,17 @@ __pycache__/
 # Artefatti rigenerabili delle prove e delle corse
 /outputs/*
 
+# Cartella Colab completa: pacchetti di avvio e archivi originali delle prove
+!/outputs/colab/
+
 # Consegna del pilota di Daniel condivisa con Emilio tramite Git
 !/outputs/consegna-emilio-day2-pilot-002.zip
 !/outputs/consegna-emilio-day2-pilot-002.zip.sha256
 
-# Cartella Colab completa: pacchetti di avvio e archivi originali delle prove
-!/outputs/colab/
-
 # Consegna del giorno 3: inizializzazione A/B e verifiche di Daniel
 !/outputs/consegna-emilio-day3-daniel.zip
 !/outputs/consegna-emilio-day3-daniel.zip.sha256
+
+# Preparazione del giorno 4: prove sintetiche e codice per Emilio
+!/outputs/consegna-emilio-day4-preparazione.zip
+!/outputs/consegna-emilio-day4-preparazione.zip.sha256

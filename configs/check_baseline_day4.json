@@ -1,0 +1,9 @@
+{
+  "description": "Prova del giorno 4 su soli PNG sintetici nel contratto di Emilio. Verifica preflight, geometria, A RAW completa e ripresa, selezione del migliore, soglie e inferenza in processi nuovi. Non avvia il training sui dati reali.",
+  "base_config": "configs/baseline_ab_cpu.json",
+  "artifact_root": "outputs/day4-baseline-synthetic",
+  "fixture_version": "synthetic-baseline-v1",
+  "seed": 42,
+  "size": 256,
+  "epochs": 2
+}

@@ -344,8 +344,9 @@ da Daniel, con [verifica tecnica incrociata](daniel/giorno-03-verifica-tecnica.m
 Non è il comando di avvio delle baseline. Lo script `run_pilot.py` resta dedicato
 al pilota del giorno 2: non usarlo per avviare A/B con questa configurazione.
 La ripresa verificata in `train_epochs` è a fine epoca su CPU, con ripristino
-di Adam e degli stati casuali; la selezione su validation sarà collegata al
-ciclo delle baseline insieme al pacchetto di sviluppo.
+di Adam e degli stati casuali. L'incremento del giorno 4 collega la selezione
+su validation al percorso RAW e la verifica su fixture; il pacchetto reale
+resta necessario per avviare A.
 
 Il pacchetto `outputs/consegna-emilio-day3-daniel.zip` conserva sorgenti,
 rapporti, fixture, checkpoint sintetici e inizializzazione A/B. È ammesso nel
@@ -353,3 +354,26 @@ prossimo commit insieme al suo SHA-256. Emilio deve estrarlo in una cartella
 nuova e verificare `receipt.json`; la struttura interna conserva i percorsi
 del repository. La nota di consegna indica hash dell'inizializzazione,
 tempi misurati, decisioni fissate e controlli del giorno 4 prima delle corse ufficiali.
+
+## Giorno 4 di Daniel: preparazione di A RAW
+
+La [nota del giorno 4](daniel/giorno-04-preparazione-raw.md) descrive prove,
+artefatti, prerequisiti per Emilio e collegamento al pacchetto definitivo.
+Per ripetere il percorso sintetico nella `.venv` CPU con i requisiti dati:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_baseline.py --output outputs/verifica-raw-day4
+```
+
+Usare una cartella nuova. Servono l'inizializzazione comune del giorno 3 e il
+pilota gia estratto. La prova genera solo fixture, usa quelle per i passi Adam
+e verifica che il pilota non possa avviare A ufficiale. Nessuna corsa reale
+parte da questo comando. Il pacchetto di consegna include checkpoint e
+predizioni sintetiche e permette a Emilio di ripetere il controllo.
+
+`scripts/run_baseline.py` controlla per default soltanto il pacchetto passato
+con `--data-root`. Il training reale richiede `--train`, output nuovo e il
+riferimento `--readiness-evidence` alla nota dei controlli del giorno 4.
+La ripresa richiede l'ultimo checkpoint nella stessa cartella; la sola inferenza
+usa `--predict-from` e un output nuovo. Le condizioni e i limiti sono nella nota:
+non applicare questi comandi a un pacchetto incompleto per iniziare A in anticipo.

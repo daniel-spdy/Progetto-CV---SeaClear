@@ -1,0 +1,184 @@
+"""Controlla il pacchetto ed esegue A RAW solo su richiesta esplicita.
+
+Senza --train o --predict-from esegue soltanto il controllo dei dati. Le prove
+sintetiche richiedono un marcatore coerente in tutti i campioni. La corsa reale
+richiede il riferimento scritto ai controlli del giorno 4, senza imporre a Emilio
+un nuovo formato di consegna.
+"""
+
+import argparse
+from datetime import datetime, timezone
+from importlib.metadata import version
+import json
+import math
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from time import perf_counter
+import traceback
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import torch
+from torch.utils.data import DataLoader
+
+from seaclear.baseline import config_checksum_matches, preflight, sha256, train_raw
+from seaclear.data import PilotDataset
+from seaclear.model import MobileNetUNet
+from seaclear.predict import export_probabilities
+from seaclear.train import seed_everything
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=Path("configs/baseline_ab_cpu.json"))
+    parser.add_argument("--data-root", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--train", action="store_true")
+    mode.add_argument("--predict-from", type=Path)
+    parser.add_argument("--resume", type=Path)
+    parser.add_argument("--stop-after-epoch", type=int)
+    parser.add_argument("--readiness-evidence", type=Path,
+                        help="Nota gia condivisa che attesta maschere, quasi duplicati e overlay del giorno 4.")
+    args = parser.parse_args()
+    config = json.loads((ROOT / args.config).read_text(encoding="utf-8"))
+    if config["device"] != "cpu" or config["optimizer"] != "Adam" or config["num_workers"] != 0:
+        raise ValueError("Il percorso verificato usa CPU, Adam e num_workers=0.")
+    if config["scheduler"] is not None or config["early_stopping"] or config["augmentation"] != "none_for_both_methods":
+        raise ValueError("Scheduler, early stopping o augmentation non implementati in questo incremento.")
+    if config["model"] != "unet_mobilenet_v3_small" or not config["freeze_encoder"] or not config["freeze_encoder_batchnorm"]:
+        raise ValueError("Architettura o congelamento diversi dal candidato verificato.")
+    if (config["checkpoint_selection"]["metric"] != "aggregated_debris_iou"
+            or config["checkpoint_selection"]["threshold"] != 0.5
+            or config["checkpoint_selection"]["tie_break"] != "earliest_epoch"
+            or config["threshold_selection"]["tie_break"] != "closest_to_0.5_then_lower"):
+        raise ValueError("Regola di selezione diversa da quella implementata.")
+    synthetic = bool(config.get("synthetic_fixture", False))
+    if not synthetic:
+        review = json.loads((ROOT / config["day3_review"]).read_text(encoding="utf-8"))
+        if review["status"] != "PASSED" or not config_checksum_matches(ROOT / args.config, review["fixed_config_sha256"]):
+            raise ValueError("La configurazione reale non coincide con quella fissata al giorno 3.")
+    if args.resume and not args.train:
+        raise ValueError("La ripresa richiede --train.")
+    if args.stop_after_epoch is not None and not args.train:
+        raise ValueError("Il limite di epoca richiede --train.")
+    root = (ROOT / args.data_root).resolve()
+    checked = preflight(root, config, ROOT)
+    receipt = json.loads((ROOT / config["initialization_receipt"]).read_text(encoding="utf-8"))
+    initialization = (ROOT / config["initialization_checkpoint"]).resolve()
+    if sha256(initialization) != receipt["checkpoint_sha256"]:
+        raise ValueError("Inizializzazione A/B diversa dalla ricevuta.")
+    if not synthetic and receipt["checkpoint_sha256"] != review["decision"]["initialization_sha256"]:
+        raise ValueError("Inizializzazione diversa da quella fissata al giorno 3.")
+    batches = math.ceil(checked["counts"]["train"] / config["batch_size"])
+    if config["expected_updates_per_epoch"] != batches or config["maximum_updates_per_run"] != batches * config["epochs"]:
+        raise ValueError("Budget non coerente con batch, conteggi ed epoche.")
+    if not args.train and not args.predict_from:
+        print(json.dumps({**checked, "initialization_verified": True, "optimizer_updates": 0}, indent=2))
+        return
+    readiness = None
+    if args.train and not synthetic:
+        if args.readiness_evidence is None:
+            raise ValueError("Per A serve il riferimento ai controlli reali del giorno 4; il preflight non attesta i quasi duplicati.")
+        evidence = (ROOT / args.readiness_evidence).resolve()
+        if not evidence.is_file() or evidence.stat().st_size == 0:
+            raise ValueError("Evidenza del giorno 4 assente o vuota.")
+        readiness = {"path": str(evidence), "sha256": sha256(evidence),
+                     "scope": "Riferimento fornito dall'operatore; contenuto da riesaminare, non certificato dal software."}
+    if args.output is None:
+        raise ValueError("Specificare una cartella --output.")
+    output = (ROOT / args.output).resolve()
+    if not output.is_relative_to((ROOT / "outputs").resolve()):
+        raise ValueError("La corsa deve scrivere dentro outputs/.")
+    if args.resume:
+        resume = (ROOT / args.resume).resolve()
+        if not output.exists() or resume != output / "checkpoint_last.pt":
+            raise ValueError("Riprendere solo checkpoint_last.pt nella stessa cartella della corsa.")
+    elif output.exists():
+        raise FileExistsError("Output esistente: scegliere una cartella nuova o riprendere la stessa corsa.")
+    else:
+        output.mkdir(parents=True)
+    effective = dict(config, package_manifest_sha256=checked["manifest_sha256"],
+                     package_receipt_sha256=checked["receipt_sha256"],
+                     initialization_sha256=receipt["checkpoint_sha256"], method="A_RAW")
+    seed_everything(config["seed"], config["torch_threads"])
+    model = MobileNetUNet(weights=None, freeze_encoder=True)
+    initial = torch.load(initialization, map_location="cpu", weights_only=True)
+    model.load_state_dict(initial["model_state"])
+    if args.resume:
+        progress = torch.load(resume, map_location="cpu", weights_only=True)
+        if progress["config"] != effective or progress["manifest_sha256"] != checked["manifest_sha256"]:
+            raise ValueError("Dati, inizializzazione o configurazione cambiati: non riprendere.")
+    datasets = {s: PilotDataset(root / "manifest.csv", split=s, size=config["size"],
+                               mean=config["mean"], std=config["std"]) for s in ("train", "val")}
+    generator = torch.Generator().manual_seed(config["seed"])
+    train_loader = DataLoader(datasets["train"], batch_size=config["batch_size"], shuffle=True,
+                              generator=generator, num_workers=0)
+    val_loader = DataLoader(datasets["val"], batch_size=config["batch_size"], shuffle=False, num_workers=0)
+    sources = list((ROOT / "src/seaclear").glob("*.py")) + [Path(__file__).resolve(), ROOT / args.config]
+    hashes = {}
+    for source in sources:
+        relative = source.relative_to(ROOT)
+        destination = output / "code" / relative
+        if args.resume and destination.exists() and sha256(destination) != sha256(source):
+            raise ValueError("Codice cambiato dalla corsa salvata: verificare la modifica prima della ripresa.")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination)
+        hashes[relative.as_posix()] = sha256(source)
+    report = {"status": "STARTED", "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+              "run_id": output.name, "responsible": "Daniel Spedicato", "synthetic": synthetic,
+              "commit_base": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+              "source_sha256": hashes, "config": effective, "preflight": checked,
+              "readiness_evidence": readiness, "device": "cpu", "method": "A_RAW",
+              "versions": {p: version(p) for p in ("torch", "torchvision", "numpy", "Pillow", "pycocotools")},
+              "optimizer_updates_this_invocation": 0, "network_training_budget_consumed": 0,
+              "resume": bool(args.resume), "prediction_only": bool(args.predict_from)}
+    invocation = output / ("invocation-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + ".json")
+    begin = perf_counter()
+    try:
+        if args.train:
+            result = train_raw(model, train_loader, val_loader, effective, output,
+                               checked["manifest_sha256"], generator,
+                               resume=resume if args.resume else None, stop_after_epoch=args.stop_after_epoch)
+            report["training"] = result
+            report["optimizer_updates_this_invocation"] = result["updates_this_invocation"]
+            report["network_training_budget_consumed"] = int(not synthetic and not args.resume and result["updates"] > 0)
+            checkpoint = output / "checkpoint_best.pt"
+        else:
+            checkpoint = (ROOT / args.predict_from).resolve()
+        state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        if state.get("kind") != "baseline_best" or state["config"] != effective:
+            raise ValueError("Checkpoint migliore estraneo ai dati o alla configurazione.")
+        model.load_state_dict(state["model_state"])
+        report["checkpoint_sha256"] = sha256(checkpoint)
+        threshold = state["selected_threshold"] if state["selected_threshold"] is not None else 0.5
+        # Ogni invocazione ha una destinazione distinta: la ripresa non sovrascrive predizioni precedenti.
+        predictions = output / ("predictions-" + invocation.stem)
+        predictions.mkdir()
+        report["predictions_directory"] = predictions.relative_to(ROOT).as_posix()
+        report["validation_export"] = export_probabilities(model, val_loader, predictions, config["size"], threshold)
+        report["status"] = "PASSED"
+    except Exception:
+        report["status"] = "FAILED"
+        report["error"] = traceback.format_exc()
+        # Anche un'epoca interrotta lascia i log dei passi gia eseguiti.
+        records = [json.loads(line) for p in output.glob("batches-*.jsonl")
+                   for line in p.read_text(encoding="utf-8").splitlines() if line]
+        if any("update" in r for r in records):
+            report["updates_recorded_in_logs"] = max(r.get("update", 0) for r in records)
+            report["network_training_budget_consumed"] = int(not synthetic and not args.resume and args.train)
+        raise
+    finally:
+        report["seconds_this_invocation"] = perf_counter() - begin
+        payload = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+        invocation.write_text(payload, encoding="utf-8")
+        (output / "report.json").write_text(payload, encoding="utf-8")
+        print(json.dumps({k: report[k] for k in ("status", "synthetic", "optimizer_updates_this_invocation",
+                                                "network_training_budget_consumed")}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

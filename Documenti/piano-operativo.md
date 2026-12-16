@@ -184,15 +184,22 @@ La chiusura è tecnica: nuova ricezione e osservazioni di Emilio non sono presun
 
 **Daniel**
 
-- [ ] Verificare normalizzazione, resize e padding.
+- [x] Verificare normalizzazione, resize e padding. Casi sintetici con valori attesi analitici, geometrie orizzontale/verticale e padding asimmetrico; il pacchetto reale verra ricontrollato al ricevimento.
+- [x] Predisporre il percorso A RAW e verificarlo su fixture: preflight, validation originale, checkpoint migliore/ultimo, log, ripresa e inferenza in processi nuovi.
 - [ ] Avviare A RAW.
-- [ ] Salvare log e checkpoint a ogni epoca completata.
+- [ ] Salvare log e checkpoint a ogni epoca completata di A reale. Funzionalita gia verificata nel percorso sintetico; da attestare sulla corsa ufficiale.
 
 **Verifica congiunta della giornata**
 
 - [ ] Maschere controllate, registro dei 40 overlay e prima corsa A tracciata.
 
-Evidenze salvate o note: _da compilare_.
+Preparazione di Daniel del 16 dicembre 2026:
+[nota e consegna](evidenze/daniel/giorno-04-preparazione-raw.md),
+[percorso sintetico](evidenze/daniel/giorno-04-percorso-raw-sintetico.json),
+[regressione della ripresa](evidenze/daniel/giorno-04-regressione-ripresa.json).
+Il codice riusa lettore e metriche di Emilio senza modificare il contratto.
+Nessun aggiornamento su immagini reali; A e la verifica congiunta del giorno 4
+restano aperti fino alle maschere, ai quasi duplicati e agli overlay di Emilio.
 
 ### Giorno 5
 

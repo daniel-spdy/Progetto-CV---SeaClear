@@ -1,0 +1,73 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T10:25:10.682638+00:00",
+  "responsible": "Daniel Spedicato",
+  "kind": "synthetic_resume_in_new_processes",
+  "commit_base": "c351585ba815d7d096ed706ba6a6bd7a4d9c0a11",
+  "source_sha256": {
+    "src/seaclear/train.py": "7f35cf85691040f080979487b6a37ee8c46540b184908be55c695c32a296a534",
+    "scripts/check_resume.py": "561d372dc7a4577c89fbde5eb22db5969ae50060570d548569a4c9512e4366e7",
+    "configs/check_resume_day3.json": "9e07cf430661afc75a102a42c3fe7793a88a87080a1e1b2adec52569e4f9efc1"
+  },
+  "config": {
+    "description": "Verifica tecnica del giorno 3 su soli PNG sintetici: due epoche continue confrontate con una ripresa in un processo nuovo dopo la prima epoca. Non addestra sui dati SeaClear.",
+    "run_id": "day3-resume-synthetic",
+    "seed": 42,
+    "device": "cpu",
+    "torch_threads": 2,
+    "size": 256,
+    "batch_size": 2,
+    "epochs": 2,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "dice_weight": 1.0,
+    "dice_smooth": 1e-06,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "manifest_sha256": "c8f06247c321fe4be1aeb47d4f9d49e075cbf0613d719d5a399601880d15ad81",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0"
+  },
+  "device": "cpu",
+  "completed_epochs": 2,
+  "updates": 4,
+  "exact_state_equality": {
+    "format_version": true,
+    "model_state": true,
+    "optimizer_state": true,
+    "config": true,
+    "manifest_sha256": true,
+    "updates": true,
+    "completed_epochs": true,
+    "python_rng_state": true,
+    "numpy_rng_state": true,
+    "torch_rng_state": true,
+    "loader_generator_state": true,
+    "training_history": true
+  },
+  "invalid_resume_rejected": {
+    "config": true,
+    "manifest": true,
+    "incomplete_epoch": true
+  },
+  "worker_processes": 3,
+  "real_images_used": 0,
+  "network_training_budget_consumed": 0,
+  "limits": [
+    "Ripresa verificata su CPU a fine epoca, num_workers=0.",
+    "CUDA, cambio dispositivo e ripresa a meta epoca non attestati."
+  ],
+  "artifacts": "outputs/day4-resume-regression"
+}

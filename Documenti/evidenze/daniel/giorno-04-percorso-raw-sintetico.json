@@ -1,0 +1,126 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-16T10:26:35.634661+00:00",
+  "responsible": "Daniel Spedicato",
+  "kind": "synthetic_raw_baseline_pipeline",
+  "commit_base": "c351585ba815d7d096ed706ba6a6bd7a4d9c0a11",
+  "source_sha256": {
+    "scripts/check_baseline.py": "5a8f298af1a3687b4dc31f5a341a32cbe5e7e41eb7677d69537745733345b533",
+    "scripts/run_baseline.py": "fd081539c2aa9c121444427bcd33a240ea85036c74fe40cc791907a931bf57bb",
+    "src/seaclear/baseline.py": "053d6739d2f2784c169bce6acec5a2e52a1c3a49ce06daa0d5adc27b09eeae6a",
+    "src/seaclear/train.py": "7f35cf85691040f080979487b6a37ee8c46540b184908be55c695c32a296a534",
+    "configs/check_baseline_day4.json": "5e130b375155066eab53349f742cdb061d7485ef9aad17e30ba410a8d2c9df4f"
+  },
+  "settings": {
+    "description": "Prova del giorno 4 su soli PNG sintetici nel contratto di Emilio. Verifica preflight, geometria, A RAW completa e ripresa, selezione del migliore, soglie e inferenza in processi nuovi. Non avvia il training sui dati reali.",
+    "base_config": "configs/baseline_ab_cpu.json",
+    "artifact_root": "outputs/day4-baseline-synthetic",
+    "fixture_version": "synthetic-baseline-v1",
+    "seed": 42,
+    "size": 256,
+    "epochs": 2
+  },
+  "preflight": {
+    "status": "PASSED",
+    "counts": {
+      "train": 6,
+      "val": 3
+    },
+    "valid_pixels": {
+      "train": 25600,
+      "val": 25600
+    },
+    "resized_valid_pixels": {
+      "train": 65536,
+      "val": 65536
+    },
+    "manifest_sha256": "694f27af9e964aeaaa672857f4e5ba9d74cc7ed24e2acb00df9c8bfe6791c7a7",
+    "receipt_sha256": "c45a1c9b0671547e98e88334e8537cbefac1163b7ddfc7783aaa780572ebd960",
+    "receipt_files_verified": 55,
+    "synthetic": true
+  },
+  "geometry_cases": [
+    {
+      "sample_id": "synthetic_train_00",
+      "original_hw": [
+        80,
+        160
+      ],
+      "resized_hw": [
+        128,
+        256
+      ],
+      "padding_ltrb": [
+        0,
+        64,
+        0,
+        64
+      ]
+    },
+    {
+      "sample_id": "synthetic_train_01",
+      "original_hw": [
+        160,
+        80
+      ],
+      "resized_hw": [
+        256,
+        128
+      ],
+      "padding_ltrb": [
+        64,
+        0,
+        64,
+        0
+      ]
+    },
+    {
+      "sample_id": "synthetic_train_02",
+      "original_hw": [
+        63,
+        100
+      ],
+      "resized_hw": [
+        161,
+        256
+      ],
+      "padding_ltrb": [
+        0,
+        47,
+        0,
+        48
+      ]
+    }
+  ],
+  "normalization_and_alignment_verified": true,
+  "exact_resume_state_equality": true,
+  "configuration_newlines_verified": true,
+  "best_checkpoint_reconstructed_after_missing_file": true,
+  "finalization_recovered_without_updates": true,
+  "best_epoch": 1,
+  "validation_counts_independently_verified": {
+    "tp": 0,
+    "fp": 1008,
+    "fn": 3200,
+    "tn": 21392
+  },
+  "threshold_tie_break_verified": true,
+  "checkpoint_inference_identical": true,
+  "invalid_packages_rejected": {
+    "missing_mask": true,
+    "bad_hash": true,
+    "bad_policy": true,
+    "test_site": true,
+    "external_path": true
+  },
+  "pilot_cannot_start_official_A": true,
+  "overwrite_rejected": true,
+  "updates_per_path": 3,
+  "real_optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "artifacts": "outputs/day4-baseline-finale",
+  "limits": [
+    "Soli dati sintetici per gli aggiornamenti; CPU e ripresa a fine epoca.",
+    "Il pacchetto completo di Emilio e i controlli reali del giorno 4 restano necessari."
+  ]
+}

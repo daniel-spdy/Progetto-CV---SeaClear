@@ -32,9 +32,13 @@ scripts/
   check_resume.py               # confronto sintetico continuo/ripreso in processi nuovi
   profile_candidate.py          # pesi ImageNet e costi CPU senza training reale
   package_day3.py               # inizializzazione comune e verifiche per Emilio
+  run_baseline.py               # controllo pacchetto, A RAW, ripresa e inferenza
+  check_baseline.py             # percorso RAW completo su fixture sintetiche
+  package_day4.py               # checkpoint e predizioni della preparazione sintetica
 configs/                        # profilo, mapping, configurazioni delle corse
 manifests/                      # CSV selezionati e relative impronte
 src/seaclear/
+  baseline.py                   # preflight, validation originale e ciclo RAW CPU
   synthetic.py                  # fixture e lettore solo sintetici di Daniel
   data.py                       # lettura manifest e annotazioni, maschere
   enhancement.py                # White Balance e CLAHE

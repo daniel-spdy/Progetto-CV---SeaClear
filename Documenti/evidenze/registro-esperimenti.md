@@ -663,3 +663,57 @@ Eliminati soltanto ZIP, SHA-256 e ricevuta della prima versione superata.
 Il commit deve includere lo ZIP attuale da 32.519.319 byte, il relativo SHA-256,
 codice, configurazioni e le evidenze del giorno 3. La condivisione si completa
 con commit e push; la ricezione di Emilio resta da registrare.
+
+## 2026-12-16 — Preparazione del giorno 4 su fixture sintetiche
+
+Base Git `c351585`. Aggiunti `src/seaclear/baseline.py`,
+`scripts/run_baseline.py`, `scripts/check_baseline.py` e
+`configs/check_baseline_day4.json`; esteso il salvataggio dei checkpoint
+con metadati aggiuntivi, senza sostituire i campi della corsa.
+Il percorso riusa lettore, riproiezione e metriche di Emilio.
+
+Prova finale: `scripts/check_baseline.py --output outputs/day4-baseline-finale`.
+Fixture di 6 train e 3 validation, tutte artificiali. Verificati normalizzazione
+con valori analitici, rettangolo allineato, geometria orizzontale/verticale,
+padding asimmetrico e riproiezione senza includere il padding. Verificati
+preflight, supporto valido dopo resize, batch ignorati, training, validation
+originale, migliore a IoU 0,5 e soglia finale scelta solo dopo tutte le epoche.
+I tre passi effettivi per percorso sono soltanto sintetici.
+
+Confrontati esecuzione continua e ripresa in un processo nuovo: identici pesi,
+Adam, stati casuali, cronologia e migliore selezionato. Simulata l'assenza del
+file migliore derivato, ricostruito dal checkpoint ultimo. Verificata anche
+la finalizzazione dopo l'ultima epoca senza ulteriori aggiornamenti. Nuova
+inferenza dal migliore con NPY identici. Conteggi di validation ricalcolati
+indipendentemente dalle probabilità esportate.
+
+Respinti maschere mancanti, hash errati, validità incoerente, sito di test,
+percorsi esterni e sovrascrittura della corsa. Il pilota reale viene respinto
+per ID diversi dai 250 congelati, senza creare la cartella di A. La verifica
+del JSON fissato accetta esclusivamente la conversione LF/CRLF e continua a
+rifiutare modifiche alle epoche. Nel controllo iniziale è stata individuata
+e corretta la gestione dei fine riga Windows; la prova finale copre il caso.
+
+Evidenze: [percorso sintetico](daniel/giorno-04-percorso-raw-sintetico.json) e
+[regressione della ripresa](daniel/giorno-04-regressione-ripresa.json).
+La regressione conferma la compatibilità del percorso del giorno 3 dopo
+l'estensione del salvataggio. Nessun aggiornamento su immagini reali e nessuna
+modifica alla configurazione scientifica fissata o ai formati di Emilio.
+
+[Consegna e istruzioni](daniel/giorno-04-preparazione-raw.md).
+Pacchetto `outputs/consegna-emilio-day4-preparazione.zip`, 74.847.730 byte,
+SHA-256 `67fcb2d7e08849d37f0a5620a95dae4676be13be08ddf173e91f83975bbca1a0`.
+Verificati CRC e 179 hash. Include fixture valida, checkpoint, predizioni,
+sorgenti, rapporti e inizializzazione comune; esclude immagini reali e test.
+[Ricevuta](daniel/giorno-04-pacchetto-consegna.json). ZIP e SHA-256 ammessi nel
+prossimo commit; ricezione di Emilio ancora da attestare.
+
+Spuntati controllo geometrico e predisposizione del percorso sintetico.
+Restano aperti A reale, suoi log/checkpoint e verifica congiunta del giorno 4,
+in attesa di maschere, quasi duplicati, overlay e misura sul pacchetto completo.
+
+Controllo finale superato su dipendenze, sintassi, JSON, link e contenuti dello
+ZIP. Rimosse le due copie intermedie della verifica e gli input volutamente
+invalidi; rapporti e log intermedi conservati in
+`outputs/verifiche/day4-iterazioni-locali/`. La prova finale valida e lo ZIP
+restano intatti. Nessun test su dati reali è stato avviato durante la pulizia.

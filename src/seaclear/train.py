@@ -25,7 +25,7 @@ def seed_everything(seed, threads):
 
 
 def save_checkpoint(path, model, optimizer, config, manifest_sha256, updates, epoch, generator,
-                    *, history=None):
+                    *, history=None, extra=None):
     """Salva pesi e stati necessari alla futura ripresa, con sostituzione atomica.
 
     Lo stato NumPy viene convertito in liste e tipi Python per poter caricare
@@ -46,6 +46,10 @@ def save_checkpoint(path, model, optimizer, config, manifest_sha256, updates, ep
         payload["cuda_rng_states"] = torch.cuda.get_rng_state_all()
     if history is not None:
         payload["training_history"] = history
+    if extra:
+        if payload.keys() & extra.keys():
+            raise ValueError("I metadati aggiuntivi non possono sostituire lo stato della corsa.")
+        payload.update(extra)
     path = Path(path)
     temporary = path.with_suffix(path.suffix + ".tmp")
     torch.save(payload, temporary)
