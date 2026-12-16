@@ -6,6 +6,7 @@
 - [Protocollo sperimentale e scelta CPU o Colab](Documenti/protocollo-sperimentale.md)
 - [Struttura tecnica e riproducibilità](Documenti/struttura-e-riproducibilita.md)
 - [Specifica scientifica del progetto](Documenti/SeaClear.md)
+- [Scheda dati SeaClear P12](Documenti/scheda-dati.md)
 - [Registro delle prove e dei risultati](Documenti/evidenze/registro-esperimenti.md)
 - [Guida di avvio e verifica](Documenti/evidenze/guida-avvio.md)
 - [Giorno 1 di Emilio e contratto iniziale](Documenti/evidenze/emilio/giorno-01-dati-e-contratto.md)
@@ -13,3 +14,4 @@
 - [Consegna del pilota a Daniel](Documenti/evidenze/emilio/giorno-02-consegna-daniel.md)
 - [Chiusura del giorno 2 con metriche e pannello](Documenti/evidenze/emilio/giorno-02-chiusura.md)
 - [Giorno 3 di Emilio, campione e regole delle maschere](Documenti/evidenze/emilio/giorno-03-campione-e-maschere.md)
+- [Giorno 5, verifica di A RAW su Slano](Documenti/evidenze/emilio/giorno-05-verifica-RAW.md)

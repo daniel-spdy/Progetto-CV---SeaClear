@@ -860,6 +860,33 @@ CRC e 186 hash verificati; [ricevuta](daniel/giorno-05-A-consegna.json).
 Include pesi, inizializzazione, predizioni, metriche, pannelli, sorgenti e log;
 ZIP e SHA-256 ammessi nel prossimo commit. La consegna dell'epoca 1 resta invariata.
 
-Completate le quattro attività di Daniel del giorno 5. Ricezione, ricalcolo,
-scheda dati e prima tabella/figura di Emilio restano da attestare; verifica
-congiunta aperta. B Enhanced non avviata e Lokrum non aperto.
+Completate le quattro attività di Daniel del giorno 5.
+
+## 2026-12-16 — Chiusura tecnica congiunta del giorno 5
+
+Emilio ha ricevuto lo ZIP finale del commit `a241142` e verificato SHA-256,
+CRC e 186 hash interni. Nuova inferenza dal checkpoint migliore su CPU
+con 50 NPY e 50 PNG identici agli originali, zero aggiornamenti e budget
+cumulativo 3/6. Ricalcolate le metriche e confermati indipendentemente
+i conteggi per tutte le 50 immagini, il supporto dei negativi e i casi
+con denominatore nullo. La verifica riguarda i dati di sviluppo.
+
+Il risultato su Slano è 93,898% di IoU, con +0,112 punti percentuali sul
+riferimento tutto rifiuto. Il 91,46% dei pixel `bio` validi è ancora
+predetto come rifiuto. Completati scheda dati, tabella e figura con
+l'esempio qualitativo `seaclear_04371`. [Verifica di Emilio](emilio/giorno-05-verifica-RAW.md)
+· [Scheda dati](../scheda-dati.md).
+
+## 2026-12-16 — Giorno 6 di Emilio, fasce e domini
+
+Congelate due soglie di area relativa dalle 385 istanze rifiuto rasterizzate
+in training a Bistrina. Preparato il valutatore comune per A e B.
+Con le probabilità di A su Slano ricostruisce i conteggi del giorno 5 e
+separa telecamere, gruppo geografico e fasce. Le 216 istanze di rifiuto di
+Slano sono distribuite in 113 piccole, 70 medie e 33 grandi. Tutto il supporto
+valido Paralenz in Slano è annotato come rifiuto. Il supporto robot è zero
+per entrambe le telecamere.
+
+Le due copie delle predizioni A producono tabelle e rapporto identici.
+Budget cumulativo 3/6. La verifica congiunta resta in attesa della ricetta
+Enhanced da parte di Daniel. [Regole, tabelle e comandi di verifica](emilio/giorno-06-fasce-e-domini.md).

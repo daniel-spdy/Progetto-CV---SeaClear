@@ -1,0 +1,26 @@
+{
+  "selection_id": "p12-cpu-v1",
+  "fit_split": "train",
+  "fit_site": "Bistrina",
+  "images": 200,
+  "metric": "rasterized_debris_instance_pixels / original_frame_pixels",
+  "rule": "nearest_rank_tertiles_with_upper_bound_inclusive",
+  "nonempty_instances": 385,
+  "empty_rasterized_instances": 0,
+  "tertile_ranks_one_based": [
+    129,
+    257
+  ],
+  "cutoffs_relative": [
+    0.009209587191358025,
+    0.0246923225308642
+  ],
+  "training_instances_by_band": {
+    "piccola": 129,
+    "media": 128,
+    "grande": 128
+  },
+  "transport_manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+  "annotations_sha256": "aaf19547d9ef1677c2eb30aa675a5fd8899d43a22c37bff9110a16c17fef8218",
+  "taxonomy_sha256": "451c32ef5c6b0ab5ccc73bd3a1d12c5c5b90350b4202bb9d76f96198de8180fc"
+}

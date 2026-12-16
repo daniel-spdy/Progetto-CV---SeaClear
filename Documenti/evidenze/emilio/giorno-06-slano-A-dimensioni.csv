@@ -1,0 +1,4 @@
+method,threshold,split,band,rasterized_instances,instances_valid_for_recall,instances_without_valid_pixels,valid_instance_pixels,recovered_instance_pixels,mean_instance_recall,median_instance_recall,single_band_images,single_band_valid_pixels,single_band_tp,single_band_fp,single_band_fn,single_band_tn,single_band_iou,single_band_dice
+A_RAW,0.45,val,piccola,113,113,0,1153188,1146975,0.9969647863101175,1.0,7,303910,191125,105758,0,7027,0.6437721257195596,0.7832863395682038
+A_RAW,0.45,val,media,70,70,0,2332854,2314100,0.991818500949823,1.0,6,472835,309847,113892,13808,35288,0.7081456392113304,0.8291396505725227
+A_RAW,0.45,val,grande,33,33,0,4982387,4972532,0.9973071055627367,1.0,2,639095,633456,0,5639,0,0.9911765856406325,0.99556874341382

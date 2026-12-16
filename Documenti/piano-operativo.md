@@ -220,9 +220,9 @@ completato; continuazione di A alle epoche 2–20 prevista al giorno 5.
 
 **Emilio**
 
-- [ ] Preparare la scheda dati di una pagina.
-- [ ] Validare le metriche con esempi calcolati a mano.
-- [ ] Produrre prima tabella e figura su Slano.
+- [x] Preparare la [scheda dati di una pagina](scheda-dati.md).
+- [x] Validare le metriche con [esempi calcolati a mano](evidenze/emilio/giorno-05-verifica-RAW.md#metriche-controllate-a-mano) e conteggi indipendenti sulle 50 immagini.
+- [x] Produrre [prima tabella](evidenze/emilio/giorno-05-tabella-slano.csv) e [figura su Slano](evidenze/emilio/giorno-05-figura-slano.png).
 
 **Daniel**
 
@@ -233,7 +233,7 @@ completato; continuazione di A alle epoche 2–20 prevista al giorno 5.
 
 **Verifica congiunta della giornata**
 
-- [ ] Baseline A riproducibile, scheda dati, prima figura e tabella.
+- [x] Baseline A riprodotta nella copia di Emilio con 50 NPY e 50 PNG identici. Scheda dati, figura e tabella disponibili.
 
 Evidenze salvate o note:
 
@@ -246,15 +246,17 @@ Evidenze salvate o note:
   IoU Slano 0,938981, appena +0,112026 punti percentuali sul riferimento
   tutto rifiuto; falsi positivi bio circa 91,456%, supporto robot nullo.
   Tempi e curve conservati nella consegna finale. Nessuna apertura di Lokrum.
-- Restano ricezione e ricalcolo di Emilio, scheda dati e prima tabella/figura:
-  la verifica congiunta della giornata rimane aperta.
+- Emilio: [ricezione, ricalcolo e nuova inferenza](evidenze/emilio/giorno-05-verifica-RAW.md)
+  con [rapporto macchina](evidenze/emilio/giorno-05-verifica-RAW.json).
+  I 186 hash della consegna e i conteggi di tutte le immagini coincidono.
+  La verifica congiunta del giorno 5 è completa. Budget cumulativo 3/6.
 
 ### Giorno 6
 
 **Emilio**
 
-- [ ] Definire fasce di dimensione e denominatori per `bio` e `robot`.
-- [ ] Impostare le tabelle per telecamera e per gruppo.
+- [x] Definire le [fasce di dimensione](../configs/p12_size_bands.json) sui poligoni di Bistrina e i denominatori per `bio` e `robot`.
+- [x] Impostare e verificare le tabelle su A RAW a Slano [per telecamera e gruppo](evidenze/emilio/giorno-06-slano-A-domini.csv) e [per dimensione](evidenze/emilio/giorno-06-slano-A-dimensioni.csv).
 
 **Daniel**
 
@@ -266,7 +268,9 @@ Evidenze salvate o note:
 
 - [ ] Ricetta di correzione documentata e codice di valutazione pronto per B.
 
-Evidenze salvate o note: _da compilare_.
+Valutatore pronto per le predizioni di B. Con A riproduce i conteggi del giorno 5 e
+gestisce i denominatori nulli. La verifica congiunta attende la ricetta documentata
+di Daniel e i controlli sulla correzione. [Regole e ricalcolo](evidenze/emilio/giorno-06-fasce-e-domini.md).
 
 ### Giorno 7
 
