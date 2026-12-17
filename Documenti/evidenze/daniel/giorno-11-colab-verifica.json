@@ -1,0 +1,1965 @@
+{
+  "status": "PASSED",
+  "archive": "outputs/colab/slano50-20261217T100318Z-e4aaf497.zip",
+  "archive_sha256": "8530ee66187d9e7edebe3fa2cd9602c435727960fc5dc5129dbef0c6083ae176",
+  "archive_bytes": 138225114,
+  "receipt_files_verified": 849,
+  "session": {
+    "status": "PASSED",
+    "timestamp_utc": "2026-12-17T10:10:36.135226+00:00",
+    "run_id": "slano50-20261217T100318Z-e4aaf497",
+    "device": "cpu",
+    "gpu_name": null,
+    "comparison_mode": "numerical",
+    "images": 50,
+    "comparisons": 250,
+    "optimizer_updates": 0,
+    "colab_execution_verified": true,
+    "persistence_kind": "google_drive"
+  },
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "numpy": "2.4.6",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "4.13.0.92"
+  },
+  "delivery_commit": "06e80f7f5d01208db4317401cb545c5baa7bad0e",
+  "seconds_per_model": {
+    "A_RAW": 8.151851661000023,
+    "B_ENHANCED": 33.814626997000005,
+    "C_SHARED": 36.417858171000034
+  },
+  "independent_comparisons": 250,
+  "comparisons": [
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00057",
+      "max_abs_probability_difference": 1.6093254089355469e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00101",
+      "max_abs_probability_difference": 8.344650268554688e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00113",
+      "max_abs_probability_difference": 2.5033950805664062e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00179",
+      "max_abs_probability_difference": 9.5367431640625e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00235",
+      "max_abs_probability_difference": 7.152557373046875e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00301",
+      "max_abs_probability_difference": 1.3709068298339844e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00335",
+      "max_abs_probability_difference": 1.0728836059570312e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00368",
+      "max_abs_probability_difference": 5.364418029785156e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00379",
+      "max_abs_probability_difference": 8.940696716308594e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00446",
+      "max_abs_probability_difference": 1.7285346984863281e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00512",
+      "max_abs_probability_difference": 8.940696716308594e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00645",
+      "max_abs_probability_difference": 2.9802322387695312e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00701",
+      "max_abs_probability_difference": 7.152557373046875e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00756",
+      "max_abs_probability_difference": 1.5497207641601562e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00823",
+      "max_abs_probability_difference": 1.0132789611816406e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00867",
+      "max_abs_probability_difference": 1.3113021850585938e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00912",
+      "max_abs_probability_difference": 1.1324882507324219e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00945",
+      "max_abs_probability_difference": 5.364418029785156e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_00967",
+      "max_abs_probability_difference": 1.9073486328125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_01044",
+      "max_abs_probability_difference": 2.980232238769531e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_01144",
+      "max_abs_probability_difference": 2.4437904357910156e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_01221",
+      "max_abs_probability_difference": 1.4901161193847656e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_01276",
+      "max_abs_probability_difference": 3.5762786865234375e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_01320",
+      "max_abs_probability_difference": 7.748603820800781e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_01331",
+      "max_abs_probability_difference": 2.384185791015625e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_01419",
+      "max_abs_probability_difference": 2.6226043701171875e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_01430",
+      "max_abs_probability_difference": 7.092952728271484e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_01442",
+      "max_abs_probability_difference": 3.039836883544922e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03896",
+      "max_abs_probability_difference": 5.364418029785156e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03900",
+      "max_abs_probability_difference": 1.1920928955078125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03903",
+      "max_abs_probability_difference": 3.5762786865234375e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03916",
+      "max_abs_probability_difference": 9.5367431640625e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03921",
+      "max_abs_probability_difference": 1.0967254638671875e-05,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03924",
+      "max_abs_probability_difference": 1.5497207641601562e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03926",
+      "max_abs_probability_difference": 7.152557373046875e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03929",
+      "max_abs_probability_difference": 8.344650268554688e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03948",
+      "max_abs_probability_difference": 7.748603820800781e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03953",
+      "max_abs_probability_difference": 1.8477439880371094e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03958",
+      "max_abs_probability_difference": 1.7285346984863281e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03961",
+      "max_abs_probability_difference": 2.4437904357910156e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03964",
+      "max_abs_probability_difference": 1.3113021850585938e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_03969",
+      "max_abs_probability_difference": 8.702278137207031e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_04249",
+      "max_abs_probability_difference": 3.6954879760742188e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_04338",
+      "max_abs_probability_difference": 1.3709068298339844e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_04371",
+      "max_abs_probability_difference": 2.9802322387695312e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_04393",
+      "max_abs_probability_difference": 4.0531158447265625e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_04482",
+      "max_abs_probability_difference": 7.748603820800781e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_04493",
+      "max_abs_probability_difference": 1.2516975402832031e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_04582",
+      "max_abs_probability_difference": 1.3709068298339844e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_04626",
+      "max_abs_probability_difference": 3.0994415283203125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00057",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00101",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00113",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00179",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00235",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00301",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00335",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00368",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00379",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00446",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00512",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00645",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00701",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00756",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00823",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00867",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00912",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00945",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_00967",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_01044",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_01144",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_01221",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_01276",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_01320",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_01331",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_01419",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_01430",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_01442",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03896",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03900",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03903",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03916",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03921",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03924",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03926",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03929",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03948",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03953",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03958",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03961",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03964",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_03969",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_04249",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_04338",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_04371",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_04393",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_04482",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_04493",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_04582",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "B_ENHANCED",
+      "sample_id": "seaclear_04626",
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00057",
+      "max_abs_probability_difference": 2.7418136596679688e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00101",
+      "max_abs_probability_difference": 1.6689300537109375e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00113",
+      "max_abs_probability_difference": 1.3709068298339844e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00179",
+      "max_abs_probability_difference": 1.6689300537109375e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00235",
+      "max_abs_probability_difference": 1.6093254089355469e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00301",
+      "max_abs_probability_difference": 8.344650268554688e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00335",
+      "max_abs_probability_difference": 1.6689300537109375e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00368",
+      "max_abs_probability_difference": 1.7285346984863281e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00379",
+      "max_abs_probability_difference": 1.6689300537109375e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00446",
+      "max_abs_probability_difference": 1.0132789611816406e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00512",
+      "max_abs_probability_difference": 1.0728836059570312e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00645",
+      "max_abs_probability_difference": 6.496906280517578e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00701",
+      "max_abs_probability_difference": 3.516674041748047e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00756",
+      "max_abs_probability_difference": 9.5367431640625e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00823",
+      "max_abs_probability_difference": 1.0132789611816406e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00867",
+      "max_abs_probability_difference": 3.516674041748047e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00912",
+      "max_abs_probability_difference": 1.2516975402832031e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00945",
+      "max_abs_probability_difference": 4.589557647705078e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_00967",
+      "max_abs_probability_difference": 2.086162567138672e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_01044",
+      "max_abs_probability_difference": 1.0728836059570312e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_01144",
+      "max_abs_probability_difference": 2.2649765014648438e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_01221",
+      "max_abs_probability_difference": 2.4437904357910156e-06,
+      "changed_pixels": 1,
+      "changed_valid_pixels": 0,
+      "changed_coordinates_yx": [
+        [
+          353,
+          1474
+        ]
+      ]
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_01276",
+      "max_abs_probability_difference": 7.748603820800781e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_01320",
+      "max_abs_probability_difference": 1.2516975402832031e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_01331",
+      "max_abs_probability_difference": 8.344650268554688e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_01419",
+      "max_abs_probability_difference": 1.7285346984863281e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_01430",
+      "max_abs_probability_difference": 2.86102294921875e-06,
+      "changed_pixels": 1,
+      "changed_valid_pixels": 0,
+      "changed_coordinates_yx": [
+        [
+          1013,
+          1421
+        ]
+      ]
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_01442",
+      "max_abs_probability_difference": 9.5367431640625e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03896",
+      "max_abs_probability_difference": 1.1920928955078125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03900",
+      "max_abs_probability_difference": 2.2649765014648438e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03903",
+      "max_abs_probability_difference": 1.1324882507324219e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03916",
+      "max_abs_probability_difference": 1.8477439880371094e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03921",
+      "max_abs_probability_difference": 5.841255187988281e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03924",
+      "max_abs_probability_difference": 2.1457672119140625e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03926",
+      "max_abs_probability_difference": 2.205371856689453e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03929",
+      "max_abs_probability_difference": 2.086162567138672e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03948",
+      "max_abs_probability_difference": 2.205371856689453e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03953",
+      "max_abs_probability_difference": 1.7881393432617188e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03958",
+      "max_abs_probability_difference": 1.9073486328125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03961",
+      "max_abs_probability_difference": 1.9669532775878906e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03964",
+      "max_abs_probability_difference": 1.8477439880371094e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03969",
+      "max_abs_probability_difference": 4.827976226806641e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_04249",
+      "max_abs_probability_difference": 3.159046173095703e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_04338",
+      "max_abs_probability_difference": 1.3709068298339844e-06,
+      "changed_pixels": 2,
+      "changed_valid_pixels": 0,
+      "changed_coordinates_yx": [
+        [
+          1005,
+          1209
+        ],
+        [
+          1070,
+          171
+        ]
+      ]
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_04371",
+      "max_abs_probability_difference": 5.0067901611328125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_04393",
+      "max_abs_probability_difference": 5.0067901611328125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_04482",
+      "max_abs_probability_difference": 1.9073486328125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_04493",
+      "max_abs_probability_difference": 1.6093254089355469e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_04582",
+      "max_abs_probability_difference": 1.8477439880371094e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_04626",
+      "max_abs_probability_difference": 2.205371856689453e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00057",
+      "max_abs_probability_difference": 1.9669532775878906e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00101",
+      "max_abs_probability_difference": 3.2186508178710938e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00113",
+      "max_abs_probability_difference": 1.6093254089355469e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00179",
+      "max_abs_probability_difference": 1.3113021850585938e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00235",
+      "max_abs_probability_difference": 2.384185791015625e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00301",
+      "max_abs_probability_difference": 3.0994415283203125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00335",
+      "max_abs_probability_difference": 2.0265579223632812e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00368",
+      "max_abs_probability_difference": 1.2516975402832031e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00379",
+      "max_abs_probability_difference": 1.1920928955078125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00446",
+      "max_abs_probability_difference": 1.4901161193847656e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00512",
+      "max_abs_probability_difference": 1.1920928955078125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00645",
+      "max_abs_probability_difference": 2.682209014892578e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00701",
+      "max_abs_probability_difference": 1.3113021850585938e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00756",
+      "max_abs_probability_difference": 3.159046173095703e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00823",
+      "max_abs_probability_difference": 2.86102294921875e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00867",
+      "max_abs_probability_difference": 1.1324882507324219e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00912",
+      "max_abs_probability_difference": 2.205371856689453e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00945",
+      "max_abs_probability_difference": 3.635883331298828e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_00967",
+      "max_abs_probability_difference": 2.3245811462402344e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_01044",
+      "max_abs_probability_difference": 1.1920928955078125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_01144",
+      "max_abs_probability_difference": 8.940696716308594e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_01221",
+      "max_abs_probability_difference": 3.159046173095703e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_01276",
+      "max_abs_probability_difference": 2.6226043701171875e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_01320",
+      "max_abs_probability_difference": 2.6226043701171875e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_01331",
+      "max_abs_probability_difference": 4.887580871582031e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_01419",
+      "max_abs_probability_difference": 7.748603820800781e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_01430",
+      "max_abs_probability_difference": 1.430511474609375e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_01442",
+      "max_abs_probability_difference": 1.1920928955078125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03896",
+      "max_abs_probability_difference": 2.0265579223632812e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03900",
+      "max_abs_probability_difference": 1.9669532775878906e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03903",
+      "max_abs_probability_difference": 2.086162567138672e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03916",
+      "max_abs_probability_difference": 1.2516975402832031e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03921",
+      "max_abs_probability_difference": 3.159046173095703e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03924",
+      "max_abs_probability_difference": 2.2649765014648438e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03926",
+      "max_abs_probability_difference": 2.0265579223632812e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03929",
+      "max_abs_probability_difference": 2.384185791015625e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03948",
+      "max_abs_probability_difference": 2.086162567138672e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03953",
+      "max_abs_probability_difference": 1.430511474609375e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03958",
+      "max_abs_probability_difference": 1.6093254089355469e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03961",
+      "max_abs_probability_difference": 2.562999725341797e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03964",
+      "max_abs_probability_difference": 1.6093254089355469e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_03969",
+      "max_abs_probability_difference": 2.3245811462402344e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_04249",
+      "max_abs_probability_difference": 1.6093254089355469e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_04338",
+      "max_abs_probability_difference": 1.2516975402832031e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_04371",
+      "max_abs_probability_difference": 1.8477439880371094e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_04393",
+      "max_abs_probability_difference": 2.0265579223632812e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_04482",
+      "max_abs_probability_difference": 1.6093254089355469e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_04493",
+      "max_abs_probability_difference": 4.5299530029296875e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_04582",
+      "max_abs_probability_difference": 1.5497207641601562e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_ENHANCED",
+      "sample_id": "seaclear_04626",
+      "max_abs_probability_difference": 8.940696716308594e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00057",
+      "max_abs_probability_difference": 1.4603137969970703e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00101",
+      "max_abs_probability_difference": 1.0728836059570312e-06,
+      "changed_pixels": 1,
+      "changed_valid_pixels": 0,
+      "changed_coordinates_yx": [
+        [
+          701,
+          364
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00113",
+      "max_abs_probability_difference": 7.748603820800781e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00179",
+      "max_abs_probability_difference": 9.5367431640625e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00235",
+      "max_abs_probability_difference": 1.4901161193847656e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00301",
+      "max_abs_probability_difference": 1.5497207641601562e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00335",
+      "max_abs_probability_difference": 9.5367431640625e-07,
+      "changed_pixels": 1,
+      "changed_valid_pixels": 1,
+      "changed_coordinates_yx": [
+        [
+          1054,
+          1620
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00368",
+      "max_abs_probability_difference": 1.2516975402832031e-06,
+      "changed_pixels": 1,
+      "changed_valid_pixels": 0,
+      "changed_coordinates_yx": [
+        [
+          897,
+          1595
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00379",
+      "max_abs_probability_difference": 6.556510925292969e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00446",
+      "max_abs_probability_difference": 8.344650268554688e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00512",
+      "max_abs_probability_difference": 7.748603820800781e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00645",
+      "max_abs_probability_difference": 3.3974647521972656e-06,
+      "changed_pixels": 1,
+      "changed_valid_pixels": 0,
+      "changed_coordinates_yx": [
+        [
+          816,
+          384
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00701",
+      "max_abs_probability_difference": 1.6689300537109375e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00756",
+      "max_abs_probability_difference": 1.5497207641601562e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00823",
+      "max_abs_probability_difference": 1.3113021850585938e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00867",
+      "max_abs_probability_difference": 1.8477439880371094e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00912",
+      "max_abs_probability_difference": 1.1920928955078125e-06,
+      "changed_pixels": 1,
+      "changed_valid_pixels": 0,
+      "changed_coordinates_yx": [
+        [
+          349,
+          1186
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00945",
+      "max_abs_probability_difference": 3.0994415283203125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_00967",
+      "max_abs_probability_difference": 1.9073486328125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_01044",
+      "max_abs_probability_difference": 8.940696716308594e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_01144",
+      "max_abs_probability_difference": 9.5367431640625e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_01221",
+      "max_abs_probability_difference": 1.1920928955078125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_01276",
+      "max_abs_probability_difference": 1.3113021850585938e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_01320",
+      "max_abs_probability_difference": 1.3113021850585938e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_01331",
+      "max_abs_probability_difference": 2.384185791015625e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_01419",
+      "max_abs_probability_difference": 9.5367431640625e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_01430",
+      "max_abs_probability_difference": 1.5497207641601562e-06,
+      "changed_pixels": 1,
+      "changed_valid_pixels": 0,
+      "changed_coordinates_yx": [
+        [
+          372,
+          1398
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_01442",
+      "max_abs_probability_difference": 7.152557373046875e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03896",
+      "max_abs_probability_difference": 1.0132789611816406e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03900",
+      "max_abs_probability_difference": 1.4901161193847656e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03903",
+      "max_abs_probability_difference": 1.0728836059570312e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03916",
+      "max_abs_probability_difference": 1.0728836059570312e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03921",
+      "max_abs_probability_difference": 3.337860107421875e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03924",
+      "max_abs_probability_difference": 1.3709068298339844e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03926",
+      "max_abs_probability_difference": 1.1324882507324219e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03929",
+      "max_abs_probability_difference": 1.2516975402832031e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03948",
+      "max_abs_probability_difference": 1.1324882507324219e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03953",
+      "max_abs_probability_difference": 1.2516975402832031e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03958",
+      "max_abs_probability_difference": 1.5497207641601562e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03961",
+      "max_abs_probability_difference": 1.430511474609375e-06,
+      "changed_pixels": 1,
+      "changed_valid_pixels": 0,
+      "changed_coordinates_yx": [
+        [
+          962,
+          1874
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03964",
+      "max_abs_probability_difference": 1.0728836059570312e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03969",
+      "max_abs_probability_difference": 1.430511474609375e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_04249",
+      "max_abs_probability_difference": 1.7285346984863281e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_04338",
+      "max_abs_probability_difference": 9.5367431640625e-07,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_04371",
+      "max_abs_probability_difference": 2.6226043701171875e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_04393",
+      "max_abs_probability_difference": 2.8014183044433594e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_04482",
+      "max_abs_probability_difference": 1.6689300537109375e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_04493",
+      "max_abs_probability_difference": 2.9802322387695312e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_04582",
+      "max_abs_probability_difference": 1.430511474609375e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_04626",
+      "max_abs_probability_difference": 1.1920928955078125e-06,
+      "changed_pixels": 0,
+      "changed_valid_pixels": 0
+    }
+  ],
+  "max_abs_probability_difference": 1.0967254638671875e-05,
+  "changed_pixels": 11,
+  "changed_valid_pixels": 1,
+  "metric_effects": {
+    "A_RAW": {
+      "count_deltas_vs_official": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "bio_fp": 0,
+        "robot_fp": 0
+      },
+      "colab_scores": {
+        "tp": 8415074,
+        "fp": 512023,
+        "fn": 34822,
+        "tn": 47834,
+        "valid_pixels": 9009753,
+        "iou": 0.9389812605983161,
+        "dice": 0.9685305161830934,
+        "precision": 0.942643952451732,
+        "recall": 0.995879002534469
+      }
+    },
+    "B_ENHANCED": {
+      "count_deltas_vs_official": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "bio_fp": 0,
+        "robot_fp": 0
+      },
+      "colab_scores": {
+        "tp": 8449896,
+        "fp": 559857,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 9009753,
+        "iou": 0.937861004624655,
+        "dice": 0.9679342351040391,
+        "precision": 0.937861004624655,
+        "recall": 1.0
+      }
+    },
+    "C_RAW": {
+      "count_deltas_vs_official": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "bio_fp": 0,
+        "robot_fp": 0
+      },
+      "colab_scores": {
+        "tp": 8357197,
+        "fp": 431888,
+        "fn": 92699,
+        "tn": 127969,
+        "valid_pixels": 9009753,
+        "iou": 0.9409367532468702,
+        "dice": 0.9695697210873427,
+        "precision": 0.9508608689072867,
+        "recall": 0.9890295691213241
+      }
+    },
+    "C_ENHANCED": {
+      "count_deltas_vs_official": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "bio_fp": 0,
+        "robot_fp": 0
+      },
+      "colab_scores": {
+        "tp": 8444176,
+        "fp": 544226,
+        "fn": 5720,
+        "tn": 15631,
+        "valid_pixels": 9009753,
+        "iou": 0.9388549543802052,
+        "dice": 0.9684633213631284,
+        "precision": 0.939452418794798,
+        "recall": 0.9993230685916135
+      }
+    },
+    "C_MEAN": {
+      "count_deltas_vs_official": {
+        "tp": 0,
+        "fp": -1,
+        "fn": 0,
+        "tn": 1,
+        "bio_fp": -1,
+        "robot_fp": 0
+      },
+      "colab_scores": {
+        "tp": 8378874,
+        "fp": 464632,
+        "fn": 71022,
+        "tn": 95225,
+        "valid_pixels": 9009753,
+        "iou": 0.9399122421288036,
+        "dice": 0.9690255277706492,
+        "precision": 0.9474606564410089,
+        "recall": 0.9915949261387359
+      }
+    }
+  },
+  "c_mean_exact": true,
+  "official_results_overwritten": false,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "lokrum_images_used": 0
+}

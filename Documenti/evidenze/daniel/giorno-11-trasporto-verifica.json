@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-17T09:59:44.348497+00:00",
+  "base_archive": "outputs/colab/avvio-slano50-ABC.zip",
+  "base_archive_sha256": "9f40d41aa30e480233b168627295fe5f02e4baa4a8eba7afdffc1a7b6f4a5490",
+  "delivery_archive": "outputs/consegna-emilio-day11-slano.zip",
+  "delivery_archive_sha256": "c1f586214c1b7224bbb16b6f6d094526fbc6fb15390d88bfa0da0cd1d8b60a39",
+  "complete_session_files_verified": 848,
+  "files_from_base": 331,
+  "files_from_delivery": 517,
+  "files_omitted_from_original_session": 0,
+  "optimizer_updates": 0,
+  "lokrum_images_used": 0
+}

@@ -54,6 +54,12 @@ scripts/
   check_inference_notebook.py   # due kernel reali e controlli degli ingressi
   package_inference.py          # pacchetto di avvio locale e Colab verificato
   verify_freeze.py              # impronte e scelte approvate, senza autorizzare il test
+  prepare_slano.py              # 50 RGB e registrazione del commit del blocco
+  check_slano_notebook.py       # replay completo in due kernel CPU con ripresa
+  evaluate_slano_replay.py      # metriche e domini con le funzioni di Emilio
+  package_slano.py              # risultati completi senza duplicare gli ingressi
+  verify_colab_slano.py         # confronto indipendente e impatto dei pixel diversi
+  colab_archive_parts.py        # ZIP Colab suddivisi con ricomposizione e SHA
   check_enhancement.py          # audit RGB, clipping, geometria e batch senza training
   package_enhancement.py        # ricetta e tavole verificate da condividere con Emilio
 configs/                        # profilo, mapping, configurazioni delle corse
@@ -75,6 +81,7 @@ notebooks/
   seaclear_colab.ipynb           # ambiente e prova sintetica del giorno 1
   seaclear_pilota_colab.ipynb    # profilo reale GPU e salvataggio verificato su Drive
   seaclear_inferenza.ipynb      # inferenza autonoma A/B/C, Drive e ripresa verificati
+  seaclear_slano.ipynb          # replay scientifico CPU sui 50 Slano, locale e Colab
 data/                           # derivati locali, separati dagli originali
 outputs/                        # checkpoint, predizioni, metriche, log e figure
 app/                            # eventuale dimostratore
@@ -169,3 +176,8 @@ sia gli archivi delle sessioni scaricate, con i rispettivi file `.sha256`.
 La cartella è condivisa tramite Git secondo le esclusioni del repository.
 Le evidenze testuali restano in `Documenti/evidenze/` per responsabile;
 i notebook sorgente restano in `notebooks/`.
+
+Gli ZIP completi con prefisso `slano50-` restano originali locali; per Git
+si condividono nella stessa cartella parti `.partNNN`, manifest `.parts.json`
+e SHA originale. La ricomposizione conserva tutti i byte e verifica le
+impronte. Non cambia il formato di manifest, predizioni o metriche.

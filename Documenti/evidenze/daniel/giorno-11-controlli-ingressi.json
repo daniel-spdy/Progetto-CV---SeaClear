@@ -1,0 +1,11 @@
+{
+  "status": "PASSED",
+  "checks": {
+    "profilo_cuda_rifiutato": true,
+    "solo_quattro_rifiutato": true,
+    "id_duplicato_rifiutato": true,
+    "protocollo_alterato_rifiutato": true
+  },
+  "optimizer_updates": 0,
+  "lokrum_images_used": 0
+}

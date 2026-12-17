@@ -1,0 +1,68 @@
+{
+  "status": "PASSED",
+  "images": 50,
+  "size_bands_reproduced_on_Bistrina": true,
+  "manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "lokrum_images_used": 0,
+  "five_pixel_and_per_image_metrics_match_original": true,
+  "ten_domain_size_tables_match_emilio_hashes": true,
+  "global_by_method": {
+    "A_RAW": {
+      "tp": 8415074,
+      "fp": 512023,
+      "fn": 34822,
+      "tn": 47834,
+      "valid_pixels": 9009753,
+      "iou": 0.9389812605983161,
+      "dice": 0.9685305161830934,
+      "precision": 0.942643952451732,
+      "recall": 0.995879002534469
+    },
+    "B_ENHANCED": {
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    "C_RAW": {
+      "tp": 8357197,
+      "fp": 431888,
+      "fn": 92699,
+      "tn": 127969,
+      "valid_pixels": 9009753,
+      "iou": 0.9409367532468702,
+      "dice": 0.9695697210873427,
+      "precision": 0.9508608689072867,
+      "recall": 0.9890295691213241
+    },
+    "C_ENHANCED": {
+      "tp": 8444176,
+      "fp": 544226,
+      "fn": 5720,
+      "tn": 15631,
+      "valid_pixels": 9009753,
+      "iou": 0.9388549543802052,
+      "dice": 0.9684633213631284,
+      "precision": 0.939452418794798,
+      "recall": 0.9993230685916135
+    },
+    "C_MEAN": {
+      "tp": 8378874,
+      "fp": 464633,
+      "fn": 71022,
+      "tn": 95224,
+      "valid_pixels": 9009753,
+      "iou": 0.9399121366928079,
+      "dice": 0.9690254717362453,
+      "precision": 0.9474605493047046,
+      "recall": 0.9915949261387359
+    }
+  }
+}

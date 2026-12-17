@@ -1,0 +1,26 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-17T09:54:28.472990+00:00",
+  "real_jupyter_kernels": 2,
+  "all_cells_executed_twice": true,
+  "fresh_kernel_restore_verified": true,
+  "images": 50,
+  "methods": [
+    "A_RAW",
+    "B_ENHANCED",
+    "C_RAW",
+    "C_ENHANCED",
+    "C_MEAN"
+  ],
+  "identical_probability_maps_per_execution": 250,
+  "identical_masks_per_execution": 250,
+  "sessions": [
+    "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-11-slano-notebook\\persistent\\slano50-20261217T095204Z-5f8c1d49",
+    "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-11-slano-notebook\\persistent\\slano50-20261217T095327Z-1ba69625"
+  ],
+  "workspace": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-11-slano-notebook\\workspace",
+  "colab_execution_verified": false,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "lokrum_images_used": 0
+}

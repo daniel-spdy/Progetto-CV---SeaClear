@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("outputs/colab/avvio-inferenza-ABC.zip"))
     parser.add_argument("--verification", type=Path, required=True)
+    parser.add_argument("--evidence", type=Path, default=Path("Documenti/evidenze/daniel/giorno-10-inferenza-consegna.json"))
     args = parser.parse_args()
     workspace, output = ROOT / args.workspace, ROOT / args.output
     verification = json.loads((ROOT / args.verification).read_text())
@@ -51,7 +52,8 @@ def main():
               "archive_sha256": digest, "archive_bytes": output.stat().st_size, "receipt_files_verified": len(receipt),
               "local_kernels_verified": 2, "colab_execution_verified": False, "cuda_execution_verified": False,
               "network_training_budget_consumed": 0}
-    (ROOT / "Documenti/evidenze/daniel/giorno-10-inferenza-consegna.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    result["images"] = verification.get("images", 4)
+    (ROOT / args.evidence).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
 

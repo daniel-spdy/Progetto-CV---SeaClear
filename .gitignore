@@ -70,3 +70,10 @@ __pycache__/
 # Blocco approvato e verifica incrociata Q3 di Daniel
 !/outputs/consegna-emilio-day10-congelamento.zip
 !/outputs/consegna-emilio-day10-congelamento.zip.sha256
+
+# Replay completo sui 50 Slano e metriche per Emilio
+!/outputs/consegna-emilio-day11-slano.zip
+!/outputs/consegna-emilio-day11-slano.zip.sha256
+
+# Sessioni Colab complete: originali locali; parti e SHA condivisi nella stessa cartella
+/outputs/colab/slano50-*.zip

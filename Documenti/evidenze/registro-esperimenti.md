@@ -1294,3 +1294,51 @@ identica alla consegna originale con 580 hash interni verificati, e il
 duplicato locale del rapporto di blocco già salvato nelle evidenze.
 Conservati archivi originali, checkpoint, ricalcolo Q3 e consegna per Emilio.
 Per ripetere Q3, estrarre nuovamente lo ZIP C come indicato nella guida.
+
+## Giorno 11 di Daniel: replica completa e isolata su Slano
+
+Commit delle scelte registrato separatamente: `06e80f7f5d01208db4317401cb545c5baa7bad0e`,
+protocollo immutato. Due kernel CPU nuovi hanno eseguito il nuovo notebook
+sui cinquanta RGB, riproducendo 250 NPY e 250 PNG identici per esecuzione.
+Tempi delle singole inferenze 24,247322 e 24,033454 s. Ricalcolate le cinque
+metriche globali e per immagine con le funzioni di Emilio: coincidono con
+le consegne. Anche le dieci tabelle domini/dimensioni coincidono con gli hash
+di Emilio; fasce ricontrollate sui soli Bistrina.
+[Rapporto e comandi](daniel/giorno-11-replay-slano.md).
+[Prova dei due archivi complementari](daniel/giorno-11-trasporto-verifica.json):
+tutti gli 848 file della sessione possono essere ricostruiti, senza omissioni.
+Avvio in `outputs/colab/avvio-slano50-ABC.zip`, risultati e metriche in
+`outputs/consegna-emilio-day11-slano.zip`, entrambi con SHA e ricevuta.
+Nuova esecuzione Colab e controllo incrociato di Emilio ancora da registrare.
+Nessun addestramento: totale 5/6, Lokrum chiuso.
+
+## Giorno 11: prova completa Colab ricevuta e verificata
+
+Sessione `slano50-20261217T100318Z-e4aaf497`, 2026-12-17 ore 10:10:36 UTC,
+CPU Colab. Versioni torch 2.14.1+cpu, torchvision 0.29.1+cpu, NumPy 2.4.6,
+Pillow 13.0.0, OpenCV headless 4.13.0.92. Tempi A/B/C:
+8,151852 / 33,814627 / 36,417858 secondi.
+Archivio 138.225.114 byte, SHA-256
+`8530ee66187d9e7edebe3fa2cd9602c435727960fc5dc5129dbef0c6083ae176`,
+CRC e 849 hash verificati. Ricalcolati 250 confronti, media C esatta.
+Massimo scarto 1,0967254638671875e-5 entro 1e-4; 11 pixel diversi,
+di cui 10 ignorati e un bio valido in C-MEAN/seaclear_00335. FP -1, TN +1
+solo per C-MEAN; IoU Colab 0,9399122421288036, locale 0,9399121366928079.
+Nessun riferimento scientifico sovrascritto.
+[Esito completo](daniel/giorno-11-colab-esito.md),
+[verifica indipendente](daniel/giorno-11-colab-verifica.json).
+Per la condivisione integrale Git: due parti da 80.000.000 e 58.225.114 byte
+in outputs/colab/, manifest delle parti e SHA; ricomposizione verificata
+con gli stessi byte originali e rifiuto di una parte alterata. ZIP intero
+conservato localmente e su Drive, escluso da Git. Nessun addestramento,
+budget 5/6. Restano controllo incrociato di Emilio e registro di accesso
+al test; Lokrum resta chiuso. Corretto soltanto il messaggio finale ereditato
+nel sorgente del notebook, senza modificare calcolo o archivi delle esecuzioni.
+
+Controllo prima del commit del giorno 11: verificati nuovamente tutti gli
+archivi e le parti Colab. Rimossi due rapporti temporanei identici alle
+evidenze o al bundle: verifica Colab finale e copia del controllo del blocco.
+Conservati sessioni complete, checkpoint, metriche, pannelli e originali.
+La consegna dei risultati include ora anche le evidenze Colab verificate;
+il vecchio notebook di avvio resta lo snapshot effettivamente eseguito.
+Il notebook sorgente differisce soltanto nel messaggio finale sul congelamento.

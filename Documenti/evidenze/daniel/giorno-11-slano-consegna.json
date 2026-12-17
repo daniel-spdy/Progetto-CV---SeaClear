@@ -1,0 +1,20 @@
+{
+  "status": "PASSED",
+  "archive": "outputs/consegna-emilio-day11-slano.zip",
+  "archive_bytes": 67686913,
+  "archive_sha256": "c1f586214c1b7224bbb16b6f6d094526fbc6fb15390d88bfa0da0cd1d8b60a39",
+  "receipt_files_verified": 803,
+  "base_archive": {
+    "base_archive": "outputs/colab/avvio-slano50-ABC.zip",
+    "base_archive_sha256": "9f40d41aa30e480233b168627295fe5f02e4baa4a8eba7afdffc1a7b6f4a5490",
+    "overlay": "sessione/",
+    "receipt": "persistence.json",
+    "images": 50,
+    "description": "Estrarre l'avvio e sovrapporre sessione/ per ricostruire tutti i file originali. Verificare poi persistence.json.",
+    "optimizer_updates": 0,
+    "lokrum_images_used": 0
+  },
+  "scientific_device": "cpu",
+  "colab_execution_verified": true,
+  "scope": "local_CPU_results_with_separate_Colab_evidence"
+}

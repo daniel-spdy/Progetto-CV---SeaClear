@@ -555,3 +555,15 @@ con un `--output` nuovo dentro `outputs/` per controllare i file consegnati.
 Il requisito separato `requirements-analysis.txt` serve a ripetere il grafico
 di Emilio. Il controllo del blocco non autorizza Lokrum: restano commit
 registrato e inferenza/valutazione complete su Slano da una copia pulita.
+
+## Giorno 11: tutti i cinquanta Slano
+
+Usare `notebooks/seaclear_slano.ipynb` con
+`outputs/colab/avvio-slano50-ABC.zip` e SHA, mantenendo dispositivo CPU.
+Non usare il vecchio pacchetto da quattro RGB.
+[Guida completa, risultati e ripresa](daniel/giorno-11-replay-slano.md).
+Le prove locali in due kernel e tutte le metriche sono verificate;
+anche il replay completo CPU Colab è verificato:
+[esito e ricomposizione ZIP](daniel/giorno-11-colab-esito.md). La consegna
+`outputs/consegna-emilio-day11-slano.zip`, insieme all'avvio, contiene
+tutti gli 848 file della prima sessione e le metriche per Emilio.

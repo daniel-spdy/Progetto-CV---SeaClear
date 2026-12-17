@@ -27,7 +27,10 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def prepare(output):
+def prepare(output, sample_count=4, notebook_path="notebooks/seaclear_inferenza.ipynb"):
+    # Il giorno 11 riusa il contratto RGB su tutti i 50 Slano; il pilota resta invariato.
+    if sample_count not in (4, 50):
+        raise ValueError("Sono previsti quattro RGB di prova oppure tutti i cinquanta Slano.")
     output = Path(output).resolve()
     if output.exists() or not output.is_relative_to((ROOT / "outputs").resolve()):
         raise ValueError("Scegliere una cartella nuova dentro outputs/.")
@@ -44,9 +47,12 @@ def prepare(output):
         if sha256(manifest_bytes) != receipt["manifest.csv"]:
             raise ValueError("Manifest di sviluppo non verificato.")
         rows = list(csv.DictReader(io.StringIO(manifest_bytes.decode("utf-8-sig"))))
-        selected = [r for r in rows if r["site"] == "Slano" and r["split"] == "val"][:4]
-        if len(selected) != 4:
-            raise ValueError("Servono quattro RGB Slano verificati.")
+        validation = [r for r in rows if r["site"] == "Slano" and r["split"] == "val"]
+        if sample_count == 50 and len(validation) != 50:
+            raise ValueError("Il pacchetto non contiene esattamente cinquanta Slano.")
+        selected = validation[:sample_count]
+        if len(selected) != sample_count:
+            raise ValueError("Numero di RGB Slano diverso dalla prova richiesta.")
         for row in selected:
             raw = archive.read(row["path"])
             if sha256(raw) != receipt[row["path"]]:
@@ -96,6 +102,8 @@ def prepare(output):
     source_files = ["src/seaclear/" + n for n in ("__init__.py", "model.py", "data.py", "enhancement.py", "evaluate.py", "predict.py", "shared_views.py", "inference.py")]
     source_files += ["scripts/" + n for n in ("run_inference.py", "compare_inference.py", "inference_session.py")]
     source_files += ["configs/inference_development.json", "requirements-colab.txt", "requirements-enhancement.txt", "requirements-notebook.txt", "requirements-cpu.txt", "requirements-data.txt", "notebooks/seaclear_inferenza.ipynb"]
+    if notebook_path != "notebooks/seaclear_inferenza.ipynb":
+        source_files.append(notebook_path)
     for name in source_files:
         dest = output / "code" / name
         dest.parent.mkdir(parents=True, exist_ok=True)

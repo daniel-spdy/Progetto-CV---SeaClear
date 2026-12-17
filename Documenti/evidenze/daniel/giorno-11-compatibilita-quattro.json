@@ -1,0 +1,7 @@
+{
+  "status": "PASSED",
+  "default_sample_count": 4,
+  "inputs_and_prediction_references_match_day10": true,
+  "three_checkpoints_and_preprocessing_unchanged": true,
+  "optimizer_updates": 0
+}

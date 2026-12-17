@@ -418,7 +418,7 @@ Daniel ha approvato i metodi e il perimetro Q3. [Revisione e blocco](evidenze/da
 
 ### Giorno 11
 
-Nota anticipazione tecnica: inferenza e ripresa Colab verificate su quattro RGB Slano, cinque uscite. [Evidenza](evidenze/daniel/giorno-10-inferenza-colab-ripresa-verifica.json). La voce sulla ripetizione di Slano resta aperta per la verifica completa prevista dalla giornata; Lokrum resta chiuso.
+La precedente anticipazione su quattro RGB è documentata nel giorno 10. Il replay completo sui cinquanta Slano è ora verificato localmente e in Colab, come indicato sotto. Lokrum resta chiuso.
 
 **Emilio**
 
@@ -427,14 +427,14 @@ Nota anticipazione tecnica: inferenza e ripresa Colab verificate su quattro RGB 
 
 **Daniel**
 
-- [ ] Ripetere l'inferenza su Slano dal notebook e dai pesi.
+- [x] Ripetere l'inferenza sui 50 Slano dal notebook e dai pesi: due kernel CPU nuovi, 250 NPY e PNG identici per esecuzione, ripresa e metriche verificate. Esecuzione CPU Colab completa verificata: 250 confronti numerici entro tolleranza, 11 pixel diversi di cui uno valido; riferimento locale invariato.
 - [ ] Dopo il controllo incrociato, produrre le predizioni finali di Lokrum con le configurazioni congelate.
 
 **Verifica congiunta della giornata**
 
 - [ ] Prova di ripartenza, maschere di test e accesso sperimentale a Lokrum registrato.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze: [replay completo e istruzioni](evidenze/daniel/giorno-11-replay-slano.md), [due kernel e ripresa](evidenze/daniel/giorno-11-notebook-verifica.json), [metriche e domini](evidenze/daniel/giorno-11-metriche-verifica.json), [ricostruzione della consegna](evidenze/daniel/giorno-11-trasporto-verifica.json). Commit congelato registrato: `06e80f7`. [Esito completo CPU Colab verificato](evidenze/daniel/giorno-11-colab-esito.md). Restano il controllo incrociato di Emilio e la campagna Lokrum; zero nuovi addestramenti, budget 5/6.
 
 ### Giorno 12
 

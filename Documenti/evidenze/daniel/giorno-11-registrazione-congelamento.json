@@ -1,0 +1,8 @@
+{
+  "status": "REGISTERED",
+  "delivery_commit": "06e80f7f5d01208db4317401cb545c5baa7bad0e",
+  "protocol_path": "configs/final_protocol.json",
+  "protocol_sha256_LF": "e1fd846743f664662ae5c3cd06a1bb2634d691fda7230fff0ae21c97959e4830",
+  "description": "Registra il commit effettivo del blocco senza alterare la configurazione approvata. Non autorizza Lokrum.",
+  "test_access_authorized": false
+}
