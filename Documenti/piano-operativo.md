@@ -442,8 +442,8 @@ Inferenza scientifica di Daniel completata nella stessa campagna CPU: [consegna,
 **Emilio**
 
 - [x] Preparare e collaudare su Slano il valutatore e la galleria per Lokrum.
-- [ ] Eseguire valutazione complessiva e disaggregata.
-- [ ] Selezionare successi e fallimenti rappresentativi.
+- [x] Eseguire la valutazione sui 100 frame di Lokrum, con risultati globali, per telecamera, per dimensione e analisi Q3.
+- [x] Selezionare e verificare visivamente sei casi rappresentativi, inclusi falsi positivi su organismi e robot.
 
 **Daniel**
 
@@ -453,9 +453,9 @@ Inferenza scientifica di Daniel completata nella stessa campagna CPU: [consegna,
 
 **Verifica congiunta della giornata**
 
-- [ ] Metriche finali, denominatori, latenza e figure di errore.
+- [x] Metriche finali e denominatori ricontati, tempi CPU di Daniel confrontati con l'export ufficiale e figure di errore verificate.
 
-Evidenze: [preparazione e comandi di Emilio](evidenze/emilio/giorno-12-preparazione.md) e [rapporto del collaudo su Slano](evidenze/emilio/giorno-12-collaudo-slano.json). Le cinque uscite Lokrum di Daniel sono ora pronte nella [consegna finale](evidenze/daniel/giorno-11-inferenza-lokrum.md), con [integrità e tempi](evidenze/daniel/giorno-12-lokrum-integrita-e-tempi.json). La valutazione finale e la revisione dei casi restano a Emilio. Il protocollo congelato esclude gli stress test.
+Evidenze del giorno: [risultati finali e riproduzione](evidenze/emilio/giorno-12-risultati-lokrum.md), [galleria Lokrum](evidenze/emilio/giorno-12-lokrum/galleria.jpg), [verifica di Emilio](evidenze/emilio/giorno-12-lokrum/verifica.json) e [integrità e tempi di Daniel](evidenze/daniel/giorno-12-lokrum-integrita-e-tempi.json). Budget complessivo 5/6.
 
 ### Giorno 13
 

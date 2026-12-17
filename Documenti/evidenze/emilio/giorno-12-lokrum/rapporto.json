@@ -1,0 +1,21 @@
+{
+  "status": "PASSED",
+  "split": "test",
+  "site": "Lokrum",
+  "images": 100,
+  "freeze_id": "p12-cpu-v1-final-v1",
+  "q3_evaluable": true,
+  "iou_B_minus_A_pp": 0.3738156047300545,
+  "gallery": {
+    "seaclear_04682": "B migliora rispetto ad A",
+    "seaclear_03460": "B peggiora rispetto ad A",
+    "seaclear_03396": "Rifiuti persi",
+    "seaclear_04906": "Rifiuti recuperati",
+    "seaclear_03560": "Falsi positivi bio",
+    "seaclear_03321": "Falsi positivi robot"
+  },
+  "optimizer_updates": 0,
+  "prediction_input_manifest_sha256": "e7a10403e5d4a689dc4293db54152bd4b8e33aa3012afe054fc57c2ec55008af",
+  "prediction_report_sha256": "48ad918a30025dbfbb04c3cf721eb8424f3e61395fdceac78d8a3bac5449687f",
+  "evaluation_script_sha256": "c9e209b3f7cc9625eb701b4d54a93c472ef10c7d8cf27b0fa03760b1173a3109"
+}

@@ -1418,3 +1418,17 @@ evidenze. Conservati export ufficiale, sessioni, ZIP originali, checkpoint
 e collaudo Slano. Aggiornata soltanto la confezione di consegna con istruzioni
 e collegamenti portabili e prove Colab; avvio usato in Colab e predizioni
 ufficiali conservano gli stessi byte. Metriche di test ancora a Emilio.
+
+## Giorno 12 di Emilio — valutazione ufficiale su Lokrum
+
+Il 2026-12-17, dalla consegna ufficiale di Daniel ricomposta e verificata,
+sono stati valutati 100 frame e 6.237.332 pixel validi. IoU A 0,578280 e
+B 0,582018, delta +0,3738 punti percentuali. B classifica tutti i pixel
+validi come rifiuto, con FP bio e robot al 100%. Completate tabelle globali,
+per telecamera, per fascia, Q3 e galleria con sei casi, inclusi bio e robot.
+I conteggi sono stati verificati direttamente dalle maschere e due esecuzioni
+hanno dato file identici. Nel replay CPU Colab gli 11 pixel cambiati sono
+tutti ignorati. Tempi ufficiali verificati sul rapporto di inferenza.
+Nessun nuovo addestramento, budget 5/6.
+[Risultati e riproduzione](emilio/giorno-12-risultati-lokrum.md) ·
+[Verifica](emilio/giorno-12-lokrum/verifica.json).

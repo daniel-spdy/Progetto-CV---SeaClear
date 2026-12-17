@@ -1,0 +1,55 @@
+{
+  "status": "PASSED",
+  "git_base": "94a34995538e7ef5e6074832aba9eab56d0abb8f",
+  "frozen_commit": "06e80f7f5d01208db4317401cb545c5baa7bad0e",
+  "campaign_id": "p12-cpu-v1-final-v1-lokrum",
+  "prediction_archive": {
+    "sha256": "7a0862f39a7c8dd03bb314f6b367fe129a854fd5b499271171f45ea53e274071",
+    "crc_passed": true,
+    "receipt_files_verified": 1042,
+    "report_sha256": "48ad918a30025dbfbb04c3cf721eb8424f3e61395fdceac78d8a3bac5449687f"
+  },
+  "evaluation_archive_sha256": "82315ba70c0e973a33f4fe6a01e9220cdc1e8a175eb797a8919aa782a1a60e92",
+  "frozen_scores": {
+    "split": "test",
+    "images": 100,
+    "probability_maps_checked": 500,
+    "png_masks_checked": 500
+  },
+  "independent_cross_check": {
+    "per_frame_rows": 600,
+    "aggregate_rows": 30,
+    "size_rows": 18,
+    "q3_fixed_operating_points": 3,
+    "q3_curve_rows": 400,
+    "gallery_cases_reviewed": 6,
+    "equal_to_all_debris_on_valid_pixels": "B_ENHANCED"
+  },
+  "cpu_seconds_verified_from_official_report": {
+    "A_RAW": 12.01281949999975,
+    "B_ENHANCED": 37.10553290002281,
+    "C_SHARED": 49.233166399993934,
+    "total": 100.45750669995323
+  },
+  "evaluation_versions": {
+    "python": "3.14.8",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0",
+    "pycocotools": "2.0.11"
+  },
+  "optimizer_updates": 0,
+  "training_budget_used": 5,
+  "training_budget_limit": 6,
+  "repeat_outputs_identical_byte_for_byte": true,
+  "text_hash_normalization": "CRLF converted to LF for CSV and JSON. JPEG is hashed as stored.",
+  "artifact_sha256": {
+    "globali.csv": "cb48dc3a41193685af42b9b0e789fa39874f49bbffa57c83e5c5e0b7ff26fc7a",
+    "domini.csv": "37ac9797c2ab949a70c7714a25e7ce62ddb9ef659eb6edf0be4c32d7e49a7a22",
+    "dimensioni.csv": "8f35efc369284fb6e76a6c28a33eb6dfc7224087c957c34b458d67612638e43b",
+    "per-immagine.csv": "bf9c53bc47f9e94967e45833f1b19e9f6464bc36986202e119236ca185f76eee",
+    "q3-sintesi.csv": "a85989c8990b818e840a33daf99ec343258aa7d58dc01c38a3378bcd6e31d78d",
+    "q3-curve.csv": "82d5cdaa40e1156e68974c82f5cf1ef171d538a0e9f9327c7639a67f42c37aa6",
+    "galleria.jpg": "6b8ea89a1d05ff6bfb2157765b0a6077d9f4c45c5e5a8c80b49bad721edd5a6b",
+    "rapporto.json": "c3c721b98f82a4e176f4f89ae2537477f173ad703888ced2786461e0070a0787"
+  }
+}

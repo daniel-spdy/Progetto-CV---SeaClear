@@ -1,6 +1,6 @@
 # Giorno 12 di Emilio — preparazione della valutazione finale
 
-Il valutatore e la galleria sono pronti. Il collaudo del 17 dicembre 2026 ha usato le predizioni già verificate dei 50 frame di Slano. Restano da valutare i 100 frame di Lokrum e da controllare i casi della galleria dopo la consegna di Daniel. Il protocollo resta quello congelato in `06e80f7`. Il budget resta a **5/6** addestramenti. [Checklist](../../piano-operativo.md#giorno-12) · [Protocollo](../../../configs/final_protocol.json).
+Il collaudo del 17 dicembre 2026 ha usato le predizioni già verificate dei 50 frame di Slano. Dopo la consegna di Daniel, lo stesso valutatore è stato eseguito sui 100 frame di Lokrum con il protocollo congelato in `06e80f7`. Il budget è rimasto a **5/6** addestramenti. [Risultati di Lokrum](giorno-12-risultati-lokrum.md) · [Checklist](../../piano-operativo.md#giorno-12) · [Protocollo](../../../configs/final_protocol.json).
 
 ## Controlli del collaudo
 
@@ -28,7 +28,7 @@ Dalla radice del repository, con il pacchetto di sviluppo e il replay del Giorno
   --output outputs/giorno-12-collaudo-slano-ricalcolo
 ```
 
-## Valutazione appena arriva Lokrum
+## Valutazione su Lokrum
 
 1. Verificare l'archivio di Daniel con il relativo SHA-256 e la ricevuta, quindi estrarlo. Il valutatore si aspetta il formato di export collaudato sul Giorno 11. Nella stessa radice devono esserci `report.json` dell'inferenza Lokrum e le cinque cartelle `A_RAW`, `B_ENHANCED`, `C_RAW`, `C_ENHANCED` e `C_MEAN`, ciascuna con `index.csv`, mappe NPY e maschere PNG.
 2. Usare il pacchetto di valutazione Lokrum del Giorno 11 e avviare il comando qui sotto con il percorso effettivo delle predizioni. Il valutatore verifica lo ZIP di riferimento e la corrispondenza tra manifest, 100 ID e predizioni. [Accesso registrato](giorno-11-accesso-lokrum.json) · [Impronte del pacchetto](giorno-11-maschere-lokrum.json).

@@ -1,0 +1,79 @@
+{
+  "status": "PASSED",
+  "archive_sha256": "3f9939d60bfbdaa2e37f20f214578ec21cbb2506444b461b010d430c21d7e234",
+  "compared_binary_masks": 500,
+  "coordinates_match_daniel": true,
+  "unit_of_iou_delta": "absolute_iou_0_to_1",
+  "methods": {
+    "A_RAW": {
+      "changed_pixels": 3,
+      "valid_pixels_changed": 0,
+      "ignored_pixels_changed": 3,
+      "count_delta": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "bio_fp": 0,
+        "robot_fp": 0
+      },
+      "iou_delta": 0.0
+    },
+    "B_ENHANCED": {
+      "changed_pixels": 0,
+      "valid_pixels_changed": 0,
+      "ignored_pixels_changed": 0,
+      "count_delta": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "bio_fp": 0,
+        "robot_fp": 0
+      },
+      "iou_delta": 0.0
+    },
+    "C_RAW": {
+      "changed_pixels": 4,
+      "valid_pixels_changed": 0,
+      "ignored_pixels_changed": 4,
+      "count_delta": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "bio_fp": 0,
+        "robot_fp": 0
+      },
+      "iou_delta": 0.0
+    },
+    "C_ENHANCED": {
+      "changed_pixels": 0,
+      "valid_pixels_changed": 0,
+      "ignored_pixels_changed": 0,
+      "count_delta": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "bio_fp": 0,
+        "robot_fp": 0
+      },
+      "iou_delta": 0.0
+    },
+    "C_MEAN": {
+      "changed_pixels": 4,
+      "valid_pixels_changed": 0,
+      "ignored_pixels_changed": 4,
+      "count_delta": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "bio_fp": 0,
+        "robot_fp": 0
+      },
+      "iou_delta": 0.0
+    }
+  }
+}
