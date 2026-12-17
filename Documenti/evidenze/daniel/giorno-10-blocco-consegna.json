@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "archive": "outputs/consegna-emilio-day10-congelamento.zip",
+  "archive_bytes": 154400,
+  "archive_sha256": "3236a08806147d5f297d2e86373d2b84f90436691a1bcf946a08f9a8f847a083",
+  "receipt_files_verified": 11,
+  "commit_base": "9cbfd9a",
+  "approved_delivery_commit": null,
+  "next_step": "Commit effettivo, poi prova completa su Slano da copia pulita. Lokrum resta chiuso."
+}

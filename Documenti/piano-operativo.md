@@ -403,19 +403,18 @@ Evidenze salvate o note:
 
 **Daniel**
 
-- [ ] Se attivo, chiudere il gate locale e il confronto con media e singole viste.
-- [ ] Bloccare checkpoint, configurazioni e soglie.
+- [x] Chiudere la decisione sul gate: escluso insieme alla fusione adattiva dal perimetro di Emilio approvato da Daniel; mantenute le tre viste C e Q3 senza gate.
+- [x] Bloccare checkpoint, configurazioni e soglie in `configs/final_protocol.json`: tre migliori, cinque soglie operative e tagli Q3 verificati. Commit di consegna ancora da registrare.
 - [x] Preparare il percorso di inferenza pulito: pesi A/B/C e notebook verificati in due kernel CPU; primo avvio Colab su Tesla T4 e archivio verificati; ripresa Colab e secondo archivio verificati, correzione Dopamine confermata da Daniel.
 
 **Verifica congiunta della giornata**
 
-- [ ] Verbale di congelamento, elenco dei metodi finali e config con hash.
+- [x] Perimetro del verbale di Emilio approvato da Daniel; metodi e configurazione con hash bloccati. Vedi revisione di Daniel; commit effettivo e prova pulita Slano ancora necessari prima del test.
 
-Evidenze: [inferenza autonoma e istruzioni Colab](evidenze/daniel/giorno-10-inferenza-pulita.md), [verifica locale](evidenze/daniel/giorno-10-inferenza-verifica.json), [pacchetto](evidenze/daniel/giorno-10-inferenza-consegna.json). Quattro RGB Slano, cinque uscite, nessun aggiornamento. [Esito Colab riportato](evidenze/daniel/giorno-10-inferenza-colab-esito.json): Tesla T4, confronto numerico PASSED. [ZIP e confronti verificati localmente](evidenze/daniel/giorno-10-inferenza-colab-verifica.json); [ripresa Colab e secondo ZIP verificati](evidenze/daniel/giorno-10-inferenza-colab-ripresa-verifica.json); congelamento congiunto e Lokrum pendenti.
+Evidenze: [inferenza autonoma e istruzioni Colab](evidenze/daniel/giorno-10-inferenza-pulita.md), [verifica locale](evidenze/daniel/giorno-10-inferenza-verifica.json), [pacchetto](evidenze/daniel/giorno-10-inferenza-consegna.json). Quattro RGB Slano, cinque uscite, nessun aggiornamento. [Esito Colab riportato](evidenze/daniel/giorno-10-inferenza-colab-esito.json): Tesla T4, confronto numerico PASSED. [ZIP e confronti verificati localmente](evidenze/daniel/giorno-10-inferenza-colab-verifica.json); [ripresa Colab e secondo ZIP verificati](evidenze/daniel/giorno-10-inferenza-colab-ripresa-verifica.json); perimetro successivamente approvato nella revisione seguente; commit finale, prova completa Slano e accesso a Lokrum ancora pendenti.
 
 Emilio ha fissato la proposta nel [rapporto con hash, metodi, metriche e soglie](evidenze/emilio/giorno-10-congelamento-proposto.json).
-Restano l'approvazione congiunta dei metodi e del perimetro Q3, il commit finale
-e la prova pulita del giorno 11. Lokrum resta riservato. Budget 5/6.
+Daniel ha approvato i metodi e il perimetro Q3. [Revisione e blocco](evidenze/daniel/giorno-10-revisione-e-blocco.md), [verifica incrociata](evidenze/daniel/giorno-10-allineamento-emilio.json) e [controllo del blocco](evidenze/daniel/giorno-10-blocco-finale-verifica.json). Restano il commit finale e la prova pulita del giorno 11. Lokrum resta riservato. Budget 5/6.
 
 ### Giorno 11
 

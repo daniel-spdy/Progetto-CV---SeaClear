@@ -66,3 +66,7 @@ __pycache__/
 # Inferenza autonoma A/B/C: avvio Colab e prove locali per Emilio
 !/outputs/consegna-emilio-day10-inferenza.zip
 !/outputs/consegna-emilio-day10-inferenza.zip.sha256
+
+# Blocco approvato e verifica incrociata Q3 di Daniel
+!/outputs/consegna-emilio-day10-congelamento.zip
+!/outputs/consegna-emilio-day10-congelamento.zip.sha256

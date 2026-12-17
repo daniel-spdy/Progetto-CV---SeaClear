@@ -1273,3 +1273,24 @@ viste C come confronto secondario e Q3 con i tagli candidati di Slano.
 Il verbale tiene aperti approvazione congiunta e commit finale. La verifica
 completa da copia pulita resta al giorno 11. Zero nuovi addestramenti,
 budget 5/6. [Verbale e impronte](emilio/giorno-10-verbale-congelamento.md).
+
+## Revisione del commit Emilio 9cbfd9a e blocco del giorno 10
+
+Daniel ha approvato il perimetro proposto da Emilio: confronto principale
+A/B, tre viste C e Q3 secondari, riferimento CPU, gate e fusione adattiva
+esclusi. Fissati checkpoint, soglie, fasce e regole in
+`configs/final_protocol.json`; SHA-LF
+`e1fd846743f664662ae5c3cd06a1bb2634d691fda7230fff0ae21c97959e4830`.
+Ricalcolo Q3 sui 50 Slano: curva CSV e figura identiche; sole tre average
+precision diverse sotto 1e-16, soglie esatte. Matplotlib 3.11.2 aggiunto
+con requisiti separati e pip check superato. Nessuna modifica ai moduli
+di Emilio o alle corse. [Evidenze](daniel/giorno-10-revisione-e-blocco.md).
+Nuovi aggiornamenti zero, totale 5/6; Lokrum chiuso. Prima del test restano
+commit effettivo e nuova prova di inferenza/valutazione su tutti i 50 Slano.
+
+Controllo prima del commit del blocco: archivio finale, ricevuta e SHA
+verificati; dipendenze coerenti. Eliminati la copia temporanea C-ricevuta,
+identica alla consegna originale con 580 hash interni verificati, e il
+duplicato locale del rapporto di blocco già salvato nelle evidenze.
+Conservati archivi originali, checkpoint, ricalcolo Q3 e consegna per Emilio.
+Per ripetere Q3, estrarre nuovamente lo ZIP C come indicato nella guida.

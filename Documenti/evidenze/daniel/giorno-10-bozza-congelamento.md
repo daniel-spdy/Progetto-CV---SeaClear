@@ -1,7 +1,10 @@
 # Bozza di congelamento — da concordare con Emilio
 
-Questa bozza raccoglie quanto già consegnato. Non è un verbale approvato,
-non seleziona i metodi finali e non autorizza l'apertura di Lokrum.
+Questa bozza storica raccoglie quanto già consegnato. Il perimetro è ora
+approvato nella [revisione di Daniel](giorno-10-revisione-e-blocco.md);
+il riferimento corrente è `configs/final_protocol.json`.
+La bozza seguente conserva lo stato precedente all'approvazione e non
+autorizza l'apertura di Lokrum.
 
 La configurazione comune rimane `configs/baseline_ab_cpu.json`: seed 42,
 256 pixel, batch 2, encoder MobileNetV3-small congelato, U-Net, CE e Dice,

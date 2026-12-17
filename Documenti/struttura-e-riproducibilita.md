@@ -17,6 +17,7 @@ requirements-colab.txt          # integrazioni del runtime Colab (Jedi e pycocot
 requirements-data.txt           # ambiente dati isolato di Emilio, con pycocotools
 requirements-enhancement.txt    # integrazione OpenCV per la correzione cromatica
 requirements-notebook.txt       # esecuzione dei collaudi Jupyter locali; escluso da Colab
+requirements-analysis.txt       # grafici del ricalcolo Q3; separato dalle corse
 scripts/
   check_environment.py          # verifica ripetibile dell'ambiente
   check_synthetic.py            # prova giorno 1 senza aggiornamenti dei pesi
@@ -52,6 +53,7 @@ scripts/
   inference_session.py          # copia persistente verificata e ripartenza
   check_inference_notebook.py   # due kernel reali e controlli degli ingressi
   package_inference.py          # pacchetto di avvio locale e Colab verificato
+  verify_freeze.py              # impronte e scelte approvate, senza autorizzare il test
   check_enhancement.py          # audit RGB, clipping, geometria e batch senza training
   package_enhancement.py        # ricetta e tavole verificate da condividere con Emilio
 configs/                        # profilo, mapping, configurazioni delle corse

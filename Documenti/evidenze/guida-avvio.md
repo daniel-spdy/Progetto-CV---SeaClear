@@ -545,3 +545,13 @@ Daniel ha riportato un primo avvio Colab riuscito su Tesla T4;
 Entrambi gli ZIP acquisiti e ripresa Colab verificata: 20 probabilità e
 20 maschere identiche tra sessioni. Il percorso da impostare è nella nota
 di inferenza; Daniel conferma anche la correzione Dopamine.
+
+## Blocco delle scelte prima della prova completa su Slano
+
+La [revisione del commit Emilio](daniel/giorno-10-revisione-e-blocco.md)
+registra l'approvazione di Daniel del perimetro A/B, C e Q3. Configurazione
+vincolante: `configs/final_protocol.json`. Eseguire `scripts/verify_freeze.py`
+con un `--output` nuovo dentro `outputs/` per controllare i file consegnati.
+Il requisito separato `requirements-analysis.txt` serve a ripetere il grafico
+di Emilio. Il controllo del blocco non autorizza Lokrum: restano commit
+registrato e inferenza/valutazione complete su Slano da una copia pulita.

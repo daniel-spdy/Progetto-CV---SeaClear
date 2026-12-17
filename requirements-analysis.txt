@@ -1,0 +1,4 @@
+# Integrazione per ripetere le analisi e le figure di Emilio nella copia di Daniel.
+# Installare separatamente dall'ambiente CPU/dati/Enhanced già predisposto.
+--index-url https://pypi.org/simple
+matplotlib==3.11.2

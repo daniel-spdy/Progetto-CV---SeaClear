@@ -1,0 +1,49 @@
+{
+  "status": "PASSED",
+  "timestamp_utc": "2026-12-17T09:42:06.589130+00:00",
+  "git_head": "9cbfd9a75474cd420a0172192c1f7de976934195",
+  "emilio_commit_reviewed": "9cbfd9a",
+  "source_and_config_hashes_matched": 28,
+  "supporting_evidence_hashes_matched": 3,
+  "checkpoints_matched": 3,
+  "reliability_recomputed_Slano_images": 50,
+  "valid_pixels": 9009753,
+  "entropy_boundaries_and_tie_cases_verified": true,
+  "risk_coverage_csv_identical": true,
+  "risk_coverage_figure_identical": true,
+  "numeric_absolute_tolerance": 1e-12,
+  "numeric_differences": [
+    {
+      "indicator": "entropia",
+      "field": "average_precision",
+      "expected": 0.3293549702736582,
+      "observed": 0.3293549702736581,
+      "difference": -5.551115123125783e-17
+    },
+    {
+      "indicator": "disaccordo",
+      "field": "average_precision",
+      "expected": 0.15154825084095958,
+      "observed": 0.1515482508409596,
+      "difference": 2.7755575615628914e-17
+    },
+    {
+      "indicator": "combinato",
+      "field": "average_precision",
+      "expected": 0.23346102741488942,
+      "observed": 0.2334610274148895,
+      "difference": 8.326672684688674e-17
+    }
+  ],
+  "Q3_cutoffs_exact": true,
+  "altered_threshold_config_rejected": true,
+  "source_hash_convention": "LF normalizzato per sorgenti e config; byte originali per archivi e manifest",
+  "daniel_approval": "Approvazione esplicita nella conversazione del perimetro proposto da Emilio",
+  "gate_status": "escluso, nessun addestramento o tuning di gate",
+  "full_clean_inference_on_Slano_performed_this_increment": false,
+  "approved_delivery_commit_recorded": false,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "training_budget_used": 5,
+  "test_access_authorized": false
+}
