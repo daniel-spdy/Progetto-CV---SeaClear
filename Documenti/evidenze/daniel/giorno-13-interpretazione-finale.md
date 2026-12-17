@@ -170,3 +170,8 @@ Emilio deve integrare la propria discussione di organismi, robot,
 dimensioni, telecamere e limiti delle annotazioni. Poi concordiamo
 conclusioni e limiti del giorno 13. Le attività di relazione e verifica
 incrociata completa del giorno 14 restano distinte da questo controllo.
+
+Aggiornamento dopo la consegna di Emilio e la conferma esplicita di Daniel:
+la [verifica congiunta del giorno 13](giorno-13-verifica-congiunta.md)
+è completata. Le indicazioni precedenti sui passi ancora aperti descrivono
+lo stato iniziale di questa nota.

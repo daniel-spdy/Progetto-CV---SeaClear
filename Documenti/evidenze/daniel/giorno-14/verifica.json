@@ -1,0 +1,77 @@
+{
+  "status": "PASSED",
+  "responsabile": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-17T21:09:25.279467+00:00",
+  "git_base": "657e298926f374609b0728c63423da874b4c7846",
+  "python": "3.13.14",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0",
+    "pycocotools": "2.0.11"
+  },
+  "emilio_review": {
+    "positive_only_frames": 45,
+    "negative_only_frames": 6,
+    "mixed_frames": 49,
+    "cameras": {
+      "Bluerobotics HD": {
+        "images": 57,
+        "frames_with_bio": 6,
+        "frames_with_robot": 50,
+        "robot_pixels": 2511892
+      },
+      "Paralenz Vaquita Gen 2": {
+        "images": 7,
+        "frames_with_bio": 4,
+        "frames_with_robot": 0,
+        "robot_pixels": 0
+      },
+      "SIP-E323CV": {
+        "images": 36,
+        "frames_with_bio": 0,
+        "frames_with_robot": 0,
+        "robot_pixels": 0
+      }
+    }
+  },
+  "archives": [
+    {
+      "archive": "outputs/colab/avvio-lokrum-ABC.zip",
+      "sha256": "f0ed235a1e94e809da5d2949a9ffc1b8035eab0a35e48e04b990fd6fdd1b7062",
+      "parts_tracked_and_verified": 2,
+      "receipt_files_verified": 633,
+      "persistent_files_verified": 0,
+      "checkpoint_sha256": {
+        "A_RAW": "030fde1d65e6c88e997f7b53ea6867df6139d16b87c28cc1a567b829c7ed3aa2",
+        "B_ENHANCED": "110bc01a87b75ef54007127cac436a8f88ddb829c2d50d1687dd1a3896afaf54",
+        "C_SHARED": "ac7a97b612d31233bd6f641a3fb6a00f40defe4a432f7b4c8d0d7a2dad785fc5"
+      }
+    },
+    {
+      "archive": "outputs/colab/lokrum-replay-20261217T132412Z-d0769a5b.zip",
+      "sha256": "3f9939d60bfbdaa2e37f20f214578ec21cbb2506444b461b010d430c21d7e234",
+      "parts_tracked_and_verified": 4,
+      "receipt_files_verified": 633,
+      "persistent_files_verified": 1652,
+      "checkpoint_sha256": {
+        "A_RAW": "030fde1d65e6c88e997f7b53ea6867df6139d16b87c28cc1a567b829c7ed3aa2",
+        "B_ENHANCED": "110bc01a87b75ef54007127cac436a8f88ddb829c2d50d1687dd1a3896afaf54",
+        "C_SHARED": "ac7a97b612d31233bd6f641a3fb6a00f40defe4a432f7b4c8d0d7a2dad785fc5"
+      }
+    }
+  ],
+  "metric_report_sha256": "4ba9a6bd857b38b072d65061316adb3cf1c41567f4dd3be4ac7b9830bdc6f233",
+  "metric_report_path": "outputs/giorno-14-slano-ricalcolo/report.json",
+  "local_persistent_archive_verified": true,
+  "new_drive_mount_performed": false,
+  "new_inference": false,
+  "new_training": false,
+  "source_sha256": {
+    "scripts/check_day14_delivery.py": "87e88adb5da9dc0b724a29b297d12e97c7041aa9b787ee618fda863a6ed47dd8",
+    "scripts/evaluate_slano_replay.py": "a3dc95abc151b2ec817c5dda79307276b9125f873ed220fcb5152cbeeed4238a",
+    "Documenti/evidenze/emilio/giorno-13-errori-e-limiti.md": "048b8f8ff1201569b9ee2ee5a154f0c646ec0bcb66e873fb264c09dc15a18c3f",
+    "Documenti/evidenze/daniel/giorno-14-metodo-ed-esperimenti.md": "ad6ca1270f28d4903fd62f6b7681164b6a8ffa0dfecd34ea9a316025f7f66508"
+  }
+}

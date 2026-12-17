@@ -594,3 +594,14 @@ soglie e identità delle curve Q3. Genera due CSV e un rapporto di verifica in
 `Documenti/evidenze/daniel/giorno-13/`. Non legge i target e non sostituisce
 il ricalcolo completo dalle maschere.
 [Analisi, limiti e passaggio a Emilio](daniel/giorno-13-interpretazione-finale.md).
+
+## Giorno 14: metodo, ricalcolo e controllo della consegna
+
+La sezione [metodo ed esperimenti](daniel/giorno-14-metodo-ed-esperimenti.md)
+è pronta per la relazione. Il ricalcolo dai target e dalle predizioni
+Slano usa `scripts/evaluate_slano_replay.py`, senza nuova inferenza.
+`scripts/check_day14_delivery.py` verifica inoltre i checkpoint e le
+ricevute degli archivi Colab ricomposti dalle parti Git.
+[Prerequisiti, comandi e risultati](daniel/giorno-14-verifiche-e-consegna.md).
+La prova del notebook da parte di Emilio e la checklist comune restano
+da completare prima di chiudere l'intero giorno 14.

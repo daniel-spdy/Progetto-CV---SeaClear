@@ -1471,3 +1471,30 @@ denominatori, unità di raggruppamento e portata del singolo test geografico.
 Completate le due attività individuali di Emilio. Resta la conferma
 congiunta del testo conclusivo e dei limiti. Budget 5/6.
 [Analisi di Emilio](emilio/giorno-13-errori-e-limiti.md).
+
+## Chiusura congiunta del giorno 13 e attività di Daniel del giorno 14
+
+Il 2026-12-17 Daniel ha confermato conclusioni e limiti delle due note
+dopo la revisione del commit di Emilio `657e298926f374609b0728c63423da874b4c7846`.
+Registrata la [verifica congiunta](daniel/giorno-13-verifica-congiunta.md).
+Le affermazioni su supporti per telecamera e composizione dei frame sono
+state ricontrollate sui CSV: 45 frame con soli positivi validi, 6 con soli
+negativi e 49 misti. Otto artefatti e 28 file congelati invariati.
+
+Daniel ha scritto la sezione
+[metodo ed esperimenti](daniel/giorno-14-metodo-ed-esperimenti.md) per la
+relazione. Ha ripetuto le metriche con le funzioni di Emilio sui target
+di sviluppo e sulle predizioni salvate dei 50 Slano: tutte le cinque
+uscite corrispondono alle consegne, incluse metriche per immagine,
+gruppi negativi, fasce e tabelle di dominio confrontabili.
+[Rapporto del ricalcolo](daniel/giorno-14/ricalcolo-slano.json).
+
+Verificati inoltre i due archivi Colab di avvio e sessione persistente,
+sei parti Git, ricevute di avvio da 633 file, 1.652 hash di persistenza
+e checkpoint A/B/C con le impronte del protocollo. Nessun nuovo accesso
+Drive, inferenza o addestramento. Ambiente e impronte nel
+[controllo del giorno 14](daniel/giorno-14/verifica.json).
+[Comandi e consegna per Emilio](daniel/giorno-14-verifiche-e-consegna.md).
+Completate le tre attività individuali di Daniel del giorno 14.
+Restano la parte di relazione di Emilio, la sua prova del notebook e la
+checklist di riproducibilità congiunta. Budget invariato 5/6.

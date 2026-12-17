@@ -471,9 +471,9 @@ Evidenze del giorno: [risultati finali e riproduzione](evidenze/emilio/giorno-12
 
 **Verifica congiunta della giornata**
 
-- [ ] Tabelle, galleria, conclusioni e limiti concordati.
+- [x] Tabelle, galleria, conclusioni e limiti concordati: contributo di Emilio rivisto e conferma esplicita di Daniel registrata nella verifica congiunta.
 
-Evidenze: [errori e limiti discussi da Emilio](evidenze/emilio/giorno-13-errori-e-limiti.md), [interpretazione di Daniel](evidenze/daniel/giorno-13-interpretazione-finale.md), [confronto e costi](evidenze/daniel/giorno-13/confronto-e-costi.csv), [trasferimento Q3](evidenze/daniel/giorno-13/trasferimento-q3.csv) e [ricontrollo delle tabelle](evidenze/daniel/giorno-13/verifica.json). Completate le attività individuali. Resta la conferma congiunta del testo conclusivo e dei limiti. Nessun nuovo training o inferenza.
+Evidenze: [errori e limiti discussi da Emilio](evidenze/emilio/giorno-13-errori-e-limiti.md), [interpretazione di Daniel](evidenze/daniel/giorno-13-interpretazione-finale.md), [confronto e costi](evidenze/daniel/giorno-13/confronto-e-costi.csv), [trasferimento Q3](evidenze/daniel/giorno-13/trasferimento-q3.csv) e [ricontrollo delle tabelle](evidenze/daniel/giorno-13/verifica.json). Attività individuali e [verifica congiunta](evidenze/daniel/giorno-13-verifica-congiunta.md) completate. Nessun nuovo training o inferenza.
 
 ### Giorno 14
 
@@ -484,15 +484,15 @@ Evidenze: [errori e limiti discussi da Emilio](evidenze/emilio/giorno-13-errori-
 
 **Daniel**
 
-- [ ] Scrivere metodo ed esperimenti.
-- [ ] Ripetere un calcolo delle metriche di Emilio.
-- [ ] Verificare accesso ai pesi e salvataggio persistente.
+- [x] Scrivere metodo ed esperimenti: sezione pronta per l'integrazione nella relazione.
+- [x] Ripetere un calcolo delle metriche di Emilio: cinque uscite sui 50 Slano ricalcolate dai target e dalle predizioni salvate, con conteggi e domini corrispondenti alle consegne.
+- [x] Verificare accesso ai pesi e salvataggio persistente: parti Git, ricevute, sessione Colab scaricata e tre checkpoint congelati ricontrollati; nessun nuovo montaggio Drive o training.
 
 **Verifica congiunta della giornata**
 
 - [ ] Bozza di relazione, checklist di riproducibilità firmata da entrambi.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze: [metodo ed esperimenti di Daniel](evidenze/daniel/giorno-14-metodo-ed-esperimenti.md), [consegna e istruzioni di ricalcolo](evidenze/daniel/giorno-14-verifiche-e-consegna.md), [metriche Slano ricalcolate](evidenze/daniel/giorno-14/ricalcolo-slano.json) e [controllo pesi e persistenza](evidenze/daniel/giorno-14/verifica.json). Le attività individuali di Daniel sono completate. Restano contributo di Emilio, prova incrociata del notebook e verifica congiunta.
 
 ### Giorno 15
 
