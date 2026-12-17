@@ -466,14 +466,14 @@ Evidenze del giorno: [risultati finali e riproduzione](evidenze/emilio/giorno-12
 
 **Daniel**
 
-- [ ] Spiegare effetti della correzione e del costo.
-- [ ] Se attive, interpretare fusione e incertezza anche nei casi sfavorevoli.
+- [x] Spiegare effetti della correzione e del costo: confronto Slano/Lokrum, riferimento tutto-rifiuto e tempi CPU documentati.
+- [x] Se attive, interpretare fusione e incertezza anche nei casi sfavorevoli: tre viste C e Q3 analizzati con soglie congelate; gate e fusione adattiva esclusi.
 
 **Verifica congiunta della giornata**
 
 - [ ] Tabelle, galleria, conclusioni e limiti concordati.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze: [interpretazione di Daniel e consegna a Emilio](evidenze/daniel/giorno-13-interpretazione-finale.md), [confronto e costi](evidenze/daniel/giorno-13/confronto-e-costi.csv), [trasferimento Q3](evidenze/daniel/giorno-13/trasferimento-q3.csv) e [ricontrollo delle tabelle ricevute](evidenze/daniel/giorno-13/verifica.json). Otto hash, 28 file congelati, 600 righe per immagine, 30 aggregazioni per dominio e 400 punti delle curve verificati. Discussione di Emilio e revisione congiunta ancora aperte. Nessun nuovo training o inferenza.
 
 ### Giorno 14
 

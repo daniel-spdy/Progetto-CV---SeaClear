@@ -580,3 +580,17 @@ identico al primo export ufficiale. Anche la prova CPU Colab è ora verificata:
 [esito, coordinate e ricomposizione](daniel/giorno-11-lokrum-colab-esito.md).
 Nessun training, nessuna modifica alle scelte congelate e nessuna metrica
 di test calcolata da Daniel: riferimenti e valutazione restano a Emilio.
+
+## Giorno 13: controllo delle tabelle e interpretazione di Daniel
+
+Dopo la valutazione finale di Emilio, eseguire dalla radice:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/analyze_final_results.py
+```
+
+Usa solo la libreria standard, verifica impronte, conteggi, metriche aggregate,
+soglie e identità delle curve Q3. Genera due CSV e un rapporto di verifica in
+`Documenti/evidenze/daniel/giorno-13/`. Non legge i target e non sostituisce
+il ricalcolo completo dalle maschere.
+[Analisi, limiti e passaggio a Emilio](daniel/giorno-13-interpretazione-finale.md).

@@ -1,0 +1,43 @@
+{
+  "status": "PASSED",
+  "responsabile": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-17T14:52:51.578864+00:00",
+  "git_base": "a28b715759f615ab0627e59c1e070f1aa31ee3e8",
+  "python": "3.13.14",
+  "dipendenze": "Sola libreria standard",
+  "ambito": "Ricontrollo aritmetico dei CSV consegnati, senza lettura delle maschere di riferimento",
+  "righe_per_immagine": 600,
+  "righe_per_dominio": 30,
+  "curve_q3": 400,
+  "file_emilio_con_hash_verificato": 8,
+  "file_congelati_verificati": 28,
+  "rischio_C_MEAN_senza_astensione": 0.4276950465359227,
+  "pixel_colab_diversi_validi_secondo_emilio": 0,
+  "limiti": [
+    "Nessuna nuova rasterizzazione o rilettura delle 500 maschere",
+    "Conferma sulla validità degli 11 pixel Colab fornita dal controllo di Emilio"
+  ],
+  "nuovi_addestramenti": 0,
+  "nuove_inferenze": 0,
+  "input_sha256_LF": {
+    "Documenti/evidenze/emilio/giorno-12-lokrum/globali.csv": "cb48dc3a41193685af42b9b0e789fa39874f49bbffa57c83e5c5e0b7ff26fc7a",
+    "Documenti/evidenze/emilio/giorno-12-lokrum/domini.csv": "37ac9797c2ab949a70c7714a25e7ce62ddb9ef659eb6edf0be4c32d7e49a7a22",
+    "Documenti/evidenze/emilio/giorno-12-lokrum/dimensioni.csv": "8f35efc369284fb6e76a6c28a33eb6dfc7224087c957c34b458d67612638e43b",
+    "Documenti/evidenze/emilio/giorno-12-lokrum/per-immagine.csv": "bf9c53bc47f9e94967e45833f1b19e9f6464bc36986202e119236ca185f76eee",
+    "Documenti/evidenze/emilio/giorno-12-lokrum/q3-sintesi.csv": "a85989c8990b818e840a33daf99ec343258aa7d58dc01c38a3378bcd6e31d78d",
+    "Documenti/evidenze/emilio/giorno-12-lokrum/q3-curve.csv": "82d5cdaa40e1156e68974c82f5cf1ef171d538a0e9f9327c7639a67f42c37aa6",
+    "Documenti/evidenze/emilio/giorno-12-lokrum/galleria.jpg": "6b8ea89a1d05ff6bfb2157765b0a6077d9f4c45c5e5a8c80b49bad721edd5a6b",
+    "Documenti/evidenze/emilio/giorno-12-lokrum/rapporto.json": "c3c721b98f82a4e176f4f89ae2537477f173ad703888ced2786461e0070a0787",
+    "Documenti/evidenze/emilio/giorno-12-lokrum/verifica.json": "d81510e5d1530c84693d5969b35b05f44221f3f3305e0254bfdf785b44eac28e",
+    "Documenti/evidenze/emilio/giorno-12-lokrum/replay-colab.json": "24c5aa5eef739751f41c16a6505bcf4f94e93aa23ed73f0491eb84ef690017af",
+    "configs/final_protocol.json": "e1fd846743f664662ae5c3cd06a1bb2634d691fda7230fff0ae21c97959e4830",
+    "Documenti/evidenze/daniel/giorno-12-lokrum-integrita-e-tempi.json": "d30d34952285aceb0f1c07150a38a3ed654c062666192b50b21c2e1a8cca6dc8",
+    "Documenti/evidenze/emilio/giorno-10-slano-ABC.csv": "579fd7a5cc80d5a0c761c51bf9cb4005553ab78c74529667cd28011fe121866b",
+    "Documenti/evidenze/emilio/giorno-09-affidabilita-sintesi.csv": "acd338e04c7afc714d60152724eee23a98b4de328ec9123674b609e8d7a2b6c0",
+    "scripts/analyze_final_results.py": "0227c1fadf3352adf43f63fbf762880f1325f4570dfad3b43daae6789276d152"
+  },
+  "output_sha256_LF": {
+    "confronto-e-costi.csv": "eb3b04ba905d563f48f40981f42198952ab17a3acecbe054799d5389c22c66f3",
+    "trasferimento-q3.csv": "085458411cf67515f08eb76013e8217ac0fb8e2ab3772ad1e568f203062fb315"
+  }
+}

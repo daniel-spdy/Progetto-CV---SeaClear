@@ -81,3 +81,9 @@ inferenza per questo incremento. Condividere commit, consegna ufficiale e
 parti Colab con Emilio, che può procedere alla valutazione congelata e alla
 revisione dei casi. I risultati Colab sono una verifica di portabilità e
 restano separati dalla tabella scientifica ufficiale.
+
+Aggiornamento dopo la consegna di Emilio del giorno 12: il suo
+[ricontrollo con le maschere valide](../emilio/giorno-12-lokrum/replay-colab.json)
+conferma che tutti gli 11 pixel diversi sono ignorati. I conteggi e le
+metriche sul supporto valido coincidono con il riferimento ufficiale.
+Questa conferma successiva integra la verifica di portabilità di Daniel.

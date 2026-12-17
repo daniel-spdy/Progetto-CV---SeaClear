@@ -1432,3 +1432,29 @@ tutti ignorati. Tempi ufficiali verificati sul rapporto di inferenza.
 Nessun nuovo addestramento, budget 5/6.
 [Risultati e riproduzione](emilio/giorno-12-risultati-lokrum.md) ·
 [Verifica](emilio/giorno-12-lokrum/verifica.json).
+
+## Giorno 13 di Daniel — interpretazione dei risultati finali
+
+Il 2026-12-17 Daniel ha controllato la consegna di Emilio del commit
+`a28b715759f615ab0627e59c1e070f1aa31ee3e8`: otto hash corrispondenti,
+28 file congelati invariati, stessi 100 ID per metodo, somme delle 600 righe
+per immagine e 30 aggregazioni per dominio, metriche globali e soglie,
+identità rischio/copertura su 400 punti Q3. Verifica aritmetica sui CSV,
+senza rileggere i target o ripetere il valutatore dalle maschere.
+
+Salvati confronto Slano/Lokrum e costi, trasferimento Q3 e interpretazione.
+B supera A di 0,3738 punti di IoU ma coincide con tutto-rifiuto sul supporto
+valido. Il costo osservato è 3,09 volte A per B e 4,10 volte per C a due
+viste, includendo lettura, preprocessing, forward ed export. La media C è
+peggiore delle due viste singole sul test. Tutti i tagli Q3 congelati
+aumentano il rischio mantenuto, pur con AURC dell'entropia lievemente
+migliore del casuale sull'intera curva. Nessuna nuova selezione sul test.
+
+Il controllo di Emilio conferma che gli 11 pixel diversi nel replay Colab
+sono ignorati, senza effetto sulle metriche. Script in libreria standard,
+versione Python e impronte registrate nel rapporto.
+[Nota e istruzioni di verifica](daniel/giorno-13-interpretazione-finale.md) ·
+[Controllo](daniel/giorno-13/verifica.json).
+Nuovi addestramenti e inferenze: zero. Budget invariato 5/6.
+Completate le due attività di Daniel del giorno 13; discussione di Emilio
+e verifica congiunta ancora da completare.
