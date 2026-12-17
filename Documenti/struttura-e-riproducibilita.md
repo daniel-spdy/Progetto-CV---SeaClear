@@ -60,6 +60,12 @@ scripts/
   package_slano.py              # risultati completi senza duplicare gli ingressi
   verify_colab_slano.py         # confronto indipendente e impatto dei pixel diversi
   colab_archive_parts.py        # ZIP Colab suddivisi con ricomposizione e SHA
+  prepare_campaign.py           # ricezione e copie isolate della campagna congelata
+  run_campaign.py               # inferenza finale CPU, senza opzioni di training
+  verify_campaign.py            # geometria e soglie senza ground truth di test
+  verify_colab_campaign.py      # verifica indipendente dei 500 confronti Colab Lokrum
+  check_lokrum_notebook.py      # riproduzione nel notebook e ripristino dei file
+  package_campaign.py          # consegna ufficiale e avvio Colab in parti
   check_enhancement.py          # audit RGB, clipping, geometria e batch senza training
   package_enhancement.py        # ricetta e tavole verificate da condividere con Emilio
 configs/                        # profilo, mapping, configurazioni delle corse
@@ -71,6 +77,7 @@ src/seaclear/
   enhancement.py                # White Balance e CLAHE
   shared_views.py               # alternanza C, validation sulle due viste ed export della media
   inference.py                  # lettore RGB autonomo e dispositivo CPU/CUDA effettivo
+  campaign.py                   # lettore autorizzato per Lokrum e pipeline congelata
   model.py                      # segmentatore e loss
   train.py                      # training, checkpoint e ripresa
   predict.py                    # inferenza da un checkpoint
@@ -82,6 +89,7 @@ notebooks/
   seaclear_pilota_colab.ipynb    # profilo reale GPU e salvataggio verificato su Drive
   seaclear_inferenza.ipynb      # inferenza autonoma A/B/C, Drive e ripresa verificati
   seaclear_slano.ipynb          # replay scientifico CPU sui 50 Slano, locale e Colab
+  seaclear_lokrum.ipynb         # riproduzione dei 100 Lokrum della stessa campagna
 data/                           # derivati locali, separati dagli originali
 outputs/                        # checkpoint, predizioni, metriche, log e figure
 app/                            # eventuale dimostratore

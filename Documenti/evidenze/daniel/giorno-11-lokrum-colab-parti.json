@@ -1,0 +1,35 @@
+{
+  "status": "PASSED",
+  "archive": "outputs/colab/lokrum-replay-20261217T132412Z-d0769a5b.zip",
+  "archive_sha256": "3f9939d60bfbdaa2e37f20f214578ec21cbb2506444b461b010d430c21d7e234",
+  "archive_bytes": 255034760,
+  "parts_manifest": "outputs/colab/lokrum-replay-20261217T132412Z-d0769a5b.zip.parts.json",
+  "parts": [
+    {
+      "name": "lokrum-replay-20261217T132412Z-d0769a5b.zip.part001",
+      "bytes": 80000000,
+      "sha256": "c88de103c97fc35b195dab0d301b1aac4e33dc0184e258be94cf0cf518e80db1"
+    },
+    {
+      "name": "lokrum-replay-20261217T132412Z-d0769a5b.zip.part002",
+      "bytes": 80000000,
+      "sha256": "d44634406baf24d8ad1b43cfdf3b96bca9b3698eb3519a13b7c95d189918482e"
+    },
+    {
+      "name": "lokrum-replay-20261217T132412Z-d0769a5b.zip.part003",
+      "bytes": 80000000,
+      "sha256": "ef66e49a2fe550097aac0edf78b7b046c435295ee85899faab3d6a11ead88fb5"
+    },
+    {
+      "name": "lokrum-replay-20261217T132412Z-d0769a5b.zip.part004",
+      "bytes": 15034760,
+      "sha256": "9a0c51c3eea5128ef9a76bdf3f2e72c2b6df5396614722caa271632de389e970"
+    }
+  ],
+  "concatenation_verified_in_memory": true,
+  "file_restore_repeated": false,
+  "original_archive_retained_locally": true,
+  "additional_file_vs_local_session": "receipt.json",
+  "ground_truth_read": false,
+  "optimizer_updates": 0
+}

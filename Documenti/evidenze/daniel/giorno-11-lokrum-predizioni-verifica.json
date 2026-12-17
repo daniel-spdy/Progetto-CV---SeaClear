@@ -1,0 +1,15 @@
+{
+  "status": "PASSED",
+  "campaign_id": "p12-cpu-v1-final-v1-lokrum",
+  "split": "test",
+  "images": 100,
+  "npy_verified": 500,
+  "png_verified": 500,
+  "frozen_thresholds_and_geometry": true,
+  "exact_C_mean": true,
+  "emilio_evaluator_schema_accepted": true,
+  "ground_truth_read": false,
+  "report_sha256": "48ad918a30025dbfbb04c3cf721eb8424f3e61395fdceac78d8a3bac5449687f",
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0
+}

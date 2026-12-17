@@ -77,3 +77,9 @@ __pycache__/
 
 # Sessioni Colab complete: originali locali; parti e SHA condivisi nella stessa cartella
 /outputs/colab/slano50-*.zip
+
+# Campagna Lokrum: condivisione integrale in parti, originali ricomponibili
+!/outputs/consegna-emilio-lokrum.zip.part*
+!/outputs/consegna-emilio-lokrum.zip.sha256
+/outputs/colab/avvio-lokrum-ABC.zip
+/outputs/colab/lokrum-replay-*.zip

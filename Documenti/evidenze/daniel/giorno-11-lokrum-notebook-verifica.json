@@ -1,0 +1,17 @@
+{
+  "status": "PASSED",
+  "images": 100,
+  "real_jupyter_kernels": 1,
+  "all_cells_executed": true,
+  "identical_npy": 500,
+  "identical_png": 500,
+  "restored_files_match_saved_session": true,
+  "restored_inference_rerun": false,
+  "persistent_files_verified": 1651,
+  "session": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-11-lokrum-notebook\\persistent\\lokrum-replay-20261217T125119Z-897546b3",
+  "workspace": "C:\\Users\\danie\\Desktop\\Uni\\Quinto Anno\\Computer vision\\Progetto CV - SeaClear\\outputs\\giorno-11-lokrum-notebook\\workspace",
+  "canonical_reference_overwritten": false,
+  "colab_execution_verified": false,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0
+}

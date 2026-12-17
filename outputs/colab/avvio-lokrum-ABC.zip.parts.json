@@ -1,0 +1,17 @@
+{
+  "archive_name": "avvio-lokrum-ABC.zip",
+  "archive_bytes": 155358478,
+  "archive_sha256": "f0ed235a1e94e809da5d2949a9ffc1b8035eab0a35e48e04b990fd6fdd1b7062",
+  "parts": [
+    {
+      "name": "avvio-lokrum-ABC.zip.part001",
+      "bytes": 80000000,
+      "sha256": "9d612243a99e8a5c8d3bc4ead9fa2866ae60892cbc13fc5a5e2c7766ae2c204f"
+    },
+    {
+      "name": "avvio-lokrum-ABC.zip.part002",
+      "bytes": 75358478,
+      "sha256": "428bf510c713d8d5355be145f45d5ab7faae2fd86a8dbd26968e5b4bf43fb1d2"
+    }
+  ]
+}

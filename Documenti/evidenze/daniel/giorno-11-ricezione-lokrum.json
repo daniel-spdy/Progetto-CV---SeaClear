@@ -1,0 +1,13 @@
+{
+  "status": "PASSED",
+  "source_commit": "c01b558",
+  "campaign_id": "p12-cpu-v1-final-v1-lokrum",
+  "archive": "outputs/p12-cpu-v1-final-v1-lokrum/ingressi-rgb-lokrum.zip",
+  "archive_sha256": "757816ab7bca43475283eec80a2f3ffce77d53f7972e34ff3d1d8448425eb16a",
+  "archive_bytes": 32623104,
+  "receipt_files_verified": 102,
+  "images": 100,
+  "canonical_IDs_and_order_match": true,
+  "test_ground_truth_present": false,
+  "optimizer_updates": 0
+}

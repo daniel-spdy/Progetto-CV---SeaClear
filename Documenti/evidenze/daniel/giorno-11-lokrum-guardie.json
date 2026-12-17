@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "checks": {
+    "development_reader_still_rejects_test": true,
+    "preprocessing_function_identical": true,
+    "split_mismatch_rejected": true,
+    "official_output_overwrite_rejected": true
+  },
+  "optimizer_updates": 0,
+  "canonical_reference_overwritten": false,
+  "ground_truth_read": false
+}

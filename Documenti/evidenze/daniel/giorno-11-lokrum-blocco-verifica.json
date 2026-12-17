@@ -1,0 +1,67 @@
+{
+  "status": "PASSED",
+  "scope": "approved_development_lock_only",
+  "git_head_at_verification": "c01b558cdc14e64ccd290e8d659cc143ad793f8c",
+  "config_sha256_LF": "e1fd846743f664662ae5c3cd06a1bb2634d691fda7230fff0ae21c97959e4830",
+  "sources_verified": {
+    "configs/baseline_ab_cpu.json": "ef219ffb91cea8a556e822c979cc59ee090c96ee251040d0cb1d58732b9cd23d",
+    "configs/enhancement_wb_clahe.json": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+    "configs/shared_views_cpu.json": "bb80f7b9d01a0d4f6793c0d9e01f7c7f13283a9be44a11f8f0b7ce6aee08c520",
+    "configs/p12_size_bands.json": "7ae028cdf2cf9525f49ebe336c92c3d4615a8e77ca60401b138557540098c816",
+    "configs/inference_development.json": "88e6b308e1e4ca174ecb0f88a965263facae04286fe5215e513cc756582a1f9c",
+    "src/seaclear/baseline.py": "3b40329bd693719c264fa458cbc4f7e2a393654b58d705d19c24378e3f0c74e9",
+    "src/seaclear/data.py": "85576aadaabc5c7df33b7ee5b08bd758c821de5caf21a87606d63169a68ecb9e",
+    "src/seaclear/enhancement.py": "a6363ee2ebb2016742eca5c797453dbe558a21953237b1d19892dea792dc82bd",
+    "src/seaclear/evaluate.py": "9dc3c19486eecab12dd1f45f288d4f49f7ea90a3bc27f639d5e20c8c3a32f0f2",
+    "src/seaclear/model.py": "d2bfefef04b013bcfd8b57b6cdbaaa28c35b81a62f87691cc9e3e443b9b53488",
+    "src/seaclear/predict.py": "ded533eabe7b95305470058bd2387df112605efde643a090ca93af3f36f4e11f",
+    "src/seaclear/train.py": "7f35cf85691040f080979487b6a37ee8c46540b184908be55c695c32a296a534",
+    "src/seaclear/inference.py": "63a969602c71db0eb6e8084fcb19c47596359b507209c5a3779283289d22327e",
+    "src/seaclear/shared_views.py": "a5b0c9fbaa0ff4dd2b4719d1fa6d35ac6538574bf1762b9aec039f806bcba12c",
+    "src/seaclear/reliability.py": "f198841c2cbd081fbc35f225ae8ce22b04c1d7828c07ad1e8d57f6a8920920b5",
+    "scripts/evaluate_day6_domains.py": "61b886044a6cdd21ee41828d9d5358370078b0137cdadcae8d0b476358afaa2b",
+    "scripts/evaluate_shared_views.py": "66750edbdcd536f23746f5dedfe6bcdcdeabb5459a172c4958f2bd92d9aa1db2",
+    "scripts/review_day9_reliability.py": "7480e22e8c8965f5aac9d29a5f10862cf0525976c173b653ddbf28099fad7d98",
+    "scripts/run_baseline.py": "b39c18ba5935bfe3a81982a13645e925a3bf07440c7a939b4ecb05bca0689b33",
+    "scripts/run_inference.py": "0c4ec9bb81c01266a1e5f623fa974789c53ab01735c27c7033b70fc285662f80",
+    "notebooks/seaclear_inferenza.ipynb": "df8ef87fe3146f14c5cb70c091a49e60af7a889299d5c5d9acbba61c1b0ee171",
+    "requirements-data.txt": "807aaa7f1bb13ce2af79fc552e7be1351a0a917ce3d8f13ba9f04d6b81091ef8",
+    "requirements-cpu.txt": "dc095730302891d862cab5fd290bde8bf2f5c3be50ba4d399cceb4ddd586f874",
+    "requirements-enhancement.txt": "8ae25c3a79d2d11c0ba8468fccc39326bd902958df6c3669ba99c71419b5e670",
+    "scripts/verify_freeze.py": "50d71a62bea79a56aaa8677d54f8f578eaa585bdb319e2d1e0991368b65a835b",
+    "requirements-analysis.txt": "58ff5b52ef731e0995478d797696a9865ac38b72d7dfd8546547e45ad746a50c",
+    "requirements-colab.txt": "b6cb11b96de639fc7e0b18ae5569b59acabb0179f7ac82db04892117ed035628",
+    "requirements-notebook.txt": "539ca844d7abf0e15bc248617dbd646b5dfbcb551d255462ccdaea84d21cc3e4"
+  },
+  "checkpoints": {
+    "A_RAW": {
+      "receipt_files_verified": 186,
+      "thresholds": {
+        "A_RAW": 0.45
+      },
+      "checkpoint_sha256": "030fde1d65e6c88e997f7b53ea6867df6139d16b87c28cc1a567b829c7ed3aa2"
+    },
+    "B_ENHANCED": {
+      "receipt_files_verified": 284,
+      "thresholds": {
+        "B_ENHANCED": 0.45
+      },
+      "checkpoint_sha256": "110bc01a87b75ef54007127cac436a8f88ddb829c2d50d1687dd1a3896afaf54"
+    },
+    "C_SHARED": {
+      "receipt_files_verified": 580,
+      "thresholds": {
+        "C_RAW": 0.5,
+        "C_ENHANCED": 0.3,
+        "C_MEAN": 0.45
+      },
+      "checkpoint_sha256": "ac7a97b612d31233bd6f641a3fb6a00f40defe4a432f7b4c8d0d7a2dad785fc5"
+    }
+  },
+  "final_delivery_commit_recorded": false,
+  "clean_full_slano_replay_verified_by_this_check": false,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "lokrum_images_opened": 0,
+  "test_access_authorized": false
+}

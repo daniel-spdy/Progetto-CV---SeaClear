@@ -567,3 +567,16 @@ anche il replay completo CPU Colab è verificato:
 [esito e ricomposizione ZIP](daniel/giorno-11-colab-esito.md). La consegna
 `outputs/consegna-emilio-day11-slano.zip`, insieme all'avvio, contiene
 tutti gli 848 file della prima sessione e le metriche per Emilio.
+
+## Campagna finale Lokrum: predizioni e riproduzione
+
+La [consegna finale di Daniel](daniel/giorno-11-inferenza-lokrum.md)
+contiene tutte le cinque uscite sui cento ID test, nello stesso formato
+richiesto dal valutatore di Emilio. Il notebook dedicato è
+`notebooks/seaclear_lokrum.ipynb`, CPU, con `avvio-lokrum-ABC.zip` e SHA.
+Gli archivi sono in parti ricomponibili: usare `colab_archive_parts.py restore`
+con i manifest indicati nella nota. Il replay nel notebook locale è
+identico al primo export ufficiale. Anche la prova CPU Colab è ora verificata:
+[esito, coordinate e ricomposizione](daniel/giorno-11-lokrum-colab-esito.md).
+Nessun training, nessuna modifica alle scelte congelate e nessuna metrica
+di test calcolata da Daniel: riferimenti e valutazione restano a Emilio.

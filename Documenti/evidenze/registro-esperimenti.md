@@ -1368,3 +1368,53 @@ congelato. Questa sessione ha usato soltanto Slano, con zero aggiornamenti e
 budget 5/6. La valutazione dei 100 frame Lokrum attende l'export di Daniel.
 [Comandi e controlli](emilio/giorno-12-preparazione.md) ·
 [Rapporto del collaudo](emilio/giorno-12-collaudo-slano.json).
+
+## Campagna Lokrum di Daniel dopo la consegna originale di Emilio
+
+Base Git `c01b558`; protocollo congelato `06e80f7`. Confermati controllo
+incrociato Slano e Q3 di Emilio e ricezione dello ZIP RGB originale, SHA
+`757816ab7bca43475283eec80a2f3ffce77d53f7972e34ff3d1d8448425eb16a`,
+32.623.104 byte e 102 hash interni. Registro di accesso salvato prima
+dell'inferenza. Nessuna annotazione o maschera target test letta da Daniel.
+Nuova pipeline finale collaudata prima su Slano: 250 NPY/PNG identici e
+schema accettato dal valutatore di Emilio. Poi inferenza ufficiale sui
+cento Lokrum, CPU due thread, batch 2, seed 42 e lato 256.
+Tre migliori e cinque soglie invariati; verificati 500 NPY e PNG, geometrie
+e media C float32 esatta. Tempi A/B/C 12,012819 / 37,105533 / 49,233166 s;
+totale 100,457507 s.
+[Consegna e istruzioni](daniel/giorno-11-inferenza-lokrum.md),
+[tempi e hardware](daniel/giorno-12-lokrum-integrita-e-tempi.json).
+Un kernel Jupyter nuovo riproduce 500 NPY/PNG identici alla prima inferenza;
+1.651 file persistenti verificati e ripristino dei file controllato, senza
+ulteriore inferenza dalla copia ripristinata. Riferimento ufficiale protetto.
+Nuovo esito fisico Colab ancora da registrare. Stessa campagna, nessuna
+nuova selezione e zero nuovi addestramenti: totale 5/6. Metriche di test,
+Q3 finale e galleria assegnati a Emilio dopo la consegna delle predizioni.
+
+## Riproduzione CPU Colab di Lokrum verificata
+
+Sessione lokrum-replay-20261217T132412Z-d0769a5b, 2026-12-17 ore 13:37:50 UTC.
+Torch 2.14.1+cpu, torchvision 0.29.1+cpu, NumPy 2.4.6, Pillow 13.0.0,
+OpenCV headless 4.13.0.92. Tempi A/B/C 14,398981 / 50,518379 / 66,447977 s.
+ZIP 255.034.760 byte, SHA-256
+`3f9939d60bfbdaa2e37f20f214578ec21cbb2506444b461b010d430c21d7e234`.
+CRC e 1.652 hash verificati; il file aggiuntivo rispetto alla prova locale
+è receipt.json dell'avvio. Ricalcolati 500 confronti: massimo scarto
+8,702278137207031e-6 entro 1e-4. Undici pixel cambiati: A 3, C-RAW 4,
+C-MEAN 4, tutti nella banda numerica ammessa. Nessuna ground truth letta:
+l'effetto sulle metriche test resta da valutare a Emilio.
+[Esito](daniel/giorno-11-lokrum-colab-esito.md),
+[verifica indipendente](daniel/giorno-11-lokrum-colab-verifica.json).
+Archivio originale conservato; quattro parti e manifest/SHA condivisi in
+outputs/colab/, concatenazione verificata con gli stessi byte originali.
+Prima inferenza locale ufficiale e relativa consegna immutate.
+Nessun aggiornamento, budget 5/6. Completata la riproduzione di Daniel;
+restano valutazione e revisione finale di Emilio.
+
+Controllo finale prima del commit Lokrum: rimossi la copia temporanea
+di ripristino (643 file identici alla sessione persistente) e tre rapporti
+duplicati del blocco. Una copia del controllo del blocco è ora nelle
+evidenze. Conservati export ufficiale, sessioni, ZIP originali, checkpoint
+e collaudo Slano. Aggiornata soltanto la confezione di consegna con istruzioni
+e collegamenti portabili e prove Colab; avvio usato in Colab e predizioni
+ufficiali conservano gli stessi byte. Metriche di test ancora a Emilio.

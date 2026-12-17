@@ -1,0 +1,25 @@
+{
+  "status": "PASSED",
+  "campaign_id": "p12-cpu-v1-final-v1-lokrum",
+  "scientific_device": "cpu",
+  "images": 100,
+  "outputs": 5,
+  "official_delivery": {
+    "archive": "outputs/consegna-emilio-lokrum.zip",
+    "archive_bytes": 99604634,
+    "archive_sha256": "7a0862f39a7c8dd03bb314f6b367fe129a854fd5b499271171f45ea53e274071",
+    "receipt_files_verified": 1042,
+    "parts_manifest": "outputs/consegna-emilio-lokrum.zip.parts.json"
+  },
+  "colab_startup": {
+    "archive": "outputs/colab/avvio-lokrum-ABC.zip",
+    "archive_bytes": 155358478,
+    "archive_sha256": "f0ed235a1e94e809da5d2949a9ffc1b8035eab0a35e48e04b990fd6fdd1b7062",
+    "receipt_files_verified": 633,
+    "parts_manifest": "outputs/colab/avvio-lokrum-ABC.zip.parts.json"
+  },
+  "colab_execution_verified": true,
+  "test_metrics_computed": false,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0
+}

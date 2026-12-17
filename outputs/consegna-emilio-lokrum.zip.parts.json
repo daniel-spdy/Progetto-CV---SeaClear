@@ -1,0 +1,17 @@
+{
+  "archive_name": "consegna-emilio-lokrum.zip",
+  "archive_bytes": 99604634,
+  "archive_sha256": "7a0862f39a7c8dd03bb314f6b367fe129a854fd5b499271171f45ea53e274071",
+  "parts": [
+    {
+      "name": "consegna-emilio-lokrum.zip.part001",
+      "bytes": 80000000,
+      "sha256": "2ef94e93da8247a8028a37f98b4ef6f250c24b7dae9e7f062f0e3163364e0876"
+    },
+    {
+      "name": "consegna-emilio-lokrum.zip.part002",
+      "bytes": 19604634,
+      "sha256": "42b1418ef5c8184a2a129af24a086a369a9fe59c66f0f665c089f42ccd59e344"
+    }
+  ]
+}

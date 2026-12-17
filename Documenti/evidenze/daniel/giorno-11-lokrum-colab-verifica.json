@@ -1,0 +1,181 @@
+{
+  "status": "PASSED",
+  "archive": "outputs/colab/lokrum-replay-20261217T132412Z-d0769a5b.zip",
+  "archive_bytes": 255034760,
+  "archive_sha256": "3f9939d60bfbdaa2e37f20f214578ec21cbb2506444b461b010d430c21d7e234",
+  "receipt_files_verified": 1652,
+  "session": {
+    "status": "PASSED",
+    "timestamp_utc": "2026-12-17T13:37:50.028086+00:00",
+    "run_id": "lokrum-replay-20261217T132412Z-d0769a5b",
+    "device": "cpu",
+    "gpu_name": null,
+    "comparison_mode": "numerical",
+    "images": 100,
+    "comparisons": 500,
+    "optimizer_updates": 0,
+    "colab_execution_verified": true,
+    "persistence_kind": "google_drive"
+  },
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "numpy": "2.4.6",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "4.13.0.92"
+  },
+  "seconds_per_model": {
+    "A_RAW": 14.398980559000051,
+    "B_ENHANCED": 50.518378716999905,
+    "C_SHARED": 66.44797654899992
+  },
+  "independent_comparisons": 500,
+  "summaries": {
+    "A_RAW": {
+      "comparisons": 100,
+      "max_abs_probability_difference": 7.092952728271484e-06,
+      "changed_mask_pixels": 3,
+      "changed_images": 1,
+      "identical_class_masks": 99
+    },
+    "B_ENHANCED": {
+      "comparisons": 100,
+      "max_abs_probability_difference": 1.7881393432617188e-07,
+      "changed_mask_pixels": 0,
+      "changed_images": 0,
+      "identical_class_masks": 100
+    },
+    "C_RAW": {
+      "comparisons": 100,
+      "max_abs_probability_difference": 4.76837158203125e-06,
+      "changed_mask_pixels": 4,
+      "changed_images": 3,
+      "identical_class_masks": 97
+    },
+    "C_ENHANCED": {
+      "comparisons": 100,
+      "max_abs_probability_difference": 8.702278137207031e-06,
+      "changed_mask_pixels": 0,
+      "changed_images": 0,
+      "identical_class_masks": 100
+    },
+    "C_MEAN": {
+      "comparisons": 100,
+      "max_abs_probability_difference": 4.410743713378906e-06,
+      "changed_mask_pixels": 4,
+      "changed_images": 4,
+      "identical_class_masks": 96
+    }
+  },
+  "changed_pixels": [
+    {
+      "method": "A_RAW",
+      "sample_id": "seaclear_01846",
+      "pixels": 3,
+      "coordinates_yx": [
+        [
+          321,
+          1280
+        ],
+        [
+          430,
+          1468
+        ],
+        [
+          669,
+          263
+        ]
+      ]
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_01846",
+      "pixels": 2,
+      "coordinates_yx": [
+        [
+          89,
+          1213
+        ],
+        [
+          995,
+          640
+        ]
+      ]
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_03225",
+      "pixels": 1,
+      "coordinates_yx": [
+        [
+          809,
+          160
+        ]
+      ]
+    },
+    {
+      "method": "C_RAW",
+      "sample_id": "seaclear_04861",
+      "pixels": 1,
+      "coordinates_yx": [
+        [
+          888,
+          41
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_01846",
+      "pixels": 1,
+      "coordinates_yx": [
+        [
+          71,
+          954
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03249",
+      "pixels": 1,
+      "coordinates_yx": [
+        [
+          906,
+          227
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03367",
+      "pixels": 1,
+      "coordinates_yx": [
+        [
+          337,
+          46
+        ]
+      ]
+    },
+    {
+      "method": "C_MEAN",
+      "sample_id": "seaclear_03531",
+      "pixels": 1,
+      "coordinates_yx": [
+        [
+          105,
+          810
+        ]
+      ]
+    }
+  ],
+  "max_abs_probability_difference": 8.702278137207031e-06,
+  "changed_mask_pixels_total": 11,
+  "all_changes_within_threshold_band": true,
+  "C_mean_exact": true,
+  "ground_truth_read": false,
+  "test_metric_effects_computed": false,
+  "official_reference_overwritten": false,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0
+}

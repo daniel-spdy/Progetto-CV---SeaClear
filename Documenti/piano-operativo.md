@@ -428,14 +428,14 @@ La precedente anticipazione su quattro RGB è documentata nel giorno 10. Il repl
 **Daniel**
 
 - [x] Ripetere l'inferenza sui 50 Slano dal notebook e dai pesi: due kernel CPU nuovi, 250 NPY e PNG identici per esecuzione, ripresa e metriche verificate. Esecuzione CPU Colab completa verificata: 250 confronti numerici entro tolleranza, 11 pixel diversi di cui uno valido; riferimento locale invariato.
-- [ ] Dopo il controllo incrociato, produrre le predizioni finali di Lokrum con le configurazioni congelate.
+- [x] Produrre le cinque uscite sui 100 RGB Lokrum dopo il controllo incrociato: pipeline collaudata su Slano, accesso registrato, 500 NPY e PNG verificati, riproduzione nel notebook identica. Nessun uso di ground truth o nuovo training.
 
 **Verifica congiunta della giornata**
 
 - [x] Prova di ripartenza e verifica pulita completate, maschere di test verificate e accesso sperimentale a Lokrum registrato.
 
 Evidenze: [replay e ripresa di Daniel](evidenze/daniel/giorno-11-replay-slano.md), [esito completo CPU Colab](evidenze/daniel/giorno-11-colab-esito.md), [verifica pulita e preparazione di Emilio](evidenze/emilio/giorno-11-slano-e-apertura-lokrum.md). Commit congelato `06e80f7`. [Registro di accesso](evidenze/emilio/giorno-11-accesso-lokrum.json) e [hash delle due consegne Lokrum](evidenze/emilio/giorno-11-maschere-lokrum.json).
-Resta l'inferenza scientifica di Daniel sui 100 RGB del test, nella stessa campagna e con il profilo congelato. Zero nuovi addestramenti, budget 5/6.
+Inferenza scientifica di Daniel completata nella stessa campagna CPU: [consegna, verifiche e notebook](evidenze/daniel/giorno-11-inferenza-lokrum.md). Cinquecento NPY e PNG verificati; metriche finali ancora assegnate a Emilio. Anche il replay CPU Colab è verificato: [esito completo](evidenze/daniel/giorno-11-lokrum-colab-esito.md), 500 confronti entro tolleranza e 11 pixel diversi, riferimento locale invariato. Zero nuovi addestramenti, budget 5/6.
 
 ### Giorno 12
 
@@ -447,15 +447,15 @@ Resta l'inferenza scientifica di Daniel sui 100 RGB del test, nella stessa campa
 
 **Daniel**
 
-- [ ] Verificare integrità e geometria dei risultati.
-- [ ] Misurare tempi sui metodi fissati.
-- [ ] Eseguire gli stress test solo se inclusi nel protocollo congelato.
+- [x] Verificare integrità e geometria dei 500 NPY e PNG Lokrum, incluse soglie, indici, checkpoint e media C esatta.
+- [x] Misurare tempi CPU sui metodi fissati: A 12,012819 s, B 37,105533 s, C 49,233166 s; totale 100,457507 s con carico e controlli pesi.
+- [x] Stress test esclusi dal protocollo congelato: nessuna esecuzione prevista.
 
 **Verifica congiunta della giornata**
 
 - [ ] Metriche finali, denominatori, latenza e figure di errore.
 
-Evidenze: [preparazione e comandi di Emilio](evidenze/emilio/giorno-12-preparazione.md) e [rapporto del collaudo su Slano](evidenze/emilio/giorno-12-collaudo-slano.json). Per eseguire la valutazione finale servono ancora le cinque uscite Lokrum del Giorno 11 di Daniel. Il protocollo congelato esclude gli stress test.
+Evidenze: [preparazione e comandi di Emilio](evidenze/emilio/giorno-12-preparazione.md) e [rapporto del collaudo su Slano](evidenze/emilio/giorno-12-collaudo-slano.json). Le cinque uscite Lokrum di Daniel sono ora pronte nella [consegna finale](evidenze/daniel/giorno-11-inferenza-lokrum.md), con [integrità e tempi](evidenze/daniel/giorno-12-lokrum-integrita-e-tempi.json). La valutazione finale e la revisione dei casi restano a Emilio. Il protocollo congelato esclude gli stress test.
 
 ### Giorno 13
 

@@ -1,0 +1,38 @@
+{
+  "status": "PASSED",
+  "validation_split": "Slano",
+  "images": 50,
+  "identical_npy": 250,
+  "identical_png": 250,
+  "evaluator_schema_validated": true,
+  "delivery_commit": "06e80f7f5d01208db4317401cb545c5baa7bad0e",
+  "runtime_source_sha256_LF": {
+    "src/seaclear/__init__.py": "73ee898cbde74f4b3a53ac6f6db713666ee13e7d9fa7b76b238c88c338d0fac0",
+    "src/seaclear/model.py": "d2bfefef04b013bcfd8b57b6cdbaaa28c35b81a62f87691cc9e3e443b9b53488",
+    "src/seaclear/data.py": "85576aadaabc5c7df33b7ee5b08bd758c821de5caf21a87606d63169a68ecb9e",
+    "src/seaclear/enhancement.py": "a6363ee2ebb2016742eca5c797453dbe558a21953237b1d19892dea792dc82bd",
+    "src/seaclear/evaluate.py": "9dc3c19486eecab12dd1f45f288d4f49f7ea90a3bc27f639d5e20c8c3a32f0f2",
+    "src/seaclear/predict.py": "ded533eabe7b95305470058bd2387df112605efde643a090ca93af3f36f4e11f",
+    "src/seaclear/shared_views.py": "a5b0c9fbaa0ff4dd2b4719d1fa6d35ac6538574bf1762b9aec039f806bcba12c",
+    "src/seaclear/inference.py": "63a969602c71db0eb6e8084fcb19c47596359b507209c5a3779283289d22327e",
+    "src/seaclear/campaign.py": "4a12a1f37f4b0ea6d5fec1ac944c058e36ce4a92ea021ecf9dea17aa4d998ac8",
+    "scripts/run_campaign.py": "d58373a27613a02b43f04c45f846d4d16afc9560efd9dfa29be50be478a1db74",
+    "scripts/compare_inference.py": "9f20fb205993b7aac42b89c2b68fc0ca182d989f0effb7fae3be07c8ebb14f9b",
+    "scripts/inference_session.py": "c24af688a673f0bdcfb7db21aa785c979a3647deee2fcaad28543e1ee25f42fe",
+    "requirements-cpu.txt": "dc095730302891d862cab5fd290bde8bf2f5c3be50ba4d399cceb4ddd586f874",
+    "requirements-data.txt": "807aaa7f1bb13ce2af79fc552e7be1351a0a917ce3d8f13ba9f04d6b81091ef8",
+    "requirements-colab.txt": "b6cb11b96de639fc7e0b18ae5569b59acabb0179f7ac82db04892117ed035628",
+    "requirements-enhancement.txt": "8ae25c3a79d2d11c0ba8468fccc39326bd902958df6c3669ba99c71419b5e670"
+  },
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "4.13.0.92"
+  },
+  "seconds": 48.847849800018594,
+  "optimizer_updates": 0,
+  "network_training_budget_consumed": 0,
+  "test_images_decoded": 0
+}

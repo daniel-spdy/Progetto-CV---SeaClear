@@ -1,0 +1,17 @@
+{
+  "status": "REGISTERED_FOR_FROZEN_RGB_INFERENCE",
+  "recorded_utc": "2026-12-17T12:39:03.132132+00:00",
+  "responsible": "Daniel Spedicato",
+  "authorization_context": "Perimetro finale gia approvato da Daniel, controllo incrociato Slano di Emilio completato e richiesta di proseguire dopo la consegna originale.",
+  "campaign_id": "p12-cpu-v1-final-v1-lokrum",
+  "delivery_commit": "06e80f7f5d01208db4317401cb545c5baa7bad0e",
+  "protocol_sha256_LF": "e1fd846743f664662ae5c3cd06a1bb2634d691fda7230fff0ae21c97959e4830",
+  "test_manifest_sha256": "ceb81fc96ce2b0ab0ad80c98e6d29cb972bef9a20a0a73cbb4a966a88b5e3cb4",
+  "emilio_access_record": "Documenti/evidenze/emilio/giorno-11-accesso-lokrum.json",
+  "scope": "100_frozen_Lokrum_RGB_only_inference_no_ground_truth",
+  "scientific_device": "cpu",
+  "git_base": "c01b558cdc14e64ccd290e8d659cc143ad793f8c",
+  "test_predictions_generated_this_increment": 0,
+  "test_annotations_read_this_increment": 0,
+  "optimizer_updates": 0
+}
