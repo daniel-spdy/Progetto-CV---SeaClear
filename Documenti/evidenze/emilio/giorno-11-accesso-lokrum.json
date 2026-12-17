@@ -1,0 +1,16 @@
+{
+  "status": "REGISTERED_FOR_DAY11_MASK_PREPARATION",
+  "recorded_utc": "2026-12-17T11:51:42.388311+00:00",
+  "authorization": "Emilio requested Day 11 in the active session after the Day 10 handoff.",
+  "freeze_id": "p12-cpu-v1-final-v1",
+  "campaign_id": "p12-cpu-v1-final-v1-lokrum",
+  "delivery_commit": "06e80f7f5d01208db4317401cb545c5baa7bad0e",
+  "protocol_sha256_LF": "e1fd846743f664662ae5c3cd06a1bb2634d691fda7230fff0ae21c97959e4830",
+  "test_manifest_sha256": "ceb81fc96ce2b0ab0ad80c98e6d29cb972bef9a20a0a73cbb4a966a88b5e3cb4",
+  "scope": "selected_Lokrum_100_RGB_and_ground_truth_packaging",
+  "clean_slano_evidence": "Documenti/evidenze/emilio/giorno-11-verifica-slano.json",
+  "clean_slano_evidence_sha256": "abed014122e6762efbcfc79b63ee3a8f451116e262df8ccf8d6fc4977e8914b6",
+  "scientific_inference_device": "cpu",
+  "optimization_run_budget_consumed": 5,
+  "test_images_read_before_this_record": 0
+}

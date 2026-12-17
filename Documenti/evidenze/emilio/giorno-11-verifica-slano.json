@@ -1,0 +1,86 @@
+{
+  "status": "PASSED",
+  "clean_worktree_commit": "e52047aabdb620624292b348f7027b1a03f29b9e",
+  "delivery_commit": "06e80f7f5d01208db4317401cb545c5baa7bad0e",
+  "registered_lock_verified": true,
+  "freeze_sha256_LF": "e1fd846743f664662ae5c3cd06a1bb2634d691fda7230fff0ae21c97959e4830",
+  "locked_sources": 28,
+  "device": "cpu",
+  "slano_images": 50,
+  "fresh_cpu_kernels": 2,
+  "identical_probability_maps_per_kernel": 250,
+  "identical_masks_per_kernel": 250,
+  "daniel_session_files_verified": 848,
+  "colab_files_verified": 849,
+  "colab_changed_pixels": 11,
+  "colab_changed_valid_pixels": 1,
+  "q3_clean_replay": {
+    "status": "PASSED",
+    "scope": "clean_Slano_replay",
+    "images": 50,
+    "valid_pixels": 9009753,
+    "curve_points_match": 400,
+    "indicators_and_operating_thresholds_identical": true,
+    "optimizer_updates": 0
+  },
+  "five_metrics_and_ten_domain_size_tables_match": true,
+  "globals": {
+    "A_RAW": {
+      "tp": 8415074,
+      "fp": 512023,
+      "fn": 34822,
+      "tn": 47834,
+      "valid_pixels": 9009753,
+      "iou": 0.9389812605983161,
+      "dice": 0.9685305161830934,
+      "precision": 0.942643952451732,
+      "recall": 0.995879002534469
+    },
+    "B_ENHANCED": {
+      "tp": 8449896,
+      "fp": 559857,
+      "fn": 0,
+      "tn": 0,
+      "valid_pixels": 9009753,
+      "iou": 0.937861004624655,
+      "dice": 0.9679342351040391,
+      "precision": 0.937861004624655,
+      "recall": 1.0
+    },
+    "C_RAW": {
+      "tp": 8357197,
+      "fp": 431888,
+      "fn": 92699,
+      "tn": 127969,
+      "valid_pixels": 9009753,
+      "iou": 0.9409367532468702,
+      "dice": 0.9695697210873427,
+      "precision": 0.9508608689072867,
+      "recall": 0.9890295691213241
+    },
+    "C_ENHANCED": {
+      "tp": 8444176,
+      "fp": 544226,
+      "fn": 5720,
+      "tn": 15631,
+      "valid_pixels": 9009753,
+      "iou": 0.9388549543802052,
+      "dice": 0.9684633213631284,
+      "precision": 0.939452418794798,
+      "recall": 0.9993230685916135
+    },
+    "C_MEAN": {
+      "tp": 8378874,
+      "fp": 464633,
+      "fn": 71022,
+      "tn": 95224,
+      "valid_pixels": 9009753,
+      "iou": 0.9399121366928079,
+      "dice": 0.9690254717362453,
+      "precision": 0.9474605493047046,
+      "recall": 0.9915949261387359
+    }
+  },
+  "optimizer_updates": 0,
+  "lokrum_images_used_in_verification": 0
+}

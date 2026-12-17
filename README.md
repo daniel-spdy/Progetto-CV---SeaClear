@@ -20,3 +20,5 @@
 - [Giorno 8, confronto A/B e proposta sulle estensioni](Documenti/evidenze/emilio/giorno-08-confronto-e-decisione.md)
 - [Giorno 9, verifica di C e affidabilità su Slano](Documenti/evidenze/emilio/giorno-09-C-e-affidabilita.md)
 - [Giorno 10, confronto finale su Slano e verbale proposto](Documenti/evidenze/emilio/giorno-10-verbale-congelamento.md)
+- [Giorno 11, verifica pulita di Slano e maschere di Lokrum](Documenti/evidenze/emilio/giorno-11-slano-e-apertura-lokrum.md)
+- [Giorno 12, preparazione della valutazione di Lokrum](Documenti/evidenze/emilio/giorno-12-preparazione.md)

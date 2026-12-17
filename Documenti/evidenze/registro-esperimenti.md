@@ -1274,6 +1274,20 @@ Il verbale tiene aperti approvazione congiunta e commit finale. La verifica
 completa da copia pulita resta al giorno 11. Zero nuovi addestramenti,
 budget 5/6. [Verbale e impronte](emilio/giorno-10-verbale-congelamento.md).
 
+## 2026-12-17 — Giorno 11 di Emilio, replay pulito e maschere di test
+
+Ricostruita la consegna locale di Daniel con 848 impronte. Verificato il
+congelamento `06e80f7` e ripetuti due kernel CPU da worktree pulita, ciascuno
+con 250 NPY e 250 PNG identici. Ricalcolate le metriche e le dieci tabelle
+su Slano, i 400 punti Q3 e i tagli congelati. Confermato anche il controllo
+Colab con 11 pixel diversi, di cui uno valido.
+
+Dopo il controllo incrociato è stato registrato l'accesso alla campagna
+`p12-cpu-v1-final-v1-lokrum`. Generati 100 RGB verificati e 500 PNG binari
+con il criterio approvato. Due archivi separano gli ingressi per l'inferenza
+dal materiale di valutazione. Campagna pronta per le predizioni di Daniel.
+Zero aggiornamenti, budget 5/6. [Prova e consegna](emilio/giorno-11-slano-e-apertura-lokrum.md).
+
 ## Revisione del commit Emilio 9cbfd9a e blocco del giorno 10
 
 Daniel ha approvato il perimetro proposto da Emilio: confronto principale
@@ -1342,3 +1356,15 @@ Conservati sessioni complete, checkpoint, metriche, pannelli e originali.
 La consegna dei risultati include ora anche le evidenze Colab verificate;
 il vecchio notebook di avvio resta lo snapshot effettivamente eseguito.
 Il notebook sorgente differisce soltanto nel messaggio finale sul congelamento.
+
+## Giorno 12 di Emilio — collaudo della valutazione finale su Slano
+
+Il 2026-12-17 il valutatore ha riprodotto sui 50 frame Slano le metriche
+globali delle cinque uscite e del riferimento tutto-rifiuto, le dieci tabelle
+per dominio e dimensione e i 400 punti delle curve Q3. Ha generato 300 righe
+per immagine e una galleria con cinque esempi selezionati automaticamente.
+Le soglie di segmentazione e i tagli operativi Q3 provengono dal protocollo
+congelato. Questa sessione ha usato soltanto Slano, con zero aggiornamenti e
+budget 5/6. La valutazione dei 100 frame Lokrum attende l'export di Daniel.
+[Comandi e controlli](emilio/giorno-12-preparazione.md) ·
+[Rapporto del collaudo](emilio/giorno-12-collaudo-slano.json).

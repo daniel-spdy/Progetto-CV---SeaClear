@@ -404,26 +404,26 @@ Evidenze salvate o note:
 **Daniel**
 
 - [x] Chiudere la decisione sul gate: escluso insieme alla fusione adattiva dal perimetro di Emilio approvato da Daniel; mantenute le tre viste C e Q3 senza gate.
-- [x] Bloccare checkpoint, configurazioni e soglie in `configs/final_protocol.json`: tre migliori, cinque soglie operative e tagli Q3 verificati. Commit di consegna ancora da registrare.
+- [x] Bloccare checkpoint, configurazioni e soglie in `configs/final_protocol.json`: tre migliori, cinque soglie operative e tagli Q3 verificati. Commit di consegna registrato al giorno 11.
 - [x] Preparare il percorso di inferenza pulito: pesi A/B/C e notebook verificati in due kernel CPU; primo avvio Colab su Tesla T4 e archivio verificati; ripresa Colab e secondo archivio verificati, correzione Dopamine confermata da Daniel.
 
 **Verifica congiunta della giornata**
 
-- [x] Perimetro del verbale di Emilio approvato da Daniel; metodi e configurazione con hash bloccati. Vedi revisione di Daniel; commit effettivo e prova pulita Slano ancora necessari prima del test.
+- [x] Perimetro del verbale di Emilio approvato da Daniel. Metodi e configurazione con hash bloccati, con registrazione e prova pulita al giorno 11.
 
 Evidenze: [inferenza autonoma e istruzioni Colab](evidenze/daniel/giorno-10-inferenza-pulita.md), [verifica locale](evidenze/daniel/giorno-10-inferenza-verifica.json), [pacchetto](evidenze/daniel/giorno-10-inferenza-consegna.json). Quattro RGB Slano, cinque uscite, nessun aggiornamento. [Esito Colab riportato](evidenze/daniel/giorno-10-inferenza-colab-esito.json): Tesla T4, confronto numerico PASSED. [ZIP e confronti verificati localmente](evidenze/daniel/giorno-10-inferenza-colab-verifica.json); [ripresa Colab e secondo ZIP verificati](evidenze/daniel/giorno-10-inferenza-colab-ripresa-verifica.json); perimetro successivamente approvato nella revisione seguente; commit finale, prova completa Slano e accesso a Lokrum ancora pendenti.
 
 Emilio ha fissato la proposta nel [rapporto con hash, metodi, metriche e soglie](evidenze/emilio/giorno-10-congelamento-proposto.json).
-Daniel ha approvato i metodi e il perimetro Q3. [Revisione e blocco](evidenze/daniel/giorno-10-revisione-e-blocco.md), [verifica incrociata](evidenze/daniel/giorno-10-allineamento-emilio.json) e [controllo del blocco](evidenze/daniel/giorno-10-blocco-finale-verifica.json). Restano il commit finale e la prova pulita del giorno 11. Lokrum resta riservato. Budget 5/6.
+Daniel ha approvato i metodi e il perimetro Q3. [Revisione e blocco](evidenze/daniel/giorno-10-revisione-e-blocco.md), [verifica incrociata](evidenze/daniel/giorno-10-allineamento-emilio.json) e [controllo del blocco](evidenze/daniel/giorno-10-blocco-finale-verifica.json). Commit `06e80f7` registrato e prova pulita documentata al giorno 11. Budget 5/6.
 
 ### Giorno 11
 
-La precedente anticipazione su quattro RGB è documentata nel giorno 10. Il replay completo sui cinquanta Slano è ora verificato localmente e in Colab, come indicato sotto. Lokrum resta chiuso.
+La precedente anticipazione su quattro RGB è documentata nel giorno 10. Il replay completo sui cinquanta Slano è verificato localmente e in Colab. Dopo il controllo incrociato, Emilio ha registrato l'accesso e preparato i riferimenti di Lokrum.
 
 **Emilio**
 
-- [ ] Ripetere la valutazione su Slano da una copia pulita.
-- [ ] Dopo il controllo incrociato, generare le maschere di Lokrum con le regole già congelate.
+- [x] Ripetere la valutazione su Slano da una copia pulita. Cinque uscite e Q3 riprodotti con lo stesso supporto e le stesse soglie.
+- [x] Dopo il controllo incrociato, generare e verificare le 500 maschere dei 100 ID Lokrum con le regole congelate.
 
 **Daniel**
 
@@ -432,14 +432,16 @@ La precedente anticipazione su quattro RGB è documentata nel giorno 10. Il repl
 
 **Verifica congiunta della giornata**
 
-- [ ] Prova di ripartenza, maschere di test e accesso sperimentale a Lokrum registrato.
+- [x] Prova di ripartenza e verifica pulita completate, maschere di test verificate e accesso sperimentale a Lokrum registrato.
 
-Evidenze: [replay completo e istruzioni](evidenze/daniel/giorno-11-replay-slano.md), [due kernel e ripresa](evidenze/daniel/giorno-11-notebook-verifica.json), [metriche e domini](evidenze/daniel/giorno-11-metriche-verifica.json), [ricostruzione della consegna](evidenze/daniel/giorno-11-trasporto-verifica.json). Commit congelato registrato: `06e80f7`. [Esito completo CPU Colab verificato](evidenze/daniel/giorno-11-colab-esito.md). Restano il controllo incrociato di Emilio e la campagna Lokrum; zero nuovi addestramenti, budget 5/6.
+Evidenze: [replay e ripresa di Daniel](evidenze/daniel/giorno-11-replay-slano.md), [esito completo CPU Colab](evidenze/daniel/giorno-11-colab-esito.md), [verifica pulita e preparazione di Emilio](evidenze/emilio/giorno-11-slano-e-apertura-lokrum.md). Commit congelato `06e80f7`. [Registro di accesso](evidenze/emilio/giorno-11-accesso-lokrum.json) e [hash delle due consegne Lokrum](evidenze/emilio/giorno-11-maschere-lokrum.json).
+Resta l'inferenza scientifica di Daniel sui 100 RGB del test, nella stessa campagna e con il profilo congelato. Zero nuovi addestramenti, budget 5/6.
 
 ### Giorno 12
 
 **Emilio**
 
+- [x] Preparare e collaudare su Slano il valutatore e la galleria per Lokrum.
 - [ ] Eseguire valutazione complessiva e disaggregata.
 - [ ] Selezionare successi e fallimenti rappresentativi.
 
@@ -453,7 +455,7 @@ Evidenze: [replay completo e istruzioni](evidenze/daniel/giorno-11-replay-slano.
 
 - [ ] Metriche finali, denominatori, latenza e figure di errore.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze: [preparazione e comandi di Emilio](evidenze/emilio/giorno-12-preparazione.md) e [rapporto del collaudo su Slano](evidenze/emilio/giorno-12-collaudo-slano.json). Per eseguire la valutazione finale servono ancora le cinque uscite Lokrum del Giorno 11 di Daniel. Il protocollo congelato esclude gli stress test.
 
 ### Giorno 13
 

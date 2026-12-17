@@ -1,0 +1,34 @@
+{
+  "status": "PASSED",
+  "campaign_id": "p12-cpu-v1-final-v1-lokrum",
+  "delivery_commit": "06e80f7f5d01208db4317401cb545c5baa7bad0e",
+  "access_log_sha256": "4d6631c29a3d00dfeb4db217526fc8226265b4ea4371df1704a7df7f415dcf7f",
+  "test_manifest_sha256": "ceb81fc96ce2b0ab0ad80c98e6d29cb972bef9a20a0a73cbb4a966a88b5e3cb4",
+  "source_annotations_sha256": "86ec4dd27ef4ef57cd1e8099022b4a8bd4581743790995cab47057cba4c47103",
+  "images": 100,
+  "masks_verified": 500,
+  "groups": [
+    "target",
+    "valid",
+    "bio",
+    "robot",
+    "conflict"
+  ],
+  "validity_policy": "annotated_only_exclude_cross_group_overlap_v1",
+  "script_sha256": "c7653da73b6f316f5790042e966340be54f58cfeb6a566968344af51596da099",
+  "evaluation_archive": {
+    "name": "pacchetto-lokrum-valutazione.zip",
+    "sha256": "82315ba70c0e973a33f4fe6a01e9220cdc1e8a175eb797a8919aa782a1a60e92",
+    "bytes": 33288642,
+    "receipt_files": 605
+  },
+  "rgb_only_archive": {
+    "name": "ingressi-rgb-lokrum.zip",
+    "sha256": "757816ab7bca43475283eec80a2f3ffce77d53f7972e34ff3d1d8448425eb16a",
+    "bytes": 32623104,
+    "receipt_files": 102
+  },
+  "generated_test_predictions": 0,
+  "test_metrics_computed": false,
+  "optimizer_updates": 0
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASSED",
+  "split": "val",
+  "site": "Slano",
+  "images": 50,
+  "freeze_id": "p12-cpu-v1-final-v1",
+  "q3_evaluable": true,
+  "iou_B_minus_A_pp": -0.11202559736610551,
+  "gallery": {
+    "seaclear_00512": "B migliora rispetto ad A",
+    "seaclear_00645": "B peggiora rispetto ad A",
+    "seaclear_03921": "Rifiuti persi",
+    "seaclear_01144": "Rifiuti recuperati",
+    "seaclear_01430": "Falsi positivi bio"
+  },
+  "optimizer_updates": 0,
+  "prediction_input_manifest_sha256": "1e9584518831c5ba2735fd8437d735852eea15f2513d9807e12df67cb7a2542c",
+  "prediction_report_sha256": "2aacd4794bf13a100b5bf1b72da0735eb0da04cd6aae120fe58bcd4084a6f32e",
+  "evaluation_script_sha256": "c9e209b3f7cc9625eb701b4d54a93c472ef10c7d8cf27b0fa03760b1173a3109"
+}
