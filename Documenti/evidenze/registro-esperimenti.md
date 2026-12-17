@@ -1458,3 +1458,16 @@ versione Python e impronte registrate nel rapporto.
 Nuovi addestramenti e inferenze: zero. Budget invariato 5/6.
 Completate le due attività di Daniel del giorno 13; discussione di Emilio
 e verifica congiunta ancora da completare.
+
+## Giorno 13 di Emilio — discussione di errori e limiti
+
+Ricontrollate le impronte del Giorno 12, i conteggi per immagine e le
+annotazioni dei casi illustrati. Il supporto valido di Lokrum è il 3,01%
+dei pixel originali. Tutti i pixel robot validi provengono da Bluerobotics
+HD. Il richiamo per istanza dei piccoli rifiuti supera il 99% per A e B,
+mentre nei frame di sola fascia piccola i falsi positivi limitano l'IoU a
+circa 0,261. Documentati copertura delle annotazioni, composizione dei
+denominatori, unità di raggruppamento e portata del singolo test geografico.
+Completate le due attività individuali di Emilio. Resta la conferma
+congiunta del testo conclusivo e dei limiti. Budget 5/6.
+[Analisi di Emilio](emilio/giorno-13-errori-e-limiti.md).

@@ -23,3 +23,4 @@
 - [Giorno 11, verifica pulita di Slano e maschere di Lokrum](Documenti/evidenze/emilio/giorno-11-slano-e-apertura-lokrum.md)
 - [Giorno 12, preparazione della valutazione di Lokrum](Documenti/evidenze/emilio/giorno-12-preparazione.md)
 - [Giorno 12, risultati finali di Lokrum e galleria degli errori](Documenti/evidenze/emilio/giorno-12-risultati-lokrum.md)
+- [Giorno 13, discussione di Emilio su errori e limiti del test](Documenti/evidenze/emilio/giorno-13-errori-e-limiti.md)

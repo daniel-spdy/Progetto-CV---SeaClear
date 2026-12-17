@@ -461,8 +461,8 @@ Evidenze del giorno: [risultati finali e riproduzione](evidenze/emilio/giorno-12
 
 **Emilio**
 
-- [ ] Spiegare errori su organismi e robot, piccoli oggetti e differenze fra telecamere.
-- [ ] Scrivere i limiti delle annotazioni e del test geografico.
+- [x] Spiegare errori su organismi e robot, piccoli oggetti e differenze fra telecamere con casi e denominatori verificati.
+- [x] Scrivere i limiti delle annotazioni e del test geografico.
 
 **Daniel**
 
@@ -473,7 +473,7 @@ Evidenze del giorno: [risultati finali e riproduzione](evidenze/emilio/giorno-12
 
 - [ ] Tabelle, galleria, conclusioni e limiti concordati.
 
-Evidenze: [interpretazione di Daniel e consegna a Emilio](evidenze/daniel/giorno-13-interpretazione-finale.md), [confronto e costi](evidenze/daniel/giorno-13/confronto-e-costi.csv), [trasferimento Q3](evidenze/daniel/giorno-13/trasferimento-q3.csv) e [ricontrollo delle tabelle ricevute](evidenze/daniel/giorno-13/verifica.json). Otto hash, 28 file congelati, 600 righe per immagine, 30 aggregazioni per dominio e 400 punti delle curve verificati. Discussione di Emilio e revisione congiunta ancora aperte. Nessun nuovo training o inferenza.
+Evidenze: [errori e limiti discussi da Emilio](evidenze/emilio/giorno-13-errori-e-limiti.md), [interpretazione di Daniel](evidenze/daniel/giorno-13-interpretazione-finale.md), [confronto e costi](evidenze/daniel/giorno-13/confronto-e-costi.csv), [trasferimento Q3](evidenze/daniel/giorno-13/trasferimento-q3.csv) e [ricontrollo delle tabelle](evidenze/daniel/giorno-13/verifica.json). Completate le attività individuali. Resta la conferma congiunta del testo conclusivo e dei limiti. Nessun nuovo training o inferenza.
 
 ### Giorno 14
 
