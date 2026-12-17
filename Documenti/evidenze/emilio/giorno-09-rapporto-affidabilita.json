@@ -1,0 +1,170 @@
+{
+  "status": "PASSED",
+  "site": "Slano",
+  "images": 50,
+  "data_sha256": {
+    "manifest": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+    "receipt": "5df39abf60bd771c7dd60c6ed5ca94a7f07d42606cfd567c2fe94ef6176d3c3d"
+  },
+  "checkpoint_sha256": "ac7a97b612d31233bd6f641a3fb6a00f40defe4a432f7b4c8d0d7a2dad785fc5",
+  "best_epoch": 7,
+  "identical_npy_on_replay": 150,
+  "identical_png_on_replay": 150,
+  "exact_mean_images": 50,
+  "methods": [
+    {
+      "method": "C_RAW",
+      "threshold": 0.5,
+      "tp": 8357197,
+      "fp": 431888,
+      "fn": 92699,
+      "tn": 127969,
+      "valid_pixels": 9009753,
+      "iou": 0.9409367532468702,
+      "dice": 0.9695697210873427,
+      "precision": 0.9508608689072867,
+      "recall": 0.9890295691213241,
+      "negative_groups": {
+        "bio": {
+          "fp": 431888,
+          "denominator": 559857,
+          "fp_rate": 0.7714255604556164
+        },
+        "robot": {
+          "fp": 0,
+          "denominator": 0,
+          "fp_rate": null
+        }
+      }
+    },
+    {
+      "method": "C_ENHANCED",
+      "threshold": 0.3,
+      "tp": 8444176,
+      "fp": 544226,
+      "fn": 5720,
+      "tn": 15631,
+      "valid_pixels": 9009753,
+      "iou": 0.9388549543802052,
+      "dice": 0.9684633213631284,
+      "precision": 0.939452418794798,
+      "recall": 0.9993230685916135,
+      "negative_groups": {
+        "bio": {
+          "fp": 544226,
+          "denominator": 559857,
+          "fp_rate": 0.9720803705231872
+        },
+        "robot": {
+          "fp": 0,
+          "denominator": 0,
+          "fp_rate": null
+        }
+      }
+    },
+    {
+      "method": "C_MEAN",
+      "threshold": 0.45,
+      "tp": 8378874,
+      "fp": 464633,
+      "fn": 71022,
+      "tn": 95224,
+      "valid_pixels": 9009753,
+      "iou": 0.9399121366928079,
+      "dice": 0.9690254717362453,
+      "precision": 0.9474605493047046,
+      "recall": 0.9915949261387359,
+      "negative_groups": {
+        "bio": {
+          "fp": 464633,
+          "denominator": 559857,
+          "fp_rate": 0.8299137101081169
+        },
+        "robot": {
+          "fp": 0,
+          "denominator": 0,
+          "fp_rate": null
+        }
+      }
+    }
+  ],
+  "reference": "C_MEAN",
+  "reference_threshold": 0.45,
+  "valid_pixels": 9009753,
+  "error_pixels": 535655,
+  "debris_pixels": 8449896,
+  "bio_pixels": 559857,
+  "bio_error_pixels": 464633,
+  "robot_pixels": 0,
+  "uncertainty_weight_entropy": 0.5,
+  "operating_target_coverage": 0.8,
+  "ranking_ties": "expected_random_order_within_equal_scores",
+  "operating_threshold_rule": "retain_scores_less_than_or_equal_to_cutoff",
+  "indicators": [
+    {
+      "indicator": "entropia",
+      "auroc": 0.8693753251912466,
+      "average_precision": 0.3293549702736582,
+      "aurc": 0.016448967149833023,
+      "target_coverage": 0.8,
+      "coverage": 0.7999999556036664,
+      "risk": 0.016186210442517706,
+      "error_capture": 0.7821974965229486,
+      "debris_coverage": 0.8391979025540669,
+      "bio_coverage": 0.2083871417165455,
+      "bio_fp_rate_retained": 1.0,
+      "max_retained_score": 0.7675461173057556
+    },
+    {
+      "indicator": "disaccordo",
+      "auroc": 0.733739450373824,
+      "average_precision": 0.15154825084095958,
+      "aurc": 0.028391137778843133,
+      "target_coverage": 0.8,
+      "coverage": 0.7999999556036664,
+      "risk": 0.03912385495606011,
+      "error_capture": 0.47354733923887576,
+      "debris_coverage": 0.8184146881807776,
+      "bio_coverage": 0.5220672421707686,
+      "bio_fp_rate_retained": 0.7696581737562568,
+      "max_retained_score": 0.11211085319519043
+    },
+    {
+      "indicator": "combinato",
+      "auroc": 0.8460298367174139,
+      "average_precision": 0.23346102741488942,
+      "aurc": 0.018323095739915776,
+      "target_coverage": 0.8,
+      "coverage": 0.7999999556036664,
+      "risk": 0.017507695133689855,
+      "error_capture": 0.7644155286518375,
+      "debris_coverage": 0.8380706697455211,
+      "bio_coverage": 0.2254004147487662,
+      "bio_fp_rate_retained": 1.0,
+      "max_retained_score": 0.4490133821964264
+    },
+    {
+      "indicator": "casuale_atteso",
+      "auroc": 0.5,
+      "average_precision": 0.05945279520981319,
+      "aurc": 0.05945279520981319,
+      "target_coverage": 0.8,
+      "coverage": 0.8,
+      "risk": 0.05945279520981318,
+      "error_capture": 0.2,
+      "debris_coverage": 0.8,
+      "bio_coverage": 0.8,
+      "bio_fp_rate_retained": 0.8299137101081169,
+      "max_retained_score": null
+    }
+  ],
+  "analysis_source_sha256": "7480e22e8c8965f5aac9d29a5f10862cf0525976c173b653ddbf28099fad7d98",
+  "reliability_source_sha256": "f198841c2cbd081fbc35f225ae8ce22b04c1d7828c07ad1e8d57f6a8920920b5",
+  "versions": {
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "pycocotools": "2.0.11",
+    "matplotlib": "3.11.2"
+  },
+  "optimizer_updates": 0
+}

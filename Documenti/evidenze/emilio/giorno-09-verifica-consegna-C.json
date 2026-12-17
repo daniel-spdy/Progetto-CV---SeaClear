@@ -1,0 +1,20 @@
+{
+  "status": "PASSED",
+  "archive_verified_entries": 580,
+  "common_AB_configuration_and_train_order": true,
+  "checkpoint_best_sha256": "ac7a97b612d31233bd6f641a3fb6a00f40defe4a432f7b4c8d0d7a2dad785fc5",
+  "checkpoint_last_sha256": "1b68f7c3785ea6ec722ddde108ef52a457cbb3a4af8c76d14586c6ecf69dd3bc",
+  "selected_epoch": 7,
+  "checkpoint_iou": 0.9396674366481994,
+  "thresholds": {
+    "C_RAW": 0.5,
+    "C_ENHANCED": 0.3,
+    "C_MEAN": 0.45
+  },
+  "updates_by_view": {
+    "C_RAW": 1000,
+    "C_ENHANCED": 1000
+  },
+  "all_three_pixel_domain_size_reports_reproduced": true,
+  "new_training_runs": 0
+}

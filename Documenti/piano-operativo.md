@@ -361,7 +361,7 @@ e margine di lavoro esplicito, ora registrati nel successivo verbale di decision
 
 **Emilio**
 
-- [ ] Se C è attivo, preparare media 50/50, confronto delle viste e valutazione dell'incertezza su Slano con dati sintetici o predizioni disponibili. Altrimenti approfondire falsi positivi e differenze A/B.
+- [x] Verificare la media 50/50 e confrontare le tre viste di C su Slano. Valutare entropia, disaccordo e combinato a maschera C-MEAN fissata, con confronto casuale e coperture per gruppo.
 
 **Daniel**
 
@@ -369,7 +369,7 @@ e margine di lavoro esplicito, ora registrati nel successivo verbale di decision
 
 **Verifica congiunta della giornata**
 
-- [ ] Predizioni allineate delle due viste oppure A/B consolidato.
+- [x] Predizioni C allineate sui 50 ID Slano, media esatta e ricalcolo riprodotto nelle due copie.
 
 Evidenze salvate o note:
 
@@ -386,16 +386,20 @@ Evidenze salvate o note:
   supporto robot nullo. Budget 5/6, Lokrum chiuso.
 - [Collaudo portabile](evidenze/daniel/giorno-09-C-verifica-portabilita.json)
   e [ricalcolo dagli indici ricevuti](evidenze/daniel/giorno-09-C-verifica-trasporto.json)
-  superati. Ricezione e analisi delle tre viste nella copia di Emilio,
-  affidabilità e verifica congiunta restano aperte.
+  superati.
+- Emilio: [verifica delle tre viste e affidabilità](evidenze/emilio/giorno-09-C-e-affidabilita.md).
+  Verificati 580 hash, 150 NPY e 150 PNG riprodotti identici. L'entropia
+  ottiene AUROC 0,8694 e rischio 1,62% a copertura circa 80%. A quel punto
+  mantiene il 20,84% dei pixel bio, tutti predetti come rifiuto. Scelte finali
+  e soglie da congelare al giorno 10. Budget 5/6.
 
 ### Giorno 10
 
 **Emilio**
 
-- [ ] Chiudere i confronti su Slano.
-- [ ] Verificare metriche, soglie operative e fasce di dimensione.
-- [ ] Scrivere il verbale di congelamento con Daniel.
+- [x] Chiudere i [confronti su Slano](evidenze/emilio/giorno-10-slano-ABC.csv) per le cinque uscite e il riferimento tutto rifiuto.
+- [x] Verificare metriche, soglie operative e fasce di dimensione sui file consegnati e nel ricalcolo.
+- [x] Integrare la bozza di Daniel con il [verbale di Emilio](evidenze/emilio/giorno-10-verbale-congelamento.md), pronto per la revisione congiunta.
 
 **Daniel**
 
@@ -408,6 +412,10 @@ Evidenze salvate o note:
 - [ ] Verbale di congelamento, elenco dei metodi finali e config con hash.
 
 Evidenze: [inferenza autonoma e istruzioni Colab](evidenze/daniel/giorno-10-inferenza-pulita.md), [verifica locale](evidenze/daniel/giorno-10-inferenza-verifica.json), [pacchetto](evidenze/daniel/giorno-10-inferenza-consegna.json). Quattro RGB Slano, cinque uscite, nessun aggiornamento. [Esito Colab riportato](evidenze/daniel/giorno-10-inferenza-colab-esito.json): Tesla T4, confronto numerico PASSED. [ZIP e confronti verificati localmente](evidenze/daniel/giorno-10-inferenza-colab-verifica.json); [ripresa Colab e secondo ZIP verificati](evidenze/daniel/giorno-10-inferenza-colab-ripresa-verifica.json); congelamento congiunto e Lokrum pendenti.
+
+Emilio ha fissato la proposta nel [rapporto con hash, metodi, metriche e soglie](evidenze/emilio/giorno-10-congelamento-proposto.json).
+Restano l'approvazione congiunta dei metodi e del perimetro Q3, il commit finale
+e la prova pulita del giorno 11. Lokrum resta riservato. Budget 5/6.
 
 ### Giorno 11
 

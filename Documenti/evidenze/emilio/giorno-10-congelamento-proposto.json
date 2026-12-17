@@ -1,0 +1,726 @@
+{
+  "status": "PROPOSED_BY_EMILIO_AWAITING_JOINT_APPROVAL",
+  "date": "2026-12-17",
+  "git_base_at_verification": "4d1a937a3ea398cf2e84c2280475b7314574c791",
+  "approved_delivery_commit": null,
+  "day9_evaluation_sources_in_working_copy_at_verification": true,
+  "selection_id": "p12-cpu-v1",
+  "data": {
+    "canonical_manifest_sha256": {
+      "p12-cpu-v1-sviluppo.csv": "22a82eef89d34bebdeef6ac33a5ee016f66af41dd8bd851b11ba08a5a56c5051",
+      "p12-cpu-v1-test.csv": "ceb81fc96ce2b0ab0ad80c98e6d29cb972bef9a20a0a73cbb4a966a88b5e3cb4"
+    },
+    "development_archive_sha256": "dd0b10b02ce7e94d5c84bb5b79ea8c0e6323e72d86054e1d1d9140fa8b7858f8",
+    "transport_manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+    "development_receipt_sha256": "5df39abf60bd771c7dd60c6ed5ca94a7f07d42606cfd567c2fe94ef6176d3c3d",
+    "split_counts": {
+      "train": 200,
+      "val": 50,
+      "test": 100
+    },
+    "independent_group": "site",
+    "validity_policy": "annotated_only_exclude_cross_group_overlap_v1"
+  },
+  "primary_comparison": [
+    "A_RAW",
+    "B_ENHANCED"
+  ],
+  "secondary_comparison": [
+    "C_RAW",
+    "C_ENHANCED",
+    "C_MEAN"
+  ],
+  "checkpoints": {
+    "A_RAW": {
+      "archive": "outputs/consegna-emilio-A-raw-finale.zip",
+      "archive_sha256": "14b17ed00adc6858d23d06cff8c346fdb29ba143fdeb9ad8b4cd67662a9ce3c1",
+      "checkpoint_best_sha256": "030fde1d65e6c88e997f7b53ea6867df6139d16b87c28cc1a567b829c7ed3aa2",
+      "epoch": 6,
+      "iou_at_checkpoint_threshold_0_50": 0.9385111196768842,
+      "thresholds": {
+        "A_RAW": 0.45
+      }
+    },
+    "B_ENHANCED": {
+      "archive": "outputs/consegna-emilio-B-enhanced-finale.zip",
+      "archive_sha256": "45fc5732218190ddf6542d1770fee493a2cf3062a1e6f6f1ad872aed7b96766a",
+      "checkpoint_best_sha256": "110bc01a87b75ef54007127cac436a8f88ddb829c2d50d1687dd1a3896afaf54",
+      "epoch": 1,
+      "iou_at_checkpoint_threshold_0_50": 0.9324500165234633,
+      "thresholds": {
+        "B_ENHANCED": 0.45
+      }
+    },
+    "C_SHARED": {
+      "archive": "outputs/consegna-emilio-C-shared-finale.zip",
+      "archive_sha256": "2096b4142b7979a59fdb6837ec5f280b55e85c5d724450ad1599433afed19812",
+      "checkpoint_best_sha256": "ac7a97b612d31233bd6f641a3fb6a00f40defe4a432f7b4c8d0d7a2dad785fc5",
+      "epoch": 7,
+      "iou_at_checkpoint_threshold_0_50": 0.9396674366481994,
+      "thresholds": {
+        "C_RAW": 0.5,
+        "C_ENHANCED": 0.3,
+        "C_MEAN": 0.45
+      }
+    }
+  },
+  "operative_methods": {
+    "A_RAW": {
+      "checkpoint": "A_RAW",
+      "epoch": 6,
+      "threshold": 0.45
+    },
+    "B_ENHANCED": {
+      "checkpoint": "B_ENHANCED",
+      "epoch": 1,
+      "threshold": 0.45
+    },
+    "C_RAW": {
+      "checkpoint": "C_SHARED",
+      "epoch": 7,
+      "threshold": 0.5
+    },
+    "C_ENHANCED": {
+      "checkpoint": "C_SHARED",
+      "epoch": 7,
+      "threshold": 0.3
+    },
+    "C_MEAN": {
+      "checkpoint": "C_SHARED",
+      "epoch": 7,
+      "threshold": 0.45
+    }
+  },
+  "proposed_official_inference_device": "cpu",
+  "scoring": {
+    "primary": "aggregated_debris_iou",
+    "primary_delta": "B_minus_A_percentage_points",
+    "others": [
+      "dice",
+      "precision",
+      "recall",
+      "tp",
+      "fp",
+      "fn",
+      "tn",
+      "bio_fp_rate",
+      "robot_fp_rate"
+    ],
+    "ignore_zero_denominator": null,
+    "threshold_comparison": "greater_or_equal",
+    "resize": "letterbox_bilinear_and_nearest_for_labels",
+    "reproject": "remove_padding_then_bilinear_probability",
+    "reference": "all_debris_on_same_valid_support",
+    "size_bands": {
+      "selection_id": "p12-cpu-v1",
+      "fit_split": "train",
+      "fit_site": "Bistrina",
+      "images": 200,
+      "metric": "rasterized_debris_instance_pixels / original_frame_pixels",
+      "rule": "nearest_rank_tertiles_with_upper_bound_inclusive",
+      "nonempty_instances": 385,
+      "empty_rasterized_instances": 0,
+      "tertile_ranks_one_based": [
+        129,
+        257
+      ],
+      "cutoffs_relative": [
+        0.009209587191358025,
+        0.0246923225308642
+      ],
+      "training_instances_by_band": {
+        "piccola": 129,
+        "media": 128,
+        "grande": 128
+      },
+      "transport_manifest_sha256": "e594b1810ab898839861059a5dc633ef4643239c22b7501ebdf641a04ec569dc",
+      "annotations_sha256": "aaf19547d9ef1677c2eb30aa675a5fd8899d43a22c37bff9110a16c17fef8218",
+      "taxonomy_sha256": "451c32ef5c6b0ab5ccc73bd3a1d12c5c5b90350b4202bb9d76f96198de8180fc"
+    }
+  },
+  "optional_extension_proposal": {
+    "reference": "C_MEAN",
+    "error": "binary_mismatch_on_valid_pixels",
+    "indicators": [
+      "normalized_binary_entropy",
+      "absolute_reprojected_RAW_Enhanced_difference",
+      "equal_weight_combination",
+      "analytical_random_expectation"
+    ],
+    "combination_entropy_weight": 0.5,
+    "slano_target_coverage": 0.8,
+    "max_retained_scores_from_slano": {
+      "entropia": 0.7675461173057556,
+      "disaccordo": 0.11211085319519043,
+      "combinato": 0.4490133821964264
+    },
+    "threshold_inclusive": true,
+    "lokrum_coverage_rule": "report_realized_coverage_with_fixed_score_thresholds",
+    "metrics": [
+      "auroc",
+      "average_precision",
+      "aurc",
+      "risk_coverage",
+      "debris_coverage",
+      "bio_coverage",
+      "retained_bio_fp_rate"
+    ]
+  },
+  "excluded_extensions": [
+    "learned_gate",
+    "adaptive_fusion",
+    "stress_tests",
+    "interface"
+  ],
+  "validation": {
+    "site": "Slano",
+    "images": 50,
+    "summary_csv_sha256": "02bb408ff53a59d8640878296a2805526a46ec8bfb23218a8d90bfba7c48e1ac",
+    "all_five_domain_and_size_tables_reproduced": true,
+    "size_bands_reproduced": true,
+    "rows": [
+      {
+        "method": "ALL_DEBRIS",
+        "best_epoch": null,
+        "threshold": null,
+        "tp": 8449896,
+        "fp": 559857,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 9009753,
+        "iou": 0.937861004624655,
+        "dice": 0.9679342351040391,
+        "precision": 0.937861004624655,
+        "recall": 1.0,
+        "bio_fp": 559857,
+        "bio_valid": 559857,
+        "bio_fp_rate": 1.0,
+        "robot_fp": 0,
+        "robot_valid": 0,
+        "robot_fp_rate": null,
+        "iou_delta_vs_A_pp": -0.11202559736610551
+      },
+      {
+        "method": "A_RAW",
+        "best_epoch": 6,
+        "threshold": 0.45,
+        "tp": 8415074,
+        "fp": 512023,
+        "fn": 34822,
+        "tn": 47834,
+        "valid_pixels": 9009753,
+        "iou": 0.9389812605983161,
+        "dice": 0.9685305161830934,
+        "precision": 0.942643952451732,
+        "recall": 0.995879002534469,
+        "bio_fp": 512023,
+        "bio_valid": 559857,
+        "bio_fp_rate": 0.9145603252259059,
+        "robot_fp": 0,
+        "robot_valid": 0,
+        "robot_fp_rate": null,
+        "iou_delta_vs_A_pp": 0.0
+      },
+      {
+        "method": "B_ENHANCED",
+        "best_epoch": 1,
+        "threshold": 0.45,
+        "tp": 8449896,
+        "fp": 559857,
+        "fn": 0,
+        "tn": 0,
+        "valid_pixels": 9009753,
+        "iou": 0.937861004624655,
+        "dice": 0.9679342351040391,
+        "precision": 0.937861004624655,
+        "recall": 1.0,
+        "bio_fp": 559857,
+        "bio_valid": 559857,
+        "bio_fp_rate": 1.0,
+        "robot_fp": 0,
+        "robot_valid": 0,
+        "robot_fp_rate": null,
+        "iou_delta_vs_A_pp": -0.11202559736610551
+      },
+      {
+        "method": "C_RAW",
+        "best_epoch": 7,
+        "threshold": 0.5,
+        "tp": 8357197,
+        "fp": 431888,
+        "fn": 92699,
+        "tn": 127969,
+        "valid_pixels": 9009753,
+        "iou": 0.9409367532468702,
+        "dice": 0.9695697210873427,
+        "precision": 0.9508608689072867,
+        "recall": 0.9890295691213241,
+        "bio_fp": 431888,
+        "bio_valid": 559857,
+        "bio_fp_rate": 0.7714255604556164,
+        "robot_fp": 0,
+        "robot_valid": 0,
+        "robot_fp_rate": null,
+        "iou_delta_vs_A_pp": 0.19554926485541024
+      },
+      {
+        "method": "C_ENHANCED",
+        "best_epoch": 7,
+        "threshold": 0.3,
+        "tp": 8444176,
+        "fp": 544226,
+        "fn": 5720,
+        "tn": 15631,
+        "valid_pixels": 9009753,
+        "iou": 0.9388549543802052,
+        "dice": 0.9684633213631284,
+        "precision": 0.939452418794798,
+        "recall": 0.9993230685916135,
+        "bio_fp": 544226,
+        "bio_valid": 559857,
+        "bio_fp_rate": 0.9720803705231872,
+        "robot_fp": 0,
+        "robot_valid": 0,
+        "robot_fp_rate": null,
+        "iou_delta_vs_A_pp": -0.012630621811093867
+      },
+      {
+        "method": "C_MEAN",
+        "best_epoch": 7,
+        "threshold": 0.45,
+        "tp": 8378874,
+        "fp": 464633,
+        "fn": 71022,
+        "tn": 95224,
+        "valid_pixels": 9009753,
+        "iou": 0.9399121366928079,
+        "dice": 0.9690254717362453,
+        "precision": 0.9474605493047046,
+        "recall": 0.9915949261387359,
+        "bio_fp": 464633,
+        "bio_valid": 559857,
+        "bio_fp_rate": 0.8299137101081169,
+        "robot_fp": 0,
+        "robot_valid": 0,
+        "robot_fp_rate": null,
+        "iou_delta_vs_A_pp": 0.09308760944918282
+      }
+    ],
+    "view_checks": {
+      "A_RAW": {
+        "domain_support": [
+          {
+            "level": "gruppo",
+            "site": "Slano",
+            "group_or_camera": "Slano",
+            "images": "50",
+            "valid_pixels": "9009753",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          },
+          {
+            "level": "telecamera",
+            "site": "Slano",
+            "group_or_camera": "Bluerobotics HD",
+            "images": "36",
+            "valid_pixels": "6368413",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          },
+          {
+            "level": "telecamera",
+            "site": "Slano",
+            "group_or_camera": "Paralenz Vaquita",
+            "images": "14",
+            "valid_pixels": "2641340",
+            "bio_valid": "0",
+            "robot_valid": "0"
+          },
+          {
+            "level": "totale",
+            "site": "Slano",
+            "group_or_camera": "tutte",
+            "images": "50",
+            "valid_pixels": "9009753",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          }
+        ],
+        "size_support": [
+          {
+            "band": "piccola",
+            "rasterized_instances": "113",
+            "instances_valid_for_recall": "113",
+            "valid_instance_pixels": "1153188",
+            "single_band_images": "7",
+            "single_band_valid_pixels": "303910"
+          },
+          {
+            "band": "media",
+            "rasterized_instances": "70",
+            "instances_valid_for_recall": "70",
+            "valid_instance_pixels": "2332854",
+            "single_band_images": "6",
+            "single_band_valid_pixels": "472835"
+          },
+          {
+            "band": "grande",
+            "rasterized_instances": "33",
+            "instances_valid_for_recall": "33",
+            "valid_instance_pixels": "4982387",
+            "single_band_images": "2",
+            "single_band_valid_pixels": "639095"
+          }
+        ],
+        "checked_output_sha256": {
+          "domini.csv": "9df475faf9b582b1f04572f669c86ab5136ee284932a6f4cd6002deee97ef940",
+          "dimensioni.csv": "c4885dc7e4040dbaad114a4705866ab5d82d49bb4ef75945840fb76d28ea73d6",
+          "rapporto.json": "4879c6f2410e87b4388b57629de3a0aa4b4fca32d8d490471d921647e1d635d5"
+        }
+      },
+      "B_ENHANCED": {
+        "domain_support": [
+          {
+            "level": "gruppo",
+            "site": "Slano",
+            "group_or_camera": "Slano",
+            "images": "50",
+            "valid_pixels": "9009753",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          },
+          {
+            "level": "telecamera",
+            "site": "Slano",
+            "group_or_camera": "Bluerobotics HD",
+            "images": "36",
+            "valid_pixels": "6368413",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          },
+          {
+            "level": "telecamera",
+            "site": "Slano",
+            "group_or_camera": "Paralenz Vaquita",
+            "images": "14",
+            "valid_pixels": "2641340",
+            "bio_valid": "0",
+            "robot_valid": "0"
+          },
+          {
+            "level": "totale",
+            "site": "Slano",
+            "group_or_camera": "tutte",
+            "images": "50",
+            "valid_pixels": "9009753",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          }
+        ],
+        "size_support": [
+          {
+            "band": "piccola",
+            "rasterized_instances": "113",
+            "instances_valid_for_recall": "113",
+            "valid_instance_pixels": "1153188",
+            "single_band_images": "7",
+            "single_band_valid_pixels": "303910"
+          },
+          {
+            "band": "media",
+            "rasterized_instances": "70",
+            "instances_valid_for_recall": "70",
+            "valid_instance_pixels": "2332854",
+            "single_band_images": "6",
+            "single_band_valid_pixels": "472835"
+          },
+          {
+            "band": "grande",
+            "rasterized_instances": "33",
+            "instances_valid_for_recall": "33",
+            "valid_instance_pixels": "4982387",
+            "single_band_images": "2",
+            "single_band_valid_pixels": "639095"
+          }
+        ],
+        "checked_output_sha256": {
+          "domini.csv": "a3505d1b9a632a5e7d5d888b45662e9fc758d530262a28e35cc5cfe1b0d92ff9",
+          "dimensioni.csv": "cecd6d97220bae042f2d2124d59c3959718ffbfeaa5b683f6da58499663607ba",
+          "rapporto.json": "addf219c063853569daaf7acffd94d18e5d35986d01ffa967e7b0e5da2f7440a"
+        }
+      },
+      "C_RAW": {
+        "domain_support": [
+          {
+            "level": "gruppo",
+            "site": "Slano",
+            "group_or_camera": "Slano",
+            "images": "50",
+            "valid_pixels": "9009753",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          },
+          {
+            "level": "telecamera",
+            "site": "Slano",
+            "group_or_camera": "Bluerobotics HD",
+            "images": "36",
+            "valid_pixels": "6368413",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          },
+          {
+            "level": "telecamera",
+            "site": "Slano",
+            "group_or_camera": "Paralenz Vaquita",
+            "images": "14",
+            "valid_pixels": "2641340",
+            "bio_valid": "0",
+            "robot_valid": "0"
+          },
+          {
+            "level": "totale",
+            "site": "Slano",
+            "group_or_camera": "tutte",
+            "images": "50",
+            "valid_pixels": "9009753",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          }
+        ],
+        "size_support": [
+          {
+            "band": "piccola",
+            "rasterized_instances": "113",
+            "instances_valid_for_recall": "113",
+            "valid_instance_pixels": "1153188",
+            "single_band_images": "7",
+            "single_band_valid_pixels": "303910"
+          },
+          {
+            "band": "media",
+            "rasterized_instances": "70",
+            "instances_valid_for_recall": "70",
+            "valid_instance_pixels": "2332854",
+            "single_band_images": "6",
+            "single_band_valid_pixels": "472835"
+          },
+          {
+            "band": "grande",
+            "rasterized_instances": "33",
+            "instances_valid_for_recall": "33",
+            "valid_instance_pixels": "4982387",
+            "single_band_images": "2",
+            "single_band_valid_pixels": "639095"
+          }
+        ],
+        "checked_output_sha256": {
+          "domini.csv": "bf753574fb1fbc4343b513f32b42eb6081652838d5368a52e83506df9ba393e8",
+          "dimensioni.csv": "cc9484999b09c2c1314a4362d955f2e47c68e55676360a96ca4223f62d23f3bf",
+          "rapporto.json": "4a4c869cb1fb0bfb318a2a9c928a6ce1086e39b270739d43df1ddaa11a5902d3"
+        }
+      },
+      "C_ENHANCED": {
+        "domain_support": [
+          {
+            "level": "gruppo",
+            "site": "Slano",
+            "group_or_camera": "Slano",
+            "images": "50",
+            "valid_pixels": "9009753",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          },
+          {
+            "level": "telecamera",
+            "site": "Slano",
+            "group_or_camera": "Bluerobotics HD",
+            "images": "36",
+            "valid_pixels": "6368413",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          },
+          {
+            "level": "telecamera",
+            "site": "Slano",
+            "group_or_camera": "Paralenz Vaquita",
+            "images": "14",
+            "valid_pixels": "2641340",
+            "bio_valid": "0",
+            "robot_valid": "0"
+          },
+          {
+            "level": "totale",
+            "site": "Slano",
+            "group_or_camera": "tutte",
+            "images": "50",
+            "valid_pixels": "9009753",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          }
+        ],
+        "size_support": [
+          {
+            "band": "piccola",
+            "rasterized_instances": "113",
+            "instances_valid_for_recall": "113",
+            "valid_instance_pixels": "1153188",
+            "single_band_images": "7",
+            "single_band_valid_pixels": "303910"
+          },
+          {
+            "band": "media",
+            "rasterized_instances": "70",
+            "instances_valid_for_recall": "70",
+            "valid_instance_pixels": "2332854",
+            "single_band_images": "6",
+            "single_band_valid_pixels": "472835"
+          },
+          {
+            "band": "grande",
+            "rasterized_instances": "33",
+            "instances_valid_for_recall": "33",
+            "valid_instance_pixels": "4982387",
+            "single_band_images": "2",
+            "single_band_valid_pixels": "639095"
+          }
+        ],
+        "checked_output_sha256": {
+          "domini.csv": "f7a1001a9d64535fd41b2ebdc4cac7911bd2054086a9310d6684fbcca4ba2f21",
+          "dimensioni.csv": "74ee9825be93d6dfabd1caacd26b33538b7a6197f454795c6ce6f4c4725bf22b",
+          "rapporto.json": "4eb9a9a9a03ca31f97ba720698d620ff62dc5fb129b233e31bda8b695a82f5cd"
+        }
+      },
+      "C_MEAN": {
+        "domain_support": [
+          {
+            "level": "gruppo",
+            "site": "Slano",
+            "group_or_camera": "Slano",
+            "images": "50",
+            "valid_pixels": "9009753",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          },
+          {
+            "level": "telecamera",
+            "site": "Slano",
+            "group_or_camera": "Bluerobotics HD",
+            "images": "36",
+            "valid_pixels": "6368413",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          },
+          {
+            "level": "telecamera",
+            "site": "Slano",
+            "group_or_camera": "Paralenz Vaquita",
+            "images": "14",
+            "valid_pixels": "2641340",
+            "bio_valid": "0",
+            "robot_valid": "0"
+          },
+          {
+            "level": "totale",
+            "site": "Slano",
+            "group_or_camera": "tutte",
+            "images": "50",
+            "valid_pixels": "9009753",
+            "bio_valid": "559857",
+            "robot_valid": "0"
+          }
+        ],
+        "size_support": [
+          {
+            "band": "piccola",
+            "rasterized_instances": "113",
+            "instances_valid_for_recall": "113",
+            "valid_instance_pixels": "1153188",
+            "single_band_images": "7",
+            "single_band_valid_pixels": "303910"
+          },
+          {
+            "band": "media",
+            "rasterized_instances": "70",
+            "instances_valid_for_recall": "70",
+            "valid_instance_pixels": "2332854",
+            "single_band_images": "6",
+            "single_band_valid_pixels": "472835"
+          },
+          {
+            "band": "grande",
+            "rasterized_instances": "33",
+            "instances_valid_for_recall": "33",
+            "valid_instance_pixels": "4982387",
+            "single_band_images": "2",
+            "single_band_valid_pixels": "639095"
+          }
+        ],
+        "checked_output_sha256": {
+          "domini.csv": "5dbf1838375fb801d0b7cf30411188ecf9b95d8bb4721d6b5a77422c18e21021",
+          "dimensioni.csv": "c77bcd3581c415fa9bd45546e8148a5a91a31e0abd4ae59814f286d188fa7fbb",
+          "rapporto.json": "eaf038c66ca6ed04d17401f223da99bbe760cef773a4aa6a4acad63fe00bbb62"
+        }
+      }
+    }
+  },
+  "prior_colab_probe": {
+    "scope": "four_Slano_RGB_only",
+    "device": "Tesla T4",
+    "absolute_tolerance": 0.0001,
+    "max_absolute_difference": 1.0251998901367188e-05,
+    "changed_binary_pixels_from_CPU": 1,
+    "archives": [
+      {
+        "archive": "outputs/colab/inferenza-20261216T224903Z-1a8bf540.zip",
+        "archive_sha256": "8fff72dc3cfd2e33ad078a592f05289eb3007fce5ff903343fcebe485233ae96",
+        "receipt_files_verified": 109
+      },
+      {
+        "archive": "outputs/colab/inferenza-20261216T231043Z-5e30673a.zip",
+        "archive_sha256": "60c4a387db1c433ffa3b87afa6469b1c606506bb8b3006be98ae5b9a8dac54ed",
+        "receipt_files_verified": 108
+      }
+    ]
+  },
+  "sha256_after_CRLF_to_LF": {
+    "configs/baseline_ab_cpu.json": "ef219ffb91cea8a556e822c979cc59ee090c96ee251040d0cb1d58732b9cd23d",
+    "configs/enhancement_wb_clahe.json": "f3eb01df138ca99f07b95cd1a53372d5a503a7e4d4db5f080d7f23af08fc88cb",
+    "configs/shared_views_cpu.json": "bb80f7b9d01a0d4f6793c0d9e01f7c7f13283a9be44a11f8f0b7ce6aee08c520",
+    "configs/p12_size_bands.json": "7ae028cdf2cf9525f49ebe336c92c3d4615a8e77ca60401b138557540098c816",
+    "configs/inference_development.json": "88e6b308e1e4ca174ecb0f88a965263facae04286fe5215e513cc756582a1f9c",
+    "src/seaclear/baseline.py": "3b40329bd693719c264fa458cbc4f7e2a393654b58d705d19c24378e3f0c74e9",
+    "src/seaclear/data.py": "85576aadaabc5c7df33b7ee5b08bd758c821de5caf21a87606d63169a68ecb9e",
+    "src/seaclear/enhancement.py": "a6363ee2ebb2016742eca5c797453dbe558a21953237b1d19892dea792dc82bd",
+    "src/seaclear/evaluate.py": "9dc3c19486eecab12dd1f45f288d4f49f7ea90a3bc27f639d5e20c8c3a32f0f2",
+    "src/seaclear/model.py": "d2bfefef04b013bcfd8b57b6cdbaaa28c35b81a62f87691cc9e3e443b9b53488",
+    "src/seaclear/predict.py": "ded533eabe7b95305470058bd2387df112605efde643a090ca93af3f36f4e11f",
+    "src/seaclear/train.py": "7f35cf85691040f080979487b6a37ee8c46540b184908be55c695c32a296a534",
+    "src/seaclear/inference.py": "63a969602c71db0eb6e8084fcb19c47596359b507209c5a3779283289d22327e",
+    "src/seaclear/shared_views.py": "a5b0c9fbaa0ff4dd2b4719d1fa6d35ac6538574bf1762b9aec039f806bcba12c",
+    "src/seaclear/reliability.py": "f198841c2cbd081fbc35f225ae8ce22b04c1d7828c07ad1e8d57f6a8920920b5",
+    "scripts/evaluate_day6_domains.py": "61b886044a6cdd21ee41828d9d5358370078b0137cdadcae8d0b476358afaa2b",
+    "scripts/evaluate_shared_views.py": "66750edbdcd536f23746f5dedfe6bcdcdeabb5459a172c4958f2bd92d9aa1db2",
+    "scripts/review_day9_reliability.py": "7480e22e8c8965f5aac9d29a5f10862cf0525976c173b653ddbf28099fad7d98",
+    "scripts/run_baseline.py": "b39c18ba5935bfe3a81982a13645e925a3bf07440c7a939b4ecb05bca0689b33",
+    "scripts/run_inference.py": "0c4ec9bb81c01266a1e5f623fa974789c53ab01735c27c7033b70fc285662f80",
+    "notebooks/seaclear_inferenza.ipynb": "df8ef87fe3146f14c5cb70c091a49e60af7a889299d5c5d9acbba61c1b0ee171",
+    "requirements-data.txt": "807aaa7f1bb13ce2af79fc552e7be1351a0a917ce3d8f13ba9f04d6b81091ef8",
+    "requirements-cpu.txt": "dc095730302891d862cab5fd290bde8bf2f5c3be50ba4d399cceb4ddd586f874",
+    "requirements-enhancement.txt": "8ae25c3a79d2d11c0ba8468fccc39326bd902958df6c3669ba99c71419b5e670"
+  },
+  "raw_sha256_supporting_evidence": {
+    "Documenti/evidenze/emilio/giorno-09-rapporto-affidabilita.json": "314847b9197f2412892ed51768bab761762257ca333b60d0f1f035022fb1be92",
+    "Documenti/evidenze/emilio/giorno-09-affidabilita-sintesi.csv": "5eed65c8520731ff4a5d5e97779f0c406c6f243f15d071d0b93c715f799ada23",
+    "manifests/p12-cpu-v1.sha256": "1d6991b810c0b168565915f14f7f32cb32195759bc343061fc9e2a418f738a54"
+  },
+  "required_before_test": [
+    "joint_approval_and_recorded_commit",
+    "clean_full_Slano_replay_and_evaluation",
+    "logged_test_access"
+  ],
+  "optimizer_updates": 0,
+  "total_training_runs_consumed": 5,
+  "training_budget_limit": 6,
+  "lokrum_images_used": 0
+}

@@ -1243,3 +1243,33 @@ Tentativo di eliminazione delle copie temporanee locali bloccato dal controllo
 automatico con motivazione "blocked by policy". Nessun file eliminato da
 quel tentativo; le copie restano escluse da Git. Conservati tutti gli archivi
 finali, gli originali Colab e i risultati del collaudo definitivo.
+
+## 2026-12-17 — Giorno 9 di Emilio e verifica congiunta
+
+Ricevuta C finale con SHA-256, CRC e 580 hash verificati. La nuova inferenza
+CPU riproduce 150 NPY e 150 PNG. Confermati i 50 ID, la media float32 prima
+della riproiezione, l'epoca 7 e le tre soglie. Ricalcolate le metriche e
+le tabelle per telecamera, gruppo e dimensione.
+
+Sulla maschera C-MEAN fissa, entropia, disaccordo e combinato 50/50 ottengono
+AUROC 0,8694, 0,7337 e 0,8460. A copertura circa 80%, l'entropia riduce il
+rischio aggregato all'1,62% e mantiene il 20,84% del supporto bio, con 100%
+di falsi positivi fra quei pixel. Confronto con riferimento casuale, AURC,
+average precision, coperture e soglie candidate sono conservati nel rapporto.
+Chiusa la verifica delle viste. Nessuna nuova corsa, budget 5/6 e Lokrum
+riservato. [Verifica e analisi di Emilio](emilio/giorno-09-C-e-affidabilita.md).
+
+## 2026-12-17 — Giorno 10 di Emilio, confronto Slano e proposta di congelamento
+
+Rigenerate le fasce su Bistrina e le metriche per telecamera, gruppo
+e dimensione delle cinque uscite di Slano. Confermate le griglie delle soglie,
+le epoche selezionate e gli hash dei tre migliori checkpoint.
+Consolidato il confronto Slano con il riferimento tutto rifiuto.
+
+Verificati entrambi gli archivi della prova Colab con 109 e 108 hash interni.
+Le 20 probabilità e le 20 maschere sono identiche fra le sessioni. Per la prova
+scientifica si propone il profilo CPU, A/B come confronto primario, le tre
+viste C come confronto secondario e Q3 con i tagli candidati di Slano.
+Il verbale tiene aperti approvazione congiunta e commit finale. La verifica
+completa da copia pulita resta al giorno 11. Zero nuovi addestramenti,
+budget 5/6. [Verbale e impronte](emilio/giorno-10-verbale-congelamento.md).
