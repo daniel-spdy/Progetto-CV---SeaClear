@@ -1,0 +1,33 @@
+{
+  "status": "PASSED",
+  "responsabile": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-18T10:41:10.425725+00:00",
+  "python": "3.13.14",
+  "git_base": "ae29c19f59442d25dca8f4de1d80ec81cf5725ee",
+  "main_table_rows_checked": 6,
+  "peer_artifact_hashes_checked": 7,
+  "notebook_code_cells_parsed": 6,
+  "packaged_notebook_matches_source": true,
+  "local_links_checked": 78,
+  "new_inference": false,
+  "new_training": false,
+  "individual_note_word_count": 268,
+  "planned_demo_seconds": 180,
+  "joint_demo_performed": false,
+  "final_page_count_checked": false,
+  "limits": [
+    "La nuova esecuzione nel kernel è attestata dal rapporto di Emilio, non rieseguita da Daniel",
+    "Conferme personali e impaginazione di 6–8 pagine non certificate da questo controllo"
+  ],
+  "sha256_LF": {
+    "Documenti/relazione-bozza.md": "64f5c47ec6deedb385ed2dec85f8884da75b5f1f9a0947bdb10736c63aa30dab",
+    "README.md": "ccffaad8633d6cfcdf24a584bd499e35250d8809613f4fb69b16a96a9666e6ce",
+    "Documenti/evidenze/emilio/giorno-14-prova-notebook.md": "45582d1de47adf3f16c9150d3229247e6709b2c2b908d9120e965515d41f4a77",
+    "Documenti/consegna.md": "e98d6049216a96b8ca53043c0513f63c098676cd12f0fd270262d5d92ab01cf5",
+    "Documenti/demo.md": "89808d82384a6b2510e7552f683f50c58f7d0c2656f46c32ffa6e19f0c78eec1",
+    "Documenti/evidenze/daniel/nota-individuale.md": "57655b21aacf8c59cb16077ca7af655f6fe0e399c989de98c60900b663451b94",
+    "Documenti/evidenze/emilio/giorno-14-notebook-verifica.json": "e70555dacfca00cbf333ec4ff2a4ebcf44eac1915a8d1d1e31dfdaa4053b677a",
+    "notebooks/seaclear_lokrum.ipynb": "816bf6efbec60da87bc7db423455fe97f8bea732cd2a6f2cb43d964b8807f07f",
+    "scripts/check_final_documents.py": "93284bbb367bb08cc36133a89449151b5a1e8e14d6b3dbfb515f863f68bee2c3"
+  }
+}

@@ -492,7 +492,7 @@ Evidenze: [errori e limiti discussi da Emilio](evidenze/emilio/giorno-13-errori-
 
 - [ ] Bozza di relazione, checklist di riproducibilità firmata da entrambi.
 
-Evidenze: [bozza della relazione](relazione-bozza.md), [prova del notebook e checklist di riproducibilità](evidenze/emilio/giorno-14-prova-notebook.md), [rapporto della prova di Emilio](evidenze/emilio/giorno-14-notebook-verifica.json) e [ricalcolo, pesi e persistenza di Daniel](evidenze/daniel/giorno-14-verifiche-e-consegna.md). Le attività individuali sono completate. Resta la conferma di entrambi sulla bozza e sulla checklist comune.
+Evidenze: [bozza della relazione](relazione-bozza.md), [prova del notebook e checklist di riproducibilità](evidenze/emilio/giorno-14-prova-notebook.md), [rapporto della prova di Emilio](evidenze/emilio/giorno-14-notebook-verifica.json) e [ricalcolo, pesi e persistenza di Daniel](evidenze/daniel/giorno-14-verifiche-e-consegna.md). Le attività individuali sono completate. [Revisione tecnica di Daniel della consegna di Emilio](evidenze/daniel/giorno-14-revisione-consegna-emilio.md) superata, con tabella principale, hash e notebook coerenti. Daniel ha approvato esplicitamente bozza e checklist il 18 dicembre 2026; resta la conferma personale di Emilio.
 
 ### Giorno 15
 
@@ -503,14 +503,14 @@ Evidenze: [bozza della relazione](relazione-bozza.md), [prova del notebook e che
 
 **Daniel**
 
-- [ ] Chiudere notebook, README e nota individuale.
+- [x] Chiudere notebook, README e nota individuale: notebook identico a quello collaudato, indice e guida di consegna aggiornati, nota individuale di Daniel pronta. Impaginazione delle note da verificare nella consegna finale.
 - [ ] Provare con Emilio la demo completa.
 
 **Verifica congiunta della giornata**
 
 - [ ] Repository o ZIP verificato, relazione di 6–8 pagine, demo di circa tre minuti e nota di mezza pagina a persona.
 
-Evidenze salvate o note: _da compilare_.
+Evidenze: [chiusura dei materiali di Daniel](evidenze/daniel/giorno-15-chiusura-materiali.md), [nota individuale](evidenze/daniel/nota-individuale.md), [guida di consegna](consegna.md), [scaletta della demo](demo.md) e [controllo dei documenti](evidenze/daniel/giorno-15-verifica-consegna.json). La scaletta prevede 180 secondi; la prova congiunta non è ancora stata svolta. Restano relazione impaginata, materiali individuali di Emilio e verifica finale comune.
 
 | Periodo | Ore Emilio | Ore Daniel |
 |---|---:|---:|

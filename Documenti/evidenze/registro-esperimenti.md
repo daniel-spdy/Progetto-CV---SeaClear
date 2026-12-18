@@ -1512,3 +1512,41 @@ Windows CPU, con zero aggiornamenti e budget 5/6.
 [Prova e checklist](emilio/giorno-14-prova-notebook.md) ·
 [Rapporto](emilio/giorno-14-notebook-verifica.json).
 Entrambe le parti individuali sono completate. Resta la conferma congiunta.
+
+## Revisione di Daniel della bozza e della prova incrociata di Emilio
+
+Il 2026-12-18 Daniel ha rivisto il commit `ae29c19` e verificato sei righe
+della tabella principale contro i CSV ufficiali, sette impronte dei risultati
+e identità del notebook sorgente con quello confezionato e provato da Emilio.
+Controllate sintassi delle sei celle e corrispondenza dei collegamenti locali.
+La nuova esecuzione nel kernel rimane attestata dal rapporto di Emilio;
+Daniel non ha ripetuto l'inferenza né richiesto un altro ZIP della sua prova.
+[Revisione](daniel/giorno-14-revisione-consegna-emilio.md) ·
+[Rapporto](daniel/giorno-14-revisione-consegna-emilio.json).
+
+Daniel ha approvato esplicitamente la bozza e la checklist di riproducibilità.
+Aggiornata la sola conferma a suo nome nella checklist comune; resta quella
+personale di Emilio. La relazione è ancora una bozza Markdown e le 6–8 pagine
+andranno verificate dopo l'impaginazione. Nessun nuovo training o inferenza;
+budget invariato 5/6. Le attività del giorno 15 non sono ancora spuntate.
+
+## Giorno 15 di Daniel — nota individuale, indice e demo preparata
+
+Il 2026-12-18 sono state preparate la nota individuale di Daniel, la guida
+di consegna attuale e la scaletta della demo. Il README aggiunge soltanto
+collegamenti ai materiali; il notebook sorgente è identico a quello
+confezionato e già collaudato. Nessun nuovo training o inferenza.
+
+Il controllo documentale ha riprodotto il confronto delle sei righe
+della tabella principale con i CSV ufficiali e verificato sette impronte,
+le sei celle del notebook e i collegamenti dei documenti finali.
+La nota conta circa 260 parole e la scaletta ha sette intervalli contigui
+per 180 secondi previsti. Non sono misure di impaginazione o durata reale.
+[Materiali e verifiche](daniel/giorno-15-chiusura-materiali.md) ·
+[Rapporto](daniel/giorno-15-verifica-consegna.json).
+
+Completata la prima voce individuale di Daniel del giorno 15. La prova
+con Emilio e la verifica congiunta finale rimangono aperte, insieme ai
+materiali finali di Emilio e alla sua conferma della checklist del giorno 14.
+Gli asset dei target per il ricalcolo dovranno essere accessibili al
+destinatario insieme alle predizioni e alle istruzioni. Budget sempre 5/6.

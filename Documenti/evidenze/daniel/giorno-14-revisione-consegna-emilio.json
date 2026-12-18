@@ -1,0 +1,24 @@
+{
+  "status": "PASSED",
+  "responsabile": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-18T10:30:50.300090+00:00",
+  "python": "3.13.14",
+  "git_base": "ae29c19f59442d25dca8f4de1d80ec81cf5725ee",
+  "main_table_rows_checked": 6,
+  "peer_artifact_hashes_checked": 7,
+  "notebook_code_cells_parsed": 6,
+  "packaged_notebook_matches_source": true,
+  "local_links_checked": 53,
+  "new_inference": false,
+  "new_training": false,
+  "limits": [
+    "La nuova esecuzione nel kernel è attestata dal rapporto di Emilio, non rieseguita da Daniel",
+    "Conferme personali e impaginazione di 6–8 pagine non certificate da questo controllo"
+  ],
+  "sha256_LF": {
+    "Documenti/relazione-bozza.md": "64f5c47ec6deedb385ed2dec85f8884da75b5f1f9a0947bdb10736c63aa30dab",
+    "Documenti/evidenze/emilio/giorno-14-notebook-verifica.json": "e70555dacfca00cbf333ec4ff2a4ebcf44eac1915a8d1d1e31dfdaa4053b677a",
+    "notebooks/seaclear_lokrum.ipynb": "816bf6efbec60da87bc7db423455fe97f8bea732cd2a6f2cb43d964b8807f07f",
+    "scripts/check_final_documents.py": "7a854b7f84d45f16d448c194fecf167cae0438f0155e45cd236534056829b319"
+  }
+}

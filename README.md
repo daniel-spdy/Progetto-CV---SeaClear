@@ -1,5 +1,12 @@
 # Progetto CV - SeaClear
 
+## Avvio e consegna
+
+- [Istruzioni attuali e materiali da consegnare](Documenti/consegna.md)
+- [Notebook della campagna finale](notebooks/seaclear_lokrum.ipynb)
+- [Scaletta della demo](Documenti/demo.md)
+- [Nota individuale di Daniel Spedicato](Documenti/evidenze/daniel/nota-individuale.md)
+
 ## Documentazione
 
 - [Piano operativo per Emilio e Daniel](Documenti/piano-operativo.md)

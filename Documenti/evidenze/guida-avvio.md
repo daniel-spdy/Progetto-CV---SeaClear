@@ -607,3 +607,22 @@ Emilio ha eseguito il notebook Lokrum in un kernel CPU nuovo partendo dal
 pacchetto condiviso e ha ricalcolato le tabelle dalle nuove predizioni.
 [Prova, istruzioni e checklist](emilio/giorno-14-prova-notebook.md).
 Resta la conferma congiunta della [bozza](../relazione-bozza.md) e della checklist.
+
+Aggiornamento del 18 dicembre: Daniel ha
+[rivisto e approvato bozza e checklist](daniel/giorno-14-revisione-consegna-emilio.md).
+Resta la conferma personale di Emilio. Il controllo documentale è ripetibile
+con `python scripts/check_final_documents.py`, senza nuova inferenza.
+
+## Giorno 15: materiali per la consegna e la demo
+
+Usare la [guida di consegna](../consegna.md) come punto di ingresso attuale.
+La [nota individuale di Daniel](daniel/nota-individuale.md) e la
+[scaletta della demo](../demo.md) sono pronte. Notebook e pacchetto di avvio
+restano quelli verificati. Il controllo finale dei documenti è:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_final_documents.py --output Documenti/evidenze/daniel/giorno-15-verifica-consegna.json
+```
+
+[Stato delle attività di chiusura](daniel/giorno-15-chiusura-materiali.md).
+La prova della demo con entrambi e l'impaginazione finale restano da verificare.
