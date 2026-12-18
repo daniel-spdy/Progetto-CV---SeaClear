@@ -55,3 +55,9 @@ Per chiudere la consegna restano:
 
 Il budget resta 5/6. Nessun addestramento o cambiamento del protocollo è
 necessario per queste attività di chiusura.
+
+Aggiornamento dopo il commit `88456b7` di Emilio: conferma del giorno 14,
+relazione di sei pagine e note individuali nelle rispettive metà pagina
+sono ora [verificate](giorno-15-revisione-emilio.md). Restano la demo
+con entrambi e l'accessibilità del pacchetto dei target per chiudere
+il controllo finale della consegna.

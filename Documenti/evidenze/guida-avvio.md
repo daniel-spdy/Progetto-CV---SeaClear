@@ -626,3 +626,14 @@ restano quelli verificati. Il controllo finale dei documenti è:
 
 [Stato delle attività di chiusura](daniel/giorno-15-chiusura-materiali.md).
 La prova della demo con entrambi e l'impaginazione finale restano da verificare.
+
+Aggiornamento dopo la consegna `88456b7` di Emilio: relazione e note sono
+impaginate e [verificate da Daniel](daniel/giorno-15-revisione-emilio.md).
+Il giorno 14 ha entrambe le approvazioni. Restano la demo congiunta,
+la disponibilità del pacchetto dei target e il controllo finale comune.
+
+Il pacchetto dei target è stato successivamente condiviso nel commit
+`7b404ff`: [ricezione e ricalcolo finale di Daniel](daniel/giorno-15-ricezione-valutazione.md)
+completati. Usare `scripts/receive_evaluation.py` per verificare ed estrarre
+l'originale e seguire i comandi della nota per ricalcolare i risultati dalle
+predizioni salvate. Restano demo effettiva e controllo congiunto finale.

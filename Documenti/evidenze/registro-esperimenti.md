@@ -1568,3 +1568,46 @@ gli intervalli assegnati. [Materiali](emilio/giorno-15-chiusura.md) ·
 Completate le voci individuali di Emilio. Restano la prova effettiva con
 entrambi, l'accesso del destinatario al pacchetto di valutazione e il
 controllo finale comune. Nessuna inferenza o addestramento. Budget 5/6.
+
+## Revisione di Daniel dei PDF e dei materiali finali di Emilio
+
+Il 2026-12-18 Daniel ha controllato il commit `88456b7`: relazione di sei
+pagine A4 e note in una pagina A4, ciascuna completa nella propria metà.
+Confrontati i testi delle note con i sorgenti e controllati visivamente
+rendering, tabelle, galleria e figura rischio–copertura. I PDF originali
+non sono stati rigenerati. Il lettore PDF è installato soltanto in
+`outputs/verifica-pdf-tools/`, fuori dall'ambiente delle corse.
+
+Il controllo conserva hash dei PDF e della figura, versione del lettore,
+confronto dei valori della tabella principale, hash dei risultati e
+identità del notebook. [Revisione e ripetizione del controllo](daniel/giorno-15-revisione-emilio.md) ·
+[Rapporto](daniel/giorno-15-revisione-emilio.json).
+Le precedenti indicazioni su conferma di Emilio e impaginazione sono
+superate dalla sua consegna e dalla revisione corrente.
+
+Il pacchetto di valutazione Lokrum e il suo SHA restano assenti nella
+copia di Daniel: disponibili soltanto gli ingressi RGB. Occorre condividere
+l'originale verificato da Emilio e controllare l'accesso del destinatario.
+Restano la demo effettiva con entrambi e la verifica finale comune.
+Nessun training o inferenza, budget invariato 5/6.
+
+## Ricezione del pacchetto Lokrum e ricalcolo finale di Daniel
+
+Il 2026-12-18, ricevuti ZIP e SHA condivisi dal commit `7b404ff`, Daniel ha
+verificato dimensione 33.288.642 byte, impronta originale, CRC, tutti i
+605 hash della ricevuta e 606 file estratti, inclusa la ricevuta. Cento ID
+test univoci e maschere originali conservate senza rigenerazione.
+
+Eseguito il valutatore condiviso sulle predizioni ufficiali già salvate.
+Cinque CSV e la galleria coincidono byte per byte con gli originali.
+Tre average precision nella sintesi Q3 differiscono soltanto fino a
+1,6654e-16; tutte le altre celle, soglie e curve coincidono. Il rapporto
+differisce solo nell'hash del sorgente per CRLF rispetto a LF: il contenuto
+normalizzato coincide. Le differenze e gli hash sono registrati nel
+[rapporto della ricezione](daniel/giorno-15-ricezione-valutazione.json).
+[Comandi e risultati](daniel/giorno-15-ricezione-valutazione.md).
+
+Gli asset dei target sono ora presenti anche nella copia di Daniel e in Git.
+Le precedenti note di assenza sono superate. Rimangono la demo effettiva
+con entrambi e la verifica congiunta finale. Nessun nuovo training o
+inferenza, budget sempre 5/6.

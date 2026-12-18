@@ -72,3 +72,9 @@ Dopo la chiusura, il giorno 15 comprende relazione impaginata e figure
 di Emilio, chiusura di notebook e indice README, note individuali e demo
 congiunta. La prova della demo e il numero di pagine non sono ancora
 certificati. Nessun nuovo addestramento o inferenza, budget invariato 5/6.
+
+Aggiornamento dopo il commit `88456b7`: Emilio ha registrato la propria
+conferma personale nel [verbale congiunto](../emilio/giorno-14-verifica-congiunta.md).
+Il giorno 14 è chiuso. Relazione e note sono ora impaginate e
+[verificate da Daniel](giorno-15-revisione-emilio.md); restano demo e
+controllo della consegna completa.

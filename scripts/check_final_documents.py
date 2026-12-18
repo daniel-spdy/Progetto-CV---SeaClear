@@ -3,6 +3,7 @@
 Verifica i valori delle tabelle rispetto ai CSV ufficiali e l'identità del
 notebook incluso nell'avvio condiviso. Le firme e il numero di pagine del
 documento impaginato richiedono verifiche distinte da parte degli studenti.
+L'opzione --pdf-tools abilita il controllo dei PDF con un lettore isolato.
 """
 
 import argparse
@@ -13,6 +14,8 @@ import json
 import platform
 import re
 import subprocess
+import sys
+import unicodedata
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -45,6 +48,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path,
                         default=Path("Documenti/evidenze/daniel/giorno-14-revisione-consegna-emilio.json"))
+    parser.add_argument("--pdf-tools", type=Path, help="Cartella isolata con PyMuPDF per leggere i PDF senza rigenerarli")
     args = parser.parse_args()
     draft = ROOT / "Documenti/relazione-bozza.md"
     text = draft.read_text(encoding="utf-8")
@@ -117,6 +121,39 @@ def main():
             previous = end
         require(len(schedule) == 7 and previous == 180, "Scaletta diversa da tre minuti previsti")
         demo_seconds = previous
+    pdf_info = None
+    pdf_paths = []
+    if args.pdf_tools is not None:
+        # Il lettore serve solo a questa verifica; non si aggiunge alcuna
+        # dipendenza all'ambiente usato per il modello o alle corse congelate.
+        sys.path.insert(0, str((ROOT / args.pdf_tools).resolve()))
+        import pymupdf
+
+        report_path = ROOT / "output/pdf/seaclear-relazione.pdf"
+        notes_path = ROOT / "output/pdf/seaclear-note-individuali.pdf"
+        normalize = lambda value: " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", value).casefold()))
+        with pymupdf.open(report_path) as document:
+            require(6 <= document.page_count <= 8, "Relazione fuori dal limite di 6–8 pagine")
+            for page in document:
+                require(abs(page.rect.width - 595.28) < .1 and abs(page.rect.height - 841.89) < .1,
+                        "Relazione non in formato A4")
+            report_pages = document.page_count
+        with pymupdf.open(notes_path) as document:
+            require(document.page_count == 1, "Le due note non sono nella stessa pagina")
+            page = document[0]
+            require(abs(page.rect.width - 595.28) < .1 and abs(page.rect.height - 841.89) < .1,
+                    "Note non in formato A4")
+            notes_match = {}
+            for number, person in enumerate(("emilio", "daniel")):
+                half = pymupdf.Rect(0, number * page.rect.height / 2,
+                                    page.rect.width, (number + 1) * page.rect.height / 2)
+                source = (EVIDENCE / person / "nota-individuale.md").read_text(encoding="utf-8")
+                matched = normalize(source) in normalize(page.get_text(clip=half))
+                require(matched, f"Nota incompleta o fuori dalla propria metà pagina: {person}")
+                notes_match[person] = matched
+        pdf_info = {"reader": "PyMuPDF", "version": pymupdf.__version__, "report_pages": report_pages,
+                    "notes_pages": 1, "each_note_matches_source_in_own_half": notes_match}
+        pdf_paths = [report_path, notes_path, ROOT / "Documenti/figure/lokrum-rischio-copertura.png"]
     output = (ROOT / args.output).resolve()
     require(output.is_relative_to((EVIDENCE / "daniel").resolve()), "Salvare il controllo nelle evidenze di Daniel")
     result = {"status": "PASSED", "responsabile": "Daniel Spedicato",
@@ -126,9 +163,12 @@ def main():
         "notebook_code_cells_parsed": len(code), "packaged_notebook_matches_source": True,
         "local_links_checked": links, "new_inference": False, "new_training": False,
         "individual_note_word_count": note_words, "planned_demo_seconds": demo_seconds,
-        "joint_demo_performed": False, "final_page_count_checked": False,
+        "joint_demo_performed": False, "final_page_count_checked": pdf_info is not None,
+        "pdf_checks": pdf_info,
         "limits": ["La nuova esecuzione nel kernel è attestata dal rapporto di Emilio, non rieseguita da Daniel",
-                   "Conferme personali e impaginazione di 6–8 pagine non certificate da questo controllo"],
+                   "Conferme personali e prova effettiva della demo non certificate da questo controllo"],
+        "pdf_artifact_sha256": {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                                for path in pdf_paths},
         "sha256_LF": {path.relative_to(ROOT).as_posix(): sha_lf(path) for path in
             [*docs, peer_path, notebook_path, Path(__file__)]}}
     output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -1,0 +1,48 @@
+{
+  "status": "PASSED",
+  "responsabile": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-18T13:51:46.680733+00:00",
+  "python": "3.13.14",
+  "git_base": "7b404ff636aebbae59ab95abfc592068ae7acf53",
+  "main_table_rows_checked": 6,
+  "peer_artifact_hashes_checked": 7,
+  "notebook_code_cells_parsed": 6,
+  "packaged_notebook_matches_source": true,
+  "local_links_checked": 89,
+  "new_inference": false,
+  "new_training": false,
+  "individual_note_word_count": 268,
+  "planned_demo_seconds": 180,
+  "joint_demo_performed": false,
+  "final_page_count_checked": true,
+  "pdf_checks": {
+    "reader": "PyMuPDF",
+    "version": "2.3",
+    "report_pages": 6,
+    "notes_pages": 1,
+    "each_note_matches_source_in_own_half": {
+      "emilio": true,
+      "daniel": true
+    }
+  },
+  "limits": [
+    "La nuova esecuzione nel kernel è attestata dal rapporto di Emilio, non rieseguita da Daniel",
+    "Conferme personali e prova effettiva della demo non certificate da questo controllo"
+  ],
+  "pdf_artifact_sha256": {
+    "output/pdf/seaclear-relazione.pdf": "fd82cc3afefc4a0e81eae38d5ad6134dbdf473cf340720354b3f10102e911155",
+    "output/pdf/seaclear-note-individuali.pdf": "57539e5ea320644ee74889ea5ff5b22dacb1458ea1fc2c97c54220113ec58d9a",
+    "Documenti/figure/lokrum-rischio-copertura.png": "0ea00a7c706d181b2c277e73b277775ffd7dc8d6099735389d271894367d60a0"
+  },
+  "sha256_LF": {
+    "Documenti/relazione-bozza.md": "64f5c47ec6deedb385ed2dec85f8884da75b5f1f9a0947bdb10736c63aa30dab",
+    "README.md": "1ce3ca65fc5c476654aad305d31243282f2b372587f0fef7b9f372e9877c65d4",
+    "Documenti/evidenze/emilio/giorno-14-prova-notebook.md": "43de8af741f1408aaa6a2caf3dec4ddc5046967ca60d3d5fa9570383836b9932",
+    "Documenti/consegna.md": "c1d2994d7dc414dca838e01b2705ff852b6c4b81a483be084a2c36ad2cbde66a",
+    "Documenti/demo.md": "1cfc52fa7ef2e74c7162553ea89dd40818977db09c264c6be1730a73852bcdcb",
+    "Documenti/evidenze/daniel/nota-individuale.md": "57655b21aacf8c59cb16077ca7af655f6fe0e399c989de98c60900b663451b94",
+    "Documenti/evidenze/emilio/giorno-14-notebook-verifica.json": "e70555dacfca00cbf333ec4ff2a4ebcf44eac1915a8d1d1e31dfdaa4053b677a",
+    "notebooks/seaclear_lokrum.ipynb": "816bf6efbec60da87bc7db423455fe97f8bea732cd2a6f2cb43d964b8807f07f",
+    "scripts/check_final_documents.py": "f9c7160b986c3723c5410e48a9a3db679ae25a1096b4bb4689612a13cb74153b"
+  }
+}

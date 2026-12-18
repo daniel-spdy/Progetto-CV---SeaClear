@@ -55,10 +55,11 @@ dall'account di chi ripete la prova.
 Inferenza e valutazione hanno ingressi distinti. Per ricalcolare i
 risultati servono predizioni salvate e pacchetto di riferimento Lokrum
 verificato da Emilio. Lo ZIP di avvio per inferenza non sostituisce
-il pacchetto dei target. Nella copia di Emilio, i file da associare
-alla consegna sono `pacchetto-lokrum-valutazione.zip` e il suo `.sha256`
-in `outputs/p12-cpu-v1-final-v1-lokrum/`. Prima dell'invio resta da
-verificare l'accesso del destinatario a entrambi i file.
+il pacchetto dei target. I file `pacchetto-lokrum-valutazione.zip` e
+il suo `.sha256` sono ora condivisi in Git nella cartella
+`outputs/p12-cpu-v1-final-v1-lokrum/`, dal commit `7b404ff`.
+Daniel ha verificato ricezione e ricalcolo completo dalle predizioni.
+[Esito e comandi di riproduzione](evidenze/daniel/giorno-15-ricezione-valutazione.md).
 [Impronte del riferimento](evidenze/emilio/giorno-11-maschere-lokrum.json).
 
 La [procedura del valutatore](evidenze/emilio/giorno-12-preparazione.md#valutazione-su-lokrum)

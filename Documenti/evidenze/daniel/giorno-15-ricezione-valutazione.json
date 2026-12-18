@@ -1,0 +1,82 @@
+{
+  "status": "PASSED",
+  "responsabile": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-18T13:54:54.038110+00:00",
+  "python": "3.13.14",
+  "git_base": "7b404ff636aebbae59ab95abfc592068ae7acf53",
+  "archive": "outputs/p12-cpu-v1-final-v1-lokrum/pacchetto-lokrum-valutazione.zip",
+  "archive_sha256": "82315ba70c0e973a33f4fe6a01e9220cdc1e8a175eb797a8919aa782a1a60e92",
+  "archive_bytes": 33288642,
+  "crc_passed": true,
+  "receipt_files_verified": 605,
+  "extracted_files_verified": 606,
+  "destination": "outputs/p12-cpu-v1-final-v1-lokrum/pacchetto",
+  "images": 100,
+  "manifest_sha256": "284ec3f327093cab4b14dd02c152327f5df91d73b1fd04f42a3f14a1f44126f7",
+  "rgb_manifest_sha256": "e7a10403e5d4a689dc4293db54152bd4b8e33aa3012afe054fc57c2ec55008af",
+  "new_inference": false,
+  "new_training": false,
+  "script_sha256_LF": "d7a024e3df3c1e58ed70cde4275c751c072cfb1e5b541017e36abe873de1fc6e",
+  "versions": {
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0",
+    "pycocotools": "2.0.11"
+  },
+  "archive_and_checksum_tracked": true,
+  "recalculation": {
+    "status": "PASSED",
+    "directory": "outputs/giorno-15-lokrum-ricalcolo-daniel",
+    "byte_identical_artifacts": [
+      "globali.csv",
+      "domini.csv",
+      "dimensioni.csv",
+      "per-immagine.csv",
+      "q3-curve.csv",
+      "galleria.jpg"
+    ],
+    "identical_after_text_newline_normalization": [
+      "globali.csv",
+      "domini.csv",
+      "dimensioni.csv",
+      "per-immagine.csv",
+      "q3-curve.csv",
+      "galleria.jpg"
+    ],
+    "q3_average_precision_differences": [
+      {
+        "indicator": "entropia",
+        "field": "average_precision",
+        "reference": "0.39894491671401905",
+        "recalculated": "0.398944916714019",
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "indicator": "disaccordo",
+        "field": "average_precision",
+        "reference": "0.303123746362665",
+        "recalculated": "0.30312374636266515",
+        "absolute_difference": 1.6653345369377348e-16
+      },
+      {
+        "indicator": "combinato",
+        "field": "average_precision",
+        "reference": "0.35904942482458135",
+        "recalculated": "0.3590494248245812",
+        "absolute_difference": 1.6653345369377348e-16
+      }
+    ],
+    "q3_average_precision_absolute_tolerance": 1.7763568394002505e-15,
+    "report_only_difference": "evaluation_script_sha256: CRLF locale rispetto a LF del riferimento",
+    "normalized_evaluator_sha256": "c9e209b3f7cc9625eb701b4d54a93c472ef10c7d8cf27b0fa03760b1173a3109",
+    "artifact_sha256": {
+      "globali.csv": "78ddea1c3d423196b63c06c149239eb50ca1ac04172c19046f5c6a7741d3152a",
+      "domini.csv": "178624d8648e0651eac5668e9ea6edd06c4437740a8ff819a97fa007698ed634",
+      "dimensioni.csv": "a23c51b3d0c31a95b537d72777ce5073d8dfef1bb42876b069f9f3bb4815f8ba",
+      "per-immagine.csv": "ea037d9b51c75bdea9c5d28b07bf930a0cb252835551cf70d5adbb0f9d632daa",
+      "q3-curve.csv": "c493f828e1ede8e1bfc159d70354e80578a15d7ea765543f2262ff56dd512ec9",
+      "galleria.jpg": "6b8ea89a1d05ff6bfb2157765b0a6077d9f4c45c5e5a8c80b49bad721edd5a6b",
+      "q3-sintesi.csv": "86350e7419f4a9d8e0cd6b302ff20886eb7e457bd6365ad8cecabff05523add8",
+      "rapporto.json": "f838dbeae9f1d3a9e5e6fac84f870261a492ed365bced03b2cab38469cc5dff9"
+    }
+  }
+}

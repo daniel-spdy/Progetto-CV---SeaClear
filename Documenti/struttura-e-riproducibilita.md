@@ -92,6 +92,7 @@ notebooks/
   seaclear_lokrum.ipynb         # riproduzione dei 100 Lokrum della stessa campagna
 data/                           # derivati locali, separati dagli originali
 outputs/                        # checkpoint, predizioni, metriche, log e figure
+output/pdf/                     # PDF finali versionati della relazione e delle note
 app/                            # eventuale dimostratore
 ```
 
