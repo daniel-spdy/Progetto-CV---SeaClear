@@ -603,5 +603,7 @@ Slano usa `scripts/evaluate_slano_replay.py`, senza nuova inferenza.
 `scripts/check_day14_delivery.py` verifica inoltre i checkpoint e le
 ricevute degli archivi Colab ricomposti dalle parti Git.
 [Prerequisiti, comandi e risultati](daniel/giorno-14-verifiche-e-consegna.md).
-La prova del notebook da parte di Emilio e la checklist comune restano
-da completare prima di chiudere l'intero giorno 14.
+Emilio ha eseguito il notebook Lokrum in un kernel CPU nuovo partendo dal
+pacchetto condiviso e ha ricalcolato le tabelle dalle nuove predizioni.
+[Prova, istruzioni e checklist](emilio/giorno-14-prova-notebook.md).
+Resta la conferma congiunta della [bozza](../relazione-bozza.md) e della checklist.

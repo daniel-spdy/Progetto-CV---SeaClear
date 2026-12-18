@@ -479,8 +479,8 @@ Evidenze: [errori e limiti discussi da Emilio](evidenze/emilio/giorno-13-errori-
 
 **Emilio**
 
-- [ ] Scrivere dati, valutazione ed errori.
-- [ ] Provare il notebook di Daniel con le istruzioni da consegnare.
+- [x] Scrivere dati, valutazione ed errori e integrarli con il metodo di Daniel nella bozza della relazione.
+- [x] Provare il notebook di Daniel dal pacchetto di consegna in un kernel CPU nuovo, con persistenza e ricalcolo delle metriche verificati.
 
 **Daniel**
 
@@ -492,7 +492,7 @@ Evidenze: [errori e limiti discussi da Emilio](evidenze/emilio/giorno-13-errori-
 
 - [ ] Bozza di relazione, checklist di riproducibilità firmata da entrambi.
 
-Evidenze: [metodo ed esperimenti di Daniel](evidenze/daniel/giorno-14-metodo-ed-esperimenti.md), [consegna e istruzioni di ricalcolo](evidenze/daniel/giorno-14-verifiche-e-consegna.md), [metriche Slano ricalcolate](evidenze/daniel/giorno-14/ricalcolo-slano.json) e [controllo pesi e persistenza](evidenze/daniel/giorno-14/verifica.json). Le attività individuali di Daniel sono completate. Restano contributo di Emilio, prova incrociata del notebook e verifica congiunta.
+Evidenze: [bozza della relazione](relazione-bozza.md), [prova del notebook e checklist di riproducibilità](evidenze/emilio/giorno-14-prova-notebook.md), [rapporto della prova di Emilio](evidenze/emilio/giorno-14-notebook-verifica.json) e [ricalcolo, pesi e persistenza di Daniel](evidenze/daniel/giorno-14-verifiche-e-consegna.md). Le attività individuali sono completate. Resta la conferma di entrambi sulla bozza e sulla checklist comune.
 
 ### Giorno 15
 

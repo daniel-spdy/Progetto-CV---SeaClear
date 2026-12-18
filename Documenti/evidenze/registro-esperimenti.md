@@ -1498,3 +1498,17 @@ Drive, inferenza o addestramento. Ambiente e impronte nel
 Completate le tre attività individuali di Daniel del giorno 14.
 Restano la parte di relazione di Emilio, la sua prova del notebook e la
 checklist di riproducibilità congiunta. Budget invariato 5/6.
+
+## Giorno 14 di Emilio — bozza e riproduzione dal pacchetto condiviso
+
+Il 2026-12-18 Emilio ha integrato dati, valutazione ed errori con il metodo
+di Daniel nella [bozza della relazione](../relazione-bozza.md). Ha ricomposto
+lo ZIP di avvio Lokrum dalle parti Git e verificato i 633 file. Un kernel
+Jupyter CPU nuovo ha eseguito tutte le sei celle e ha prodotto 500 NPY e
+500 PNG identici al riferimento. Verificati 1.652 file persistenti, lo ZIP
+locale e il ripristino di 643 file. Ricalcolati i sei CSV e la galleria del
+Giorno 12 a partire dal replay, con gli stessi risultati. Prova svolta su
+Windows CPU, con zero aggiornamenti e budget 5/6.
+[Prova e checklist](emilio/giorno-14-prova-notebook.md) ·
+[Rapporto](emilio/giorno-14-notebook-verifica.json).
+Entrambe le parti individuali sono completate. Resta la conferma congiunta.
