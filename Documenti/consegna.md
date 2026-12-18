@@ -2,22 +2,22 @@
 
 Questa guida raccoglie i percorsi attuali per esaminare e riprodurre
 la campagna. Le istruzioni storiche e i risultati restano nelle evidenze.
-La consegna complessiva non è ancora chiusa: relazione impaginata,
-nota di Emilio, conferma personale di Emilio e prova congiunta della
-demo devono ancora essere completate o registrate.
+La relazione e le note sono impaginate. La prova congiunta della demo
+e il controllo finale della consegna devono ancora essere registrati.
 
 ## Materiali da aprire
 
 | Materiale | Percorso |
 | --- | --- |
-| Relazione in preparazione | [Bozza integrata](relazione-bozza.md) |
+| Relazione finale | [PDF di sei pagine](../output/pdf/seaclear-relazione.pdf) · [sorgente Markdown approvato](relazione-bozza.md) |
 | Protocollo effettivo | [Configurazione congelata](../configs/final_protocol.json) |
 | Avvio e riproduzione completi | [Guida comune](evidenze/guida-avvio.md) |
 | Notebook della campagna finale | [seaclear_lokrum.ipynb](../notebooks/seaclear_lokrum.ipynb) |
 | Risultati finali e galleria | [Valutazione Lokrum](evidenze/emilio/giorno-12-risultati-lokrum.md) |
 | Prova incrociata | [Notebook provato da Emilio](evidenze/emilio/giorno-14-prova-notebook.md) |
-| Contributo individuale di Daniel | [Nota individuale](evidenze/daniel/nota-individuale.md) |
-| Presentazione | [Scaletta della demo](demo.md) |
+| Contributi individuali | [Note impaginate](../output/pdf/seaclear-note-individuali.pdf) · [Emilio](evidenze/emilio/nota-individuale.md) · [Daniel](evidenze/daniel/nota-individuale.md) |
+| Presentazione | [Scaletta della demo](demo.md) · [Traccia orale di Emilio](evidenze/emilio/giorno-15-prova-orale.md) |
+| Verifiche e rigenerazione dei PDF | [Verifica congiunta del Giorno 14](evidenze/emilio/giorno-14-verifica-congiunta.md) · [Impaginazione e figure](evidenze/emilio/giorno-15-chiusura.md) |
 | Stato e responsabilità | [Piano operativo](piano-operativo.md) |
 
 ## Riproduzione dell'inferenza in Colab
@@ -55,8 +55,10 @@ dall'account di chi ripete la prova.
 Inferenza e valutazione hanno ingressi distinti. Per ricalcolare i
 risultati servono predizioni salvate e pacchetto di riferimento Lokrum
 verificato da Emilio. Lo ZIP di avvio per inferenza non sostituisce
-il pacchetto dei target. Prima della consegna finale verificare che
-anche il destinatario abbia accesso al pacchetto di valutazione e al suo SHA.
+il pacchetto dei target. Nella copia di Emilio, i file da associare
+alla consegna sono `pacchetto-lokrum-valutazione.zip` e il suo `.sha256`
+in `outputs/p12-cpu-v1-final-v1-lokrum/`. Prima dell'invio resta da
+verificare l'accesso del destinatario a entrambi i file.
 [Impronte del riferimento](evidenze/emilio/giorno-11-maschere-lokrum.json).
 
 La [procedura del valutatore](evidenze/emilio/giorno-12-preparazione.md#valutazione-su-lokrum)

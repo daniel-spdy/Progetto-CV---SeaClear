@@ -1,0 +1,7 @@
+# Nota individuale — Emilio Pascadopoli
+
+Nel progetto SeaClear per la traccia P12 di Computer Vision ho curato la preparazione dei dati e la valutazione. Ho verificato la copia del dataset, la tassonomia e i gruppi di acquisizione disponibili. Ho preparato i manifest geografici di Bistrina, Slano e Lokrum e rasterizzato le annotazioni in maschere di rifiuto, validità, organismo, robot e conflitto. Con gli overlay di sviluppo ho verificato geometria e convenzioni di validità prima del confronto fra i metodi.
+
+Ho sviluppato il calcolo di IoU, Dice, precisione, richiamo e falsi positivi sui negativi annotati. Ho riprodotto le metriche delle cinque uscite dai file consegnati da Daniel, controllato la media delle probabilità e analizzato il trasferimento dei tagli di incertezza da Slano a Lokrum. Sul test ho ricontato i risultati per immagine, telecamera e dimensione e selezionato gli esempi della galleria, compresi pesci e parti del ROV confuse con rifiuti. Ho documentato perché il piccolo aumento di IoU di B coincide con la predizione tutto-rifiuto sul supporto valido.
+
+Ho verificato il notebook di Daniel partendo dal pacchetto condiviso in un nuovo kernel CPU. Ho confrontato le predizioni con il riferimento, controllato il ripristino della sessione e riprodotto tabelle e galleria. Nella relazione ho curato dati, valutazione, errori e limiti. L'analisi mi ha permesso di distinguere il numero di rifiuti recuperati dalla capacità di respingere i negativi, tenendo conto della copertura parziale delle annotazioni e del singolo sito di test.

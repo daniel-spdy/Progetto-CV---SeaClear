@@ -606,7 +606,7 @@ ricevute degli archivi Colab ricomposti dalle parti Git.
 Emilio ha eseguito il notebook Lokrum in un kernel CPU nuovo partendo dal
 pacchetto condiviso e ha ricalcolato le tabelle dalle nuove predizioni.
 [Prova, istruzioni e checklist](emilio/giorno-14-prova-notebook.md).
-Resta la conferma congiunta della [bozza](../relazione-bozza.md) e della checklist.
+La [verifica congiunta](emilio/giorno-14-verifica-congiunta.md) registra entrambe le approvazioni della bozza e della checklist.
 
 Aggiornamento del 18 dicembre: Daniel ha
 [rivisto e approvato bozza e checklist](daniel/giorno-14-revisione-consegna-emilio.md).

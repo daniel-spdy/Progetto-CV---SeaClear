@@ -1550,3 +1550,21 @@ con Emilio e la verifica congiunta finale rimangono aperte, insieme ai
 materiali finali di Emilio e alla sua conferma della checklist del giorno 14.
 Gli asset dei target per il ricalcolo dovranno essere accessibili al
 destinatario insieme alle predizioni e alle istruzioni. Budget sempre 5/6.
+
+## Verifica congiunta del Giorno 14 e materiali di Emilio del Giorno 15
+
+Il 2026-12-18 hanno approvato Emilio e Daniel la stessa bozza `ae29c19`
+e la checklist già verificata. Le due dichiarazioni e l'impronta della bozza
+sono nella [verifica congiunta](emilio/giorno-14-verifica-congiunta.md).
+
+Emilio ha impaginato la relazione in sei pagine A4 e le due note in una
+pagina A4. La relazione include la galleria ufficiale e la figura
+rischio-copertura derivata dai CSV del Giorno 12. Verificate pagine,
+figure e tabelle. La prova tecnica della traccia di Emilio ha usato una
+lettura sintetica in italiano, con tutti e quattro gli interventi dentro
+gli intervalli assegnati. [Materiali](emilio/giorno-15-chiusura.md) ·
+[Traccia e tempi](emilio/giorno-15-prova-orale.md).
+
+Completate le voci individuali di Emilio. Restano la prova effettiva con
+entrambi, l'accesso del destinatario al pacchetto di valutazione e il
+controllo finale comune. Nessuna inferenza o addestramento. Budget 5/6.

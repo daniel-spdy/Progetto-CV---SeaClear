@@ -7,7 +7,7 @@ voce corrispondente nel piano operativo.
 
 ## Preparazione prima di avviare il cronometro
 
-Aprire la [bozza della relazione](relazione-bozza.md), la
+Aprire la [relazione finale](../output/pdf/seaclear-relazione.pdf), la
 [galleria](evidenze/emilio/giorno-12-lokrum/galleria.jpg), il
 [notebook finale](../notebooks/seaclear_lokrum.ipynb) e i
 [risultati globali](evidenze/emilio/giorno-12-lokrum/globali.csv).
@@ -19,7 +19,8 @@ La prova di Emilio e la sessione Colab di Daniel sono documentate nelle
 Nella copia locale di Daniel è già disponibile
 `outputs/giorno-11-lokrum-notebook/notebook-eseguito.ipynb`, con gli output
 della prova CPU verificata. È un artefatto locale escluso da Git; Emilio
-può usare il notebook eseguito nella propria prova del giorno 14.
+può usare `outputs/giorno-14-emilio-notebook/notebook-eseguito.ipynb`,
+sessione `lokrum-replay-20261218T092249Z-3d8387df`.
 
 Se si vuole usare un'esecuzione nuova, completarla prima della presentazione
 seguendo la [guida di consegna](consegna.md). Installazione, upload e
@@ -87,6 +88,8 @@ e questo protocollo geografico.»
 
 ## Esito della prova da registrare
 
+La [prova individuale di Emilio](evidenze/emilio/giorno-15-prova-orale.md)
+ha verificato i suoi interventi con una lettura sintetica cronometrata.
 La prova congiunta è ancora da svolgere. Dopo averla effettuata, annotare
 data, presenti, durata misurata, ID della sessione mostrata ed eventuali
 correzioni della scaletta. La sola somma degli intervalli non certifica

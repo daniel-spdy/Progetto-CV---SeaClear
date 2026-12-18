@@ -32,7 +32,7 @@ La prova di Emilio ha usato il ramo Jupyter locale. Il salvataggio e il montaggi
 - [x] Il pacchetto condiviso permette l'inferenza in un kernel nuovo e il ripristino degli ingressi salvati.
 - [x] Le metriche si ricalcolano dalle predizioni salvate e dai target verificati. I sei CSV e la galleria coincidono con la consegna ufficiale.
 - [x] Nella bozza sono riportati domanda, dati, metodo, confronto primario, errori, limiti, fonti e licenza.
-- [ ] Conferma di Emilio sulla bozza e sulla checklist.
+- [x] Conferma di Emilio sulla bozza e sulla checklist, registrata il 18 dicembre 2026.
 - [x] Conferma di Daniel sulla stessa bozza e checklist, registrata il 18 dicembre 2026 dopo la revisione tecnica.
 
 Daniel ha approvato esplicitamente nella conversazione: «Approvo la bozza
@@ -40,4 +40,5 @@ e la checklist per Daniel». La bozza approvata è quella del commit
 `ae29c19`, con SHA-256 dopo conversione CRLF→LF
 `64f5c47ec6deedb385ed2dec85f8884da75b5f1f9a0947bdb10736c63aa30dab`.
 [Revisione e controlli di Daniel](../daniel/giorno-14-revisione-consegna-emilio.md).
-La conferma personale di Emilio rimane aperta; non è dedotta dalla sua prova.
+Emilio ha confermato sullo stesso commit: «Approvo la bozza e la checklist per Emilio».
+[Verifica congiunta del Giorno 14](giorno-14-verifica-congiunta.md).

@@ -31,5 +31,7 @@
 - [Giorno 12, preparazione della valutazione di Lokrum](Documenti/evidenze/emilio/giorno-12-preparazione.md)
 - [Giorno 12, risultati finali di Lokrum e galleria degli errori](Documenti/evidenze/emilio/giorno-12-risultati-lokrum.md)
 - [Giorno 13, discussione di Emilio su errori e limiti del test](Documenti/evidenze/emilio/giorno-13-errori-e-limiti.md)
-- [Bozza della relazione SeaClear](Documenti/relazione-bozza.md)
+- [Relazione finale SeaClear](output/pdf/seaclear-relazione.pdf)
+- [Note individuali](output/pdf/seaclear-note-individuali.pdf)
 - [Giorno 14, verifica del notebook e riproducibilità](Documenti/evidenze/emilio/giorno-14-prova-notebook.md)
+- [Giorno 15 di Emilio, materiali e impaginazione](Documenti/evidenze/emilio/giorno-15-chiusura.md)

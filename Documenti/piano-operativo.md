@@ -490,27 +490,27 @@ Evidenze: [errori e limiti discussi da Emilio](evidenze/emilio/giorno-13-errori-
 
 **Verifica congiunta della giornata**
 
-- [ ] Bozza di relazione, checklist di riproducibilità firmata da entrambi.
+- [x] Bozza di relazione e checklist di riproducibilità approvate da Emilio e Daniel.
 
-Evidenze: [bozza della relazione](relazione-bozza.md), [prova del notebook e checklist di riproducibilità](evidenze/emilio/giorno-14-prova-notebook.md), [rapporto della prova di Emilio](evidenze/emilio/giorno-14-notebook-verifica.json) e [ricalcolo, pesi e persistenza di Daniel](evidenze/daniel/giorno-14-verifiche-e-consegna.md). Le attività individuali sono completate. [Revisione tecnica di Daniel della consegna di Emilio](evidenze/daniel/giorno-14-revisione-consegna-emilio.md) superata, con tabella principale, hash e notebook coerenti. Daniel ha approvato esplicitamente bozza e checklist il 18 dicembre 2026; resta la conferma personale di Emilio.
+Evidenze: [bozza della relazione](relazione-bozza.md), [prova del notebook e checklist di riproducibilità](evidenze/emilio/giorno-14-prova-notebook.md), [rapporto della prova di Emilio](evidenze/emilio/giorno-14-notebook-verifica.json), [ricalcolo, pesi e persistenza di Daniel](evidenze/daniel/giorno-14-verifiche-e-consegna.md) e [verifica congiunta con entrambe le approvazioni](evidenze/emilio/giorno-14-verifica-congiunta.md).
 
 ### Giorno 15
 
 **Emilio**
 
-- [ ] Chiudere relazione, figure e nota individuale.
-- [ ] Provare la spiegazione di metodo, split e metrica.
+- [x] Chiudere relazione di sei pagine, figure e nota individuale impaginata.
+- [x] Verificare spiegazione di metodo, split e metrica, con risposte controllate e tempi misurati tramite lettura sintetica.
 
 **Daniel**
 
-- [x] Chiudere notebook, README e nota individuale: notebook identico a quello collaudato, indice e guida di consegna aggiornati, nota individuale di Daniel pronta. Impaginazione delle note da verificare nella consegna finale.
+- [x] Chiudere notebook, README e nota individuale: notebook identico a quello collaudato, indice e guida di consegna aggiornati, nota individuale impaginata.
 - [ ] Provare con Emilio la demo completa.
 
 **Verifica congiunta della giornata**
 
 - [ ] Repository o ZIP verificato, relazione di 6–8 pagine, demo di circa tre minuti e nota di mezza pagina a persona.
 
-Evidenze: [chiusura dei materiali di Daniel](evidenze/daniel/giorno-15-chiusura-materiali.md), [nota individuale](evidenze/daniel/nota-individuale.md), [guida di consegna](consegna.md), [scaletta della demo](demo.md) e [controllo dei documenti](evidenze/daniel/giorno-15-verifica-consegna.json). La scaletta prevede 180 secondi; la prova congiunta non è ancora stata svolta. Restano relazione impaginata, materiali individuali di Emilio e verifica finale comune.
+Evidenze: [chiusura dei materiali di Emilio](evidenze/emilio/giorno-15-chiusura.md), [relazione finale](../output/pdf/seaclear-relazione.pdf), [note individuali](../output/pdf/seaclear-note-individuali.pdf), [chiusura dei materiali di Daniel](evidenze/daniel/giorno-15-chiusura-materiali.md), [guida di consegna](consegna.md) e [scaletta della demo](demo.md). Restano la prova congiunta, la verifica dell'accesso del destinatario ai target e il controllo finale comune.
 
 | Periodo | Ore Emilio | Ore Daniel |
 |---|---:|---:|
