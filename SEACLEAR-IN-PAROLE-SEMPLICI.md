@@ -8,6 +8,11 @@ Abbiamo preso foto del fondale e chiesto a un programma di **colorare i punti in
 
 **Se vuoi capire il lavoro con calma**, parti da [come abbiamo preparato le foto](#dai-contorni-delle-foto-ai-file-per-il-programma), poi leggi [come abbiamo fatto imparare la rete](#come-abbiamo-fatto-imparare-la-rete) e [come leggere una riga della galleria](#tre-righe-della-galleria-da-saper-spiegare).
 
+**Nella copia di Daniel**, il notebook già eseguito è invece
+`outputs/giorno-11-lokrum-notebook/notebook-eseguito.ipynb`.
+Le copie eseguite sono artefatti locali e non arrivano con Git; il notebook
+sorgente condiviso è sempre `notebooks/seaclear_lokrum.ipynb`.
+
 ## Che cosa fa il programma
 
 1. Gli diamo una foto subacquea. Nella foto ci possono essere rifiuti, animali e parti del robot che l'ha scattata.
@@ -297,7 +302,7 @@ Se le cartelle estratte esistono già nella tua copia, puoi riusarle. L'ultima c
 ## Da controllare prima di inviare
 
 - [ ] Fare insieme la demo sul computer che useremo e segnare il tempo effettivo.
-- [ ] Verificare che dalla consegna si aprano relazione, note, notebook, risultati e figure.
+- [x] Verificare che dalla consegna si aprano relazione, note, notebook, risultati e figure: [collaudo tecnico di Daniel del 19 dicembre](Documenti/evidenze/daniel/feedback-guida-parole-semplici.md) superato su una copia isolata dei materiali condivisi.
 - [ ] Verificare che il professore possa prendere il pacchetto di valutazione con lo SHA, oltre agli altri file.
 
 [Stato dei lavori](Documenti/piano-operativo.md#giorno-15) · [Guida di consegna completa](Documenti/consegna.md).

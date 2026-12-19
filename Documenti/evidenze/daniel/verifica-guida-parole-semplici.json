@@ -1,0 +1,139 @@
+{
+  "status": "PASSED",
+  "responsabile": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-19T16:42:00.849319+00:00",
+  "source_commit": "6f34cde051221b45c73c01259f34ccb03fe5eff8",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "exported_tracked_files": 353,
+  "workspace": "outputs/verifica-guida-daniel-20261219",
+  "guide_tested_sha256_LF": "9ed12b4fb75df520cf1d5f7decfc2f8a8497e287a8e2407573aae950ccce27d7",
+  "guide_after_path_clarification_sha256_LF": "4514fb8682e5e914d181bdac6cffa36ec418f9d7a9203d32076c333b9d8895cf",
+  "data_environment_created_from_scratch": true,
+  "new_local_jupyter_kernels": 1,
+  "notebook_cpu_environment_preexisting": true,
+  "prediction_receipt_files_verified": 1042,
+  "evaluation_receipt_files_verified": 605,
+  "materials": {
+    "output/pdf/seaclear-relazione.pdf": {
+      "pages": 6,
+      "same_bytes_as_repository": true,
+      "sha256": "fd82cc3afefc4a0e81eae38d5ad6134dbdf473cf340720354b3f10102e911155"
+    },
+    "output/pdf/seaclear-note-individuali.pdf": {
+      "pages": 1,
+      "same_bytes_as_repository": true,
+      "sha256": "57539e5ea320644ee74889ea5ff5b22dacb1458ea1fc2c97c54220113ec58d9a"
+    },
+    "Documenti/evidenze/emilio/giorno-12-lokrum/galleria.jpg": {
+      "opens": true,
+      "sha256": "6b8ea89a1d05ff6bfb2157765b0a6077d9f4c45c5e5a8c80b49bad721edd5a6b"
+    },
+    "Documenti/figure/lokrum-rischio-copertura.png": {
+      "opens": true,
+      "sha256": "0ea00a7c706d181b2c277e73b277775ffd7dc8d6099735389d271894367d60a0"
+    }
+  },
+  "metrics": {
+    "status": "PASSED",
+    "environment": {
+      "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+      "packages": {
+        "numpy": "2.5.4",
+        "Pillow": "13.0.0",
+        "pycocotools": "2.0.11"
+      },
+      "torch_available": false
+    },
+    "pip_check": "No broken requirements found.",
+    "artifact_comparisons": {
+      "globali.csv": {
+        "identical_after_text_newline_normalization": true,
+        "sha256": "78ddea1c3d423196b63c06c149239eb50ca1ac04172c19046f5c6a7741d3152a"
+      },
+      "domini.csv": {
+        "identical_after_text_newline_normalization": true,
+        "sha256": "178624d8648e0651eac5668e9ea6edd06c4437740a8ff819a97fa007698ed634"
+      },
+      "dimensioni.csv": {
+        "identical_after_text_newline_normalization": true,
+        "sha256": "a23c51b3d0c31a95b537d72777ce5073d8dfef1bb42876b069f9f3bb4815f8ba"
+      },
+      "per-immagine.csv": {
+        "identical_after_text_newline_normalization": true,
+        "sha256": "ea037d9b51c75bdea9c5d28b07bf930a0cb252835551cf70d5adbb0f9d632daa"
+      },
+      "q3-curve.csv": {
+        "identical_after_text_newline_normalization": true,
+        "sha256": "c493f828e1ede8e1bfc159d70354e80578a15d7ea765543f2262ff56dd512ec9"
+      },
+      "galleria.jpg": {
+        "identical_after_text_newline_normalization": true,
+        "sha256": "6b8ea89a1d05ff6bfb2157765b0a6077d9f4c45c5e5a8c80b49bad721edd5a6b"
+      }
+    },
+    "q3_differences": [
+      {
+        "indicator": "entropia",
+        "field": "average_precision",
+        "reference": "0.39894491671401905",
+        "observed": "0.398944916714019",
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "indicator": "disaccordo",
+        "field": "average_precision",
+        "reference": "0.303123746362665",
+        "observed": "0.30312374636266515",
+        "absolute_difference": 1.6653345369377348e-16
+      },
+      {
+        "indicator": "combinato",
+        "field": "average_precision",
+        "reference": "0.35904942482458135",
+        "observed": "0.3590494248245812",
+        "absolute_difference": 1.6653345369377348e-16
+      }
+    ],
+    "report_difference": "Solo evaluation_script_sha256 per terminatori CRLF rispetto a LF; contenuto del sorgente coincidente.",
+    "guideline_evaluation_command_completed": true,
+    "training_updates": 0
+  },
+  "notebook": {
+    "status": "PASSED",
+    "executed_code_cells": 6,
+    "images": 100,
+    "comparisons": 500,
+    "identical_probability_maps": 500,
+    "identical_png_masks": 500,
+    "persistent_files_verified": 1652,
+    "session": "outputs/verifica-guida-daniel-20261219/persistenza/lokrum-replay-20261219T163646Z-bb2f0165",
+    "notebook": "outputs/verifica-guida-daniel-20261219/notebook-eseguito.ipynb",
+    "device": "cpu",
+    "real_colab_execution": false,
+    "optimizer_updates": 0
+  },
+  "inference_versions": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "4.13.0.92"
+  },
+  "persistent_archive_sha256": "5cb10c233aaeea6523cd372ca79c6642315783dde984bed87eb901d375d6107c",
+  "real_colab_execution": false,
+  "google_drive_mounted": false,
+  "joint_demo_performed": false,
+  "teacher_account_access_checked": false,
+  "new_training": false,
+  "training_budget_used": 5,
+  "training_budget_limit": 6,
+  "frozen_choices_changed": false,
+  "procedure": "Comandi della guida eseguiti nella copia esportata; notebook avviato con WORKSPACE e radice persistente locali attraverso le variabili supportate, senza modificare le celle.",
+  "local_evidence_sha256": {
+    "outputs/verifica-guida-daniel-20261219/provenienza.json": "70a4b89308a8a4bb1abd2365f81cacfd6ba8716629d35dde91a5be96a2dd91d5",
+    "outputs/verifica-guida-daniel-20261219/metriche-verifica.json": "6bebb47ef1fd492de87f74f3cf5e5e41bf3bf6a1ac8394f5e6082386a1b1ac0d",
+    "outputs/verifica-guida-daniel-20261219/notebook-verifica.json": "1c932cfefc55494f9439ad03b46836c90d6d5a0a289033b9e6447c215550ad9d",
+    "outputs/verifica-guida-daniel-20261219/materiali-verifica.json": "4d53fe9a8055bf52ebae1c5cde26be0f77605b8ed4c9487774dc67e58aaca065",
+    "outputs/verifica-guida-daniel-20261219/notebook-eseguito.ipynb": "8612e7a8e2b3c629ed89e9bde16987697c38e946a21d98a2f3485795a7502d12"
+  }
+}

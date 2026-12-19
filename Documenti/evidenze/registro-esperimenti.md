@@ -1611,3 +1611,30 @@ Gli asset dei target sono ora presenti anche nella copia di Daniel e in Git.
 Le precedenti note di assenza sono superate. Rimangono la demo effettiva
 con entrambi e la verifica congiunta finale. Nessun nuovo training o
 inferenza, budget sempre 5/6.
+
+## Collaudo della guida in parole semplici — Daniel, 19 dicembre 2026
+
+Letta integralmente la guida del commit `6f34cde`. Esportati in una copia
+isolata 353 file tracciati, inclusi sorgenti e soli pacchetti necessari.
+Ricomposti avvio e predizioni dalle parti Git e verificati 1.042 file
+della consegna delle predizioni e 605 file del pacchetto di valutazione.
+
+Creato da zero un ambiente dati Python 3.13.14 con NumPy 2.5.4, Pillow
+13.0.0 e pycocotools 2.0.11, senza PyTorch. Import e `pip check` superati;
+il comando di ricalcolo della guida riproduce i risultati dei 100 Lokrum,
+con i soli scarti AP e il metadato dei terminatori già documentati.
+PDF, note, galleria e figura si aprono dalla copia isolata.
+
+Eseguite tutte le sei celle del notebook in un kernel Jupyter locale nuovo,
+usando l'ambiente CPU del progetto e il solo pacchetto di avvio condiviso:
+500 NPY e 500 PNG identici, 1.652 file persistenti verificati. Il notebook
+eseguito è in `outputs/verifica-guida-daniel-20261219/notebook-eseguito.ipynb`.
+Nessun nuovo accesso Colab o montaggio Drive in questo collaudo.
+
+Aggiunto alla guida il percorso del notebook già eseguito nella copia di
+Daniel. Spuntato soltanto il controllo tecnico dei materiali apribili;
+demo con entrambi e accesso dell'account del docente restano aperti.
+[Feedback pronto per Emilio](daniel/feedback-guida-parole-semplici.md) ·
+[Rapporto del collaudo](daniel/verifica-guida-parole-semplici.json).
+Riproduzione della stessa campagna, nessuna nuova selezione o modifica dei
+pesi e zero aggiornamenti. Budget di addestramento invariato 5/6.
