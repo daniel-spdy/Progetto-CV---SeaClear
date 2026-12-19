@@ -6,6 +6,8 @@ Abbiamo preso foto del fondale e chiesto a un programma di **colorare i punti in
 
 **Se devi presentarlo tra poco**, apri la [relazione finale](output/pdf/seaclear-relazione.pdf) a pagina 3, la [galleria degli errori](Documenti/evidenze/emilio/giorno-12-lokrum/galleria.jpg) e il [notebook già eseguito nella copia di Emilio](outputs/giorno-14-emilio-notebook/notebook-eseguito.ipynb). Poi vai alla sezione [Come fare la demo davanti al prof](#come-fare-la-demo-davanti-al-prof). Il terzo file è locale. Più sotto trovi come ricrearlo dopo un `git pull`.
 
+**Se vuoi capire il lavoro con calma**, parti da [come abbiamo preparato le foto](#dai-contorni-delle-foto-ai-file-per-il-programma), poi leggi [come abbiamo fatto imparare la rete](#come-abbiamo-fatto-imparare-la-rete) e [come leggere una riga della galleria](#tre-righe-della-galleria-da-saper-spiegare).
+
 ## Che cosa fa il programma
 
 1. Gli diamo una foto subacquea. Nella foto ci possono essere rifiuti, animali e parti del robot che l'ha scattata.
@@ -47,9 +49,63 @@ In breve, **Emilio** ha curato foto, contorni, voto finale e spiegazione degli e
 | 12 | Ha calcolato i risultati di Lokrum per metodo, telecamera e dimensione. Ha controllato l'incertezza e selezionato sei esempi per la galleria. | Ha controllato i file prodotti e misurato quanto impiegano A, B e C sulla CPU. |
 | 13 | Ha spiegato gli errori su pesci, robot e piccoli rifiuti e i limiti delle annotazioni. | Ha spiegato l'effetto della correzione, i tempi, la media C e l'incertezza. Abbiamo concordato che cosa si poteva concludere. |
 | 14 | Ha integrato dati, risultati ed errori nella bozza. Ha usato il notebook di Daniel in un ambiente nuovo e rifatto i conti dalle nuove predizioni. | Ha scritto metodo ed esperimenti, rifatto i conti di Slano di Emilio e verificato pesi, salvataggi e bozza. Entrambi abbiamo approvato la bozza e la lista dei controlli. |
-| 15 | Ha chiuso la relazione di sei pagine, le figure e le note impaginate. Ha preparato le risposte da dare al prof e verificato i suoi tempi con una lettura sintetica. | Ha chiuso notebook, indice e nota individuale e preparato la scaletta comune. La prova della demo con entrambi e l'ultimo controllo della consegna sono ancora da fare. |
+| 15 | Ha chiuso la relazione di sei pagine, le figure e le note impaginate. Ha preparato le risposte da dare al prof e verificato i suoi tempi con una lettura sintetica. Ha condiviso lo ZIP originale con le maschere di Lokrum. | Ha chiuso notebook, indice e nota individuale e preparato la scaletta comune. Ha verificato i PDF e rifatto il voto di Lokrum nella sua copia a partire dallo ZIP ricevuto. |
 
 [Piano dei 15 giorni con le prove](Documenti/piano-operativo.md) · [Registro degli esperimenti](Documenti/evidenze/registro-esperimenti.md).
+
+## Dai contorni delle foto ai file per il programma
+
+### Il primo controllo era una prova piccola
+
+Nella proposta al professore avevamo indicato la domanda, il voto principale, i dati e il confronto da fare. Per il controllo del giorno 2 serviva far vedere **una foto con l'annotazione e la prima risposta del modello**. Emilio ha preparato 12 immagini di Bistrina per la prova di addestramento e 8 di Slano per la verifica. Daniel ha fatto sei aggiornamenti dei pesi su CPU. La prova su GPU Colab ha misurato una parte del lavoro, con zero aggiornamenti dei pesi.
+
+Sulle otto foto, alla soglia 0,50, le prime maschere erano vuote e la IoU era **zero**. I punteggi stavano tutti un po' sotto 0,50. Questo ci ha permesso di verificare che la catena funzionasse per intero. I file si aprivano, le maschere erano allineate, il programma salvava un risultato ed Emilio riusciva a rifare i conti. Era il collaudo di un giro molto breve, con cui potevamo già vedere un errore vero. [Pannello del Giorno 2](Documenti/evidenze/emilio/giorno-02-pannello-checkpoint.jpg) · [Come è andata la prova](Documenti/evidenze/emilio/giorno-02-chiusura.md).
+
+### Come abbiamo fatto le maschere giuste
+
+Il dataset SeaClear di partenza conta **8.610 immagini e 40 categorie**. Abbiamo usato il campione indicato per il percorso CPU della P12. Il file delle annotazioni, chiamato **COCO**, dice a quale foto appartiene ciascun contorno e che cosa racchiude. Emilio ha controllato la tabella delle classi e le ha riunite in **29 categorie di rifiuto, 7 di organismi e 4 di robot**. Il modello deve poi dare una risposta a due classi per pixel. Le tre famiglie di annotazioni ci servono anche a capire *quale* negativo ha confuso con un rifiuto.
+
+Pensa a cinque fogli trasparenti appoggiati sulla stessa foto. Nei file `target`, `valid`, `bio`, `robot` e `conflict`, ogni punto vale **0** oppure **1**.
+
+| Foglio | Che cosa vuol dire il punto segnato |
+| --- | --- |
+| `target` | Il contorno di riferimento indica rifiuto. Più contorni di rifiuto sulla stessa foto confluiscono nella stessa maschera. |
+| `valid` | Il punto può entrare nei calcoli. La risposta di riferimento è abbastanza chiara. |
+| `bio` | Qui c'è un organismo annotato. Se il programma lo chiama rifiuto su un punto valido, contiamo un falso allarme su `bio`. |
+| `robot` | Qui c'è una parte del robot annotata. Usiamo lo stesso controllo per i falsi allarmi su `robot`. |
+| `conflict` | Lo stesso punto cade sia in un contorno di rifiuto sia in un contorno di organismo o robot. La maschera `valid` lo tiene fuori dal calcolo. |
+
+Emilio ha prodotto **1.250 file** di maschera per le 250 foto di sviluppo e **500** per le 100 di Lokrum. Ha sovrapposto i contorni alle foto e controllato a vista **40 esempi di sviluppo**, metà dal pilota e metà nuovi. Ha anche controllato se, tra i 350 file, uno stesso scatto o uno scatto quasi uguale fosse finito in due gruppi diversi. I controlli automatici non hanno confermato copie simili tra gruppi. Le foto di una stessa zona possono comunque assomigliarsi, perciò abbiamo separato i **posti interi**. [I cinque tipi di file e le prove](Documenti/evidenze/emilio/giorno-04-sviluppo-e-consegna.md) · [Registro dei 40 esempi](Documenti/evidenze/emilio/giorno-04-registro-overlay.csv).
+
+### Perché una foto può essere piccola per la rete e grande nella galleria
+
+Per risparmiare lavoro alla CPU si rimpicciolisce la foto mantenendo la sua forma. Per esempio, da **1.920 × 1.080** si arriva a **256 × 144**. Si aggiungono dei bordi fino ad avere un quadrato **256 × 256**, della misura che usa la rete. Quei bordi sono chiamati *padding*. Foto e maschere si spostano e si rimpiccioliscono insieme, così un contorno resta sullo stesso oggetto. Quando la rete risponde, togliamo i bordi, riportiamo i punteggi alla dimensione originale e **solo allora** applichiamo la soglia per fare la maschera. Questo ci permette di confrontare risposta e contorno negli stessi punti della foto grande. [Preparazione dei dati e del modello](Documenti/evidenze/daniel/giorno-14-metodo-ed-esperimenti.md).
+
+## Come abbiamo fatto imparare la rete
+
+### Il confronto giusto tra A e B
+
+Daniel ha usato una rete piccola, una **U-Net con MobileNetV3-Small**. La prima parte aveva già imparato a riconoscere schemi, come bordi e forme, su un'altra raccolta di immagini. L'abbiamo tenuta ferma. Abbiamo fatto imparare la parte finale che disegna la maschera dei rifiuti. Per capire quanto stesse sbagliando durante l'addestramento, abbiamo usato un conto chiamato **Cross-Entropy + Dice**. Una parte controlla la risposta puntino per puntino e l'altra quanto si sovrappongono le due zone.
+
+- **A** usa direttamente la foto. Per **B** si sistemano prima i colori con il **White Balance**, che bilancia i canali rosso, verde e blu, e poi con **CLAHE**, che aumenta il contrasto tra chiaro e scuro in piccole zone. Il contorno giusto resta nello stesso posto.
+- **A e B partono dallo stesso salvataggio iniziale**. Usano le stesse foto di Bistrina, le stesse maschere, due immagini alla volta e lo stesso tempo di apprendimento stabilito in numero di aggiornamenti. Ciascuna versione completa **20 giri da 100 aggiornamenti, quindi 2.000 aggiornamenti**. Questo rende il confronto tra le due ricette più equo.
+- **C usa una rete sola.** Nei suoi 2.000 aggiornamenti alterna foto originali e foto corrette, 1.000 per tipo. Quando guarda una foto nuova, la fa passare due volte nella stessa rete. Se per un punto la vista originale dà 0,80 e quella corretta dà 0,40, il punteggio medio è 0,60. Si fa la media dei **punteggi**, poi si decide quali punti colorare.
+
+Per il conto delle corse abbiamo considerato **due piloti reali, A, B e C**. Le verifiche con immagini finte e le prove che ricaricano il modello già salvato servono a controllare il programma. [Configurazione e conteggio delle corse](Documenti/evidenze/daniel/giorno-14-metodo-ed-esperimenti.md) · [Ricetta dei colori](configs/enhancement_wb_clahe.json).
+
+### Come abbiamo scelto il salvataggio e il numero che colora il puntino
+
+Alla fine di ogni giro Daniel salvava i pesi, così poteva riprendere da un giro già finito se il lavoro si interrompeva. Su **Slano** abbiamo confrontato i salvataggi con una soglia di prova comune, 0,50. Una volta scelto il salvataggio, abbiamo provato diverse soglie su Slano e tenuto quella con il voto migliore secondo la regola fissata. Per C abbiamo scelto il salvataggio guardando il risultato della media. Le tre uscite di C usano quel salvataggio comune e ognuna ha la sua soglia.
+
+| Uscita | Giro da cui arrivano i pesi | Soglia usata poi a Lokrum |
+| --- | ---: | ---: |
+| A RAW | 6 | 0,45 |
+| B Enhanced | 1 | 0,45 |
+| C RAW | 7 | 0,50 |
+| C Enhanced | 7 | 0,30 |
+| C media | 7 | 0,45 |
+
+Se il prof chiede perché B usa il **giro 1**, rispondi che B ha completato **tutti e 20 i giri**. Il giro 1 è il salvataggio che rendeva meglio a Slano. Prima di aprire Lokrum abbiamo scritto e bloccato pesi, soglie, impostazioni e regole del voto nel **protocollo congelato**. Da quel momento abbiamo usato Lokrum per misurare e spiegare i risultati. [Configurazione finale](configs/final_protocol.json) · [Prova su Slano prima di aprire il test](Documenti/evidenze/emilio/giorno-11-slano-e-apertura-lokrum.md).
 
 ## Che cosa chiede il prof e che cosa mostrargli
 
@@ -89,6 +145,45 @@ Gli altri numeri del confronto principale sono **Dice 73,28% per A e 73,58% per 
 - **Il contesto conta.** Su Slano A e B stanno intorno al 94% di IoU, ma lì quasi tutti i pixel valutabili erano rifiuti e mancavano pixel validi del robot. Su Lokrum abbiamo valutato il **3,01% dei pixel originali**, quelli con annotazioni utilizzabili. Tutto il robot annotato e valido proviene da una sola telecamera. Nei frame con soli rifiuti piccoli, A e B trovano molti punti corretti, ma i falsi allarmi portano la IoU a circa il **26,1%**. Il test copre un posto solo.
 
 [Risultati completi](Documenti/evidenze/emilio/giorno-12-risultati-lokrum.md) · [Errori e limiti](Documenti/evidenze/emilio/giorno-13-errori-e-limiti.md) · [Grafico dell'incertezza](Documenti/figure/lokrum-rischio-copertura.png).
+
+### Da dove esce il 58,20% di B
+
+Sulle 100 immagini di Lokrum abbiamo contato **6.237.332 punti validi**. Di questi, **3.630.238** sono rifiuti, **95.202** organismi e **2.511.892** parti del robot. Se coloriamo tutto questo insieme come rifiuto, coloriamo bene tutti i 3.630.238 rifiuti. Coloriamo anche **2.607.094 punti di troppo**, cioè organismi e robot. Il conto diventa `3.630.238 ÷ (3.630.238 + 2.607.094)`, cioè **58,20%**. Ecco perché abbiamo messo la riga **tutto-rifiuto** sotto i modelli. Ci fa vedere quanto si può prendere semplicemente colorando tutti i punti validi. [Conteggi di partenza](Documenti/evidenze/emilio/giorno-12-lokrum/globali.csv).
+
+### Tre righe della galleria da saper spiegare
+
+Ogni riga comincia con la foto. La seconda colonna fa vedere i contorni usati per dare il voto. Le tre colonne successive mostrano le risposte di A, B e C media. Guarda **la stessa zona lungo tutta la riga** per capire che cosa cambia.
+
+| Immagine | Che cosa indicare con il mouse | Che cosa dire |
+| --- | --- | --- |
+| `seaclear_04682` | Il contenitore e i puntini azzurri di A. | «Qui B recupera i 2.806 punti che A aveva perso. In questa foto i punti validi sono tutti rifiuto. È una prova di quanto rifiuto trova, mentre la capacità di evitare i falsi allarmi si vede negli altri esempi.» |
+| `seaclear_03560` | I pesci verdi nella colonna del riferimento e rosa nelle risposte. | «Questi sono 48.022 punti di pesce chiamati rifiuto da A, B e C media. Un errore che vediamo nella figura e che ritroviamo nei conti.» |
+| `seaclear_03321` | Il cavo e la gamba del robot, prima come negativi e poi in rosa. | «B chiama rifiuto tutti i 118.366 punti validi di robot di questa foto. Questo è uno dei problemi più importanti per la traccia.» |
+
+[Galleria a grandezza piena](Documenti/evidenze/emilio/giorno-12-lokrum/galleria.jpg) · [Conti separati per foto](Documenti/evidenze/emilio/giorno-12-lokrum/per-immagine.csv).
+
+### Che cosa abbiamo scoperto guardando telecamere, dimensioni e tempi
+
+- **Telecamere.** Nelle 57 foto Bluerobotics ci sono tutti i punti di robot valutati e la IoU di A è circa **32,1%**. Nelle 36 foto SIP-E323CV i punti validi sono tutti rifiuti e A arriva quasi al **100%**. Questi due voti riguardano foto e annotazioni diverse. Per dire quale telecamera aiuti davvero servirebbe confrontare scene simili, con gli stessi tipi di oggetti segnati.
+- **Dimensioni.** «Piccolo» vuol dire che il contorno occupa poca parte della foto. Abbiamo deciso come separare piccolo, medio e grande usando solo Bistrina. A Lokrum ci sono **220 rifiuti piccoli annotati**. Nei **68 fotogrammi che hanno rifiuti solo della fascia piccola**, A e B colorano buona parte del rifiuto giusto, ma colorano anche moltissimi altri punti. Ecco come possono avere un richiamo alto e una IoU bassa nello stesso confronto. La grandezza in foto dipende anche da quanto l'oggetto è lontano dalla telecamera.
+- **Tempi.** Sulla CPU della prova ufficiale, per 100 foto, A ha impiegato circa **12 secondi**, B circa **37** e C circa **49**. Questi tempi comprendono lettura, preparazione delle immagini, calcolo e salvataggio dei risultati. C guarda ogni immagine due volte. Il vantaggio numerico di B ha quindi anche un costo di tempo sulla macchina usata.
+
+[Risultati per telecamera e dimensione](Documenti/evidenze/emilio/giorno-13-errori-e-limiti.md) · [Misure dei tempi](Documenti/evidenze/daniel/giorno-12-lokrum-integrita-e-tempi.json).
+
+### L'incertezza, con un esempio pratico
+
+Immagina che il programma possa dire «questo puntino è difficile, mettiamolo da parte». Abbiamo misurato i punti difficili in tre modi. Un punteggio vicino a 0,50 è indice di indecisione (**entropia**). Due punteggi molto diversi tra le due viste di C sono indice di **disaccordo**. Il terzo metodo fa la media di questi due segnali. Il confronto con punti messi da parte a caso serve a vedere se il segnale aiuta davvero a scegliere dove guardare.
+
+Su Slano abbiamo scelto i tagli per trattenere circa **80 punti validi su 100**. A Lokrum abbiamo riusato quei tagli. Con il disaccordo, per esempio, sono rimasti circa **78 punti validi su 100**, e quasi **50 su 100 dei punti rimasti erano sbagliati**. Usando tutti i punti validi, gli errori erano circa **43 su 100**. In pratica due viste possono essere d'accordo e chiamare entrambe rifiuto lo stesso pesce. Il disaccordo basso, da solo, ci dice che le risposte si somigliano. [Risultati dell'incertezza](Documenti/evidenze/emilio/giorno-12-lokrum/q3-sintesi.csv).
+
+## Come abbiamo controllato che un altro computer potesse rifarlo
+
+- **Abbiamo separato foto e risposte giuste.** Daniel poteva produrre le maschere del modello con i soli RGB. Emilio aveva il pacchetto con i contorni di riferimento e calcolava i voti a parte. Così il programma non vede la soluzione mentre sta rispondendo.
+- **Emilio ha ripetuto il notebook dal pacchetto che userebbe il prof.** È partito in un ambiente Jupyter nuovo su CPU e ha ottenuto **500 file di punteggi e 500 maschere uguali** a quelli ufficiali. È riuscito a recuperare gli ingressi salvati e rifare tabelle e galleria da quelle nuove predizioni.
+- **Daniel ha controllato il passaggio inverso.** Dopo aver ricevuto da Git lo ZIP originale dei riferimenti, ha verificato che contenesse i **605 file attesi dalla ricevuta** e ha rifatto il voto completo di Lokrum nella sua copia. Tabelle principali, curve e galleria coincidono. In tre valori del riepilogo di incertezza cambiano solo le ultimissime cifre decimali. Nel rapporto cambia l'impronta del file di codice per il modo in cui Windows salva la fine delle righe, e il contenuto coincide se si usa lo stesso formato di fine riga. Sono differenze registrate, con conteggi e soglie uguali.
+- **Il lavoro per la consegna è stato rivisto da entrambi.** Abbiamo approvato la bozza e la lista dei controlli. Emilio ha impaginato la relazione e le due note, e Daniel ha riaperto i PDF e verificato le sei pagine e la pagina delle note. La lettura sintetica ha controllato i tempi della parte di Emilio. Restano la prova effettiva davanti allo stesso schermo con entrambi e l'ultimo controllo della consegna.
+
+[Prova di Emilio](Documenti/evidenze/emilio/giorno-14-prova-notebook.md) · [Ricezione e ricalcolo di Daniel](Documenti/evidenze/daniel/giorno-15-ricezione-valutazione.md) · [Revisione dei PDF](Documenti/evidenze/daniel/giorno-15-revisione-emilio.md).
 
 ## Come fare la demo davanti al prof
 
@@ -140,7 +235,13 @@ Per la presentazione basta mostrare uno di questi risultati già fatti. Per la r
 
 Le operazioni sono due. Il notebook vede le **foto** e produce le **risposte**. Il programma `evaluate_final_campaign.py` prende **risposte e contorni di riferimento** e rifà le tabelle. Può usare le predizioni ufficiali che abbiamo già salvato.
 
-Per dare al professore tutti gli ingressi, includi il repository o lo ZIP con il codice e i PDF e rendi disponibili, dalla cartella locale `outputs/p12-cpu-v1-final-v1-lokrum/`, anche **`pacchetto-lokrum-valutazione.zip`** e **`pacchetto-lokrum-valutazione.zip.sha256`**. Questi due file contengono il riferimento del voto e la sua impronta. Vanno condivisi a parte oppure inclusi nello ZIP di consegna. Un clone Git, da solo, non contiene quel pacchetto locale.
+Il **pacchetto di valutazione e il suo SHA sono già su Git** in `outputs/p12-cpu-v1-final-v1-lokrum/`. Se il professore può accedere al repository, li riceve col resto dei file. Se consegnate uno ZIP a parte, includete anche questi due file. [Pacchetto con le maschere di riferimento](outputs/p12-cpu-v1-final-v1-lokrum/pacchetto-lokrum-valutazione.zip) · [Impronta SHA](outputs/p12-cpu-v1-final-v1-lokrum/pacchetto-lokrum-valutazione.zip.sha256).
+
+| File da riconoscere | A cosa serve |
+| --- | --- |
+| `avvio-lokrum-ABC.zip` | A **far partire il notebook**. Contiene foto, codice, pesi e risposte salvate per verificare la riproduzione. |
+| `consegna-emilio-lokrum.zip` | A **prendere le risposte ufficiali** che Daniel ha già calcolato. Si ricompone dai pezzi presenti in Git. |
+| `pacchetto-lokrum-valutazione.zip` | A **prendere le maschere giuste** con cui giudicare le risposte. È già intero in Git. |
 
 Per il ricalcolo su Windows, crea o usa l'ambiente dati e ricomponi lo ZIP delle predizioni ufficiali. Dalla radice del progetto:
 
@@ -174,6 +275,7 @@ Se le cartelle estratte esistono già nella tua copia, puoi riusarle. L'ultima c
 | --- | --- |
 | **Dataset, frame, RGB** | Raccolta di foto e contorni. Un frame è una singola immagine. RGB indica i tre colori con cui è salvata la foto, rosso, verde e blu. |
 | **Split e manifest** | Lo split è come dividiamo le foto tra imparare, scegliere e dare il voto finale. Il manifest è l'elenco dei file che dice dove va ciascuna foto. |
+| **COCO, padding e protocollo congelato** | COCO è il formato della lista dei contorni. Il padding è il bordo che aggiungiamo per dare alla foto una misura fissa. Il protocollo congelato è il file dove abbiamo scritto e bloccato le decisioni prima del test. |
 | **Annotazione o ground truth** | Il contorno di riferimento fatto dagli annotatori. È la risposta che usiamo per dare il voto, con i limiti delle zone segnate. |
 | **Segmentazione e maschera** | La segmentazione decide la classe puntino per puntino. La maschera è la figura che mostra il risultato. |
 | **Overlay** | Una maschera disegnata sopra la foto, così vediamo se è nel posto giusto. |
