@@ -1,5 +1,7 @@
 # SeaClear in parole semplici
 
+Per provare personalmente il progetto, segui la [guida ai test da VS Code a Colab](GUIDA-TEST-SEACLEAR.md). Ti dice quale file aprire, cosa premere in ogni cella e come rifare il voto di Lokrum.
+
 ## Il progetto in quattro frasi
 
 Abbiamo preso foto del fondale e chiesto a un programma di **colorare i punti in cui vede un rifiuto**. Volevamo capire se sistemare i colori delle foto aiutasse il programma a distinguere meglio i rifiuti dai pesci e dalle parti del robot. Abbiamo fatto la prova finale a **Lokrum**, un posto che avevamo tenuto da parte mentre sceglievamo come far funzionare il programma. La versione con i colori corretti ha preso un punteggio leggermente più alto, perché sui punti valutati ha chiamato **tutto** rifiuto, compresi pesci e parti del robot.
