@@ -7,7 +7,7 @@ voce corrispondente nel piano operativo.
 
 ## Preparazione prima di avviare il cronometro
 
-Aprire la [relazione finale](../output/pdf/seaclear-relazione.pdf), la
+Aprire la [relazione finale](../output/pdf/relazione-seaclear.pdf) alla sezione «Valutazione e risultati», la
 [galleria](evidenze/emilio/giorno-12-lokrum/galleria.jpg), il
 [notebook finale](../notebooks/seaclear_lokrum.ipynb) e i
 [risultati globali](evidenze/emilio/giorno-12-lokrum/globali.csv).

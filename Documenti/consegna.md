@@ -9,7 +9,7 @@ e il controllo finale della consegna devono ancora essere registrati.
 
 | Materiale | Percorso |
 | --- | --- |
-| Relazione finale | [PDF di sei pagine](../output/pdf/seaclear-relazione.pdf) · [sorgente Markdown approvato](relazione-bozza.md) |
+| Relazione finale | [PDF impaginato in LaTeX](../output/pdf/relazione-seaclear.pdf) · [sorgente LaTeX](relazione-seaclear.tex) |
 | Protocollo effettivo | [Configurazione congelata](../configs/final_protocol.json) |
 | Avvio e riproduzione completi | [Guida comune](evidenze/guida-avvio.md) |
 | Notebook della campagna finale | [seaclear_lokrum.ipynb](../notebooks/seaclear_lokrum.ipynb) |
@@ -19,6 +19,19 @@ e il controllo finale della consegna devono ancora essere registrati.
 | Presentazione | [Scaletta della demo](demo.md) · [Traccia orale di Emilio](evidenze/emilio/giorno-15-prova-orale.md) |
 | Verifiche e rigenerazione dei PDF | [Verifica congiunta del Giorno 14](evidenze/emilio/giorno-14-verifica-congiunta.md) · [Impaginazione e figure](evidenze/emilio/giorno-15-chiusura.md) |
 | Stato e responsabilità | [Piano operativo](piano-operativo.md) |
+
+## Compilazione della relazione
+
+Dalla radice del repository, con Tectonic installato, eseguire il comando
+seguente per aggiornare il PDF LaTeX. La galleria e il grafico sono già
+presenti nelle rispettive cartelle del progetto.
+
+```powershell
+tectonic --outdir output/pdf Documenti/relazione-seaclear.tex
+```
+
+La [bozza Markdown approvata](relazione-bozza.md) resta disponibile per
+ricostruire il percorso di revisione.
 
 ## Riproduzione dell'inferenza in Colab
 

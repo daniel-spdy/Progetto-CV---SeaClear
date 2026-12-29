@@ -173,6 +173,6 @@ Su questo computer hai già l'ambiente `.venv` con il modello e Jupyter. Il coma
 - [ ] Il **tuo notebook Colab** ha completato tutte le celle. Hai annotato il `run_id` e trovi ZIP e SHA sul tuo Drive.
 - [ ] Hai ottenuto le tabelle da VS Code. Sai aprire `globali.csv` e spiegare la riga tutto-rifiuto.
 - [ ] Sai trovare nella galleria i pesci e le parti del robot chiamati rifiuto.
-- [ ] Per la demo, hai già aperto la prova eseguita, la relazione a pagina 3 e la galleria. La presentazione richiede circa tre minuti. Upload e calcolo si possono fare prima.
+- [ ] Per la demo, hai già aperto la prova eseguita, la sezione «Valutazione e risultati» della relazione e la galleria. La presentazione richiede circa tre minuti. Upload e calcolo si possono fare prima.
 
-[Scaletta della demo](Documenti/demo.md) · [Relazione finale](output/pdf/seaclear-relazione.pdf).
+[Scaletta della demo](Documenti/demo.md) · [Relazione finale](output/pdf/relazione-seaclear.pdf).

@@ -6,7 +6,7 @@ Per provare personalmente il progetto, segui la [guida ai test da VS Code a Cola
 
 Abbiamo preso foto del fondale e chiesto a un programma di **colorare i punti in cui vede un rifiuto**. Volevamo capire se sistemare i colori delle foto aiutasse il programma a distinguere meglio i rifiuti dai pesci e dalle parti del robot. Abbiamo fatto la prova finale a **Lokrum**, un posto che avevamo tenuto da parte mentre sceglievamo come far funzionare il programma. La versione con i colori corretti ha preso un punteggio leggermente più alto, perché sui punti valutati ha chiamato **tutto** rifiuto, compresi pesci e parti del robot.
 
-**Se devi presentarlo tra poco**, apri la [relazione finale](output/pdf/seaclear-relazione.pdf) a pagina 3, la [galleria degli errori](Documenti/evidenze/emilio/giorno-12-lokrum/galleria.jpg) e il [notebook già eseguito nella copia di Emilio](outputs/giorno-14-emilio-notebook/notebook-eseguito.ipynb). Poi vai alla sezione [Come fare la demo davanti al prof](#come-fare-la-demo-davanti-al-prof). Il terzo file è locale. Più sotto trovi come ricrearlo dopo un `git pull`.
+**Se devi presentarlo tra poco**, apri «Valutazione e risultati» nella [relazione finale](output/pdf/relazione-seaclear.pdf), la [galleria degli errori](Documenti/evidenze/emilio/giorno-12-lokrum/galleria.jpg) e il [notebook già eseguito nella copia di Emilio](outputs/giorno-14-emilio-notebook/notebook-eseguito.ipynb). Poi vai alla sezione [Come fare la demo davanti al prof](#come-fare-la-demo-davanti-al-prof). Il terzo file è locale. Più sotto trovi come ricrearlo dopo un `git pull`.
 
 **Se vuoi capire il lavoro con calma**, parti da [come abbiamo preparato le foto](#dai-contorni-delle-foto-ai-file-per-il-programma), poi leggi [come abbiamo fatto imparare la rete](#come-abbiamo-fatto-imparare-la-rete) e [come leggere una riga della galleria](#tre-righe-della-galleria-da-saper-spiegare).
 
@@ -22,7 +22,7 @@ sorgente condiviso è sempre `notebooks/seaclear_lokrum.ipynb`.
 3. Applichiamo una **soglia**, cioè un numero che decide da dove in poi il puntino viene chiamato rifiuto. Otteniamo una **maschera**, l'immagine che colora i punti che il programma ha scelto.
 4. Per dargli un voto usiamo le **annotazioni**, cioè i contorni disegnati da chi ha preparato il dataset. Confrontiamo la risposta del programma con quei contorni. Contiamo solo i pixel con una classe utilizzabile. Lasciamo fuori il fondo privo di annotazione e le zone in cui i contorni di rifiuti e negativi si sovrappongono.
 
-Ci sono tre versioni del programma. **A RAW** lavora con le foto originali. **B Enhanced** lavora con le foto con i colori corretti. A e B usano lo stesso tipo di rete, lo stesso punto di partenza e lo stesso numero di aggiornamenti. **C** è un esperimento in più. Una sola rete impara con entrambi i tipi di foto e dà tre risposte sulla stessa immagine. Una dalla foto originale, una dalla foto corretta e una dalla media dei due punteggi. In tutto sono **cinque uscite** da confrontare. [Metodo nella relazione](output/pdf/seaclear-relazione.pdf).
+Ci sono tre versioni del programma. **A RAW** lavora con le foto originali. **B Enhanced** lavora con le foto con i colori corretti. A e B usano lo stesso tipo di rete, lo stesso punto di partenza e lo stesso numero di aggiornamenti. **C** è un esperimento in più. Una sola rete impara con entrambi i tipi di foto e dà tre risposte sulla stessa immagine. Una dalla foto originale, una dalla foto corretta e una dalla media dei due punteggi. In tutto sono **cinque uscite** da confrontare. [Metodo nella relazione](output/pdf/relazione-seaclear.pdf).
 
 ## Perché abbiamo usato tre posti
 
@@ -119,11 +119,11 @@ Se il prof chiede perché B usa il **giro 1**, rispondi che B ha completato **tu
 | Richiesta del prof | Dove si vede che l'abbiamo fatta |
 | --- | --- |
 | Segnare i pixel dei rifiuti e controllare che organismo e robot vengano trattati come negativi, con 40 immagini controllate a vista. | [Scheda dati](Documenti/scheda-dati.md), [controllo delle annotazioni](Documenti/evidenze/emilio/giorno-04-sviluppo-e-consegna.md) e [galleria di Lokrum](Documenti/evidenze/emilio/giorno-12-lokrum/galleria.jpg). |
-| Separare le foto per posto, lasciare il test per la fine e confrontare foto originali con una correzione classica a condizioni paragonabili. | Pagine 1–2 della [relazione](output/pdf/seaclear-relazione.pdf), [liste delle foto](manifests/) e [regole congelate](configs/final_protocol.json). |
-| Dare IoU, Dice, precisione, richiamo e falsi allarmi su organismi e robot. Far vedere come cambiano con telecamera e dimensione del rifiuto. | Pagina 3 della [relazione](output/pdf/seaclear-relazione.pdf), [tabella generale](Documenti/evidenze/emilio/giorno-12-lokrum/globali.csv), [telecamere](Documenti/evidenze/emilio/giorno-12-lokrum/domini.csv) e [dimensioni](Documenti/evidenze/emilio/giorno-12-lokrum/dimensioni.csv). |
-| Mostrare esempi concreti di errori. | Pagina 4 della [relazione](output/pdf/seaclear-relazione.pdf). Mostra soprattutto i pesci e il cavo del robot. |
+| Separare le foto per posto, lasciare il test per la fine e confrontare foto originali con una correzione classica a condizioni paragonabili. | Sezioni «Dati e annotazioni» e «Metodo e protocollo sperimentale» della [relazione](output/pdf/relazione-seaclear.pdf), [liste delle foto](manifests/) e [regole congelate](configs/final_protocol.json). |
+| Dare IoU, Dice, precisione, richiamo e falsi allarmi su organismi e robot. Far vedere come cambiano con telecamera e dimensione del rifiuto. | Sezione «Valutazione e risultati» della [relazione](output/pdf/relazione-seaclear.pdf), [tabella generale](Documenti/evidenze/emilio/giorno-12-lokrum/globali.csv), [telecamere](Documenti/evidenze/emilio/giorno-12-lokrum/domini.csv) e [dimensioni](Documenti/evidenze/emilio/giorno-12-lokrum/dimensioni.csv). |
+| Mostrare esempi concreti di errori. | Sezione «Analisi degli errori» della [relazione](output/pdf/relazione-seaclear.pdf). Mostra soprattutto i pesci e il cavo del robot. |
 | Dare codice, istruzioni, dati di riferimento, pesi e risultati che si possano ripetere senza rifare gli addestramenti. | [Guida di consegna](Documenti/consegna.md), [notebook di Lokrum](notebooks/seaclear_lokrum.ipynb), [prova di riproduzione](Documenti/evidenze/emilio/giorno-14-prova-notebook.md) e pacchetto di valutazione da rendere accessibile al prof insieme al suo SHA. |
-| Consegnare un repository o ZIP ordinato, una relazione di 6–8 pagine, una demo di circa tre minuti e una nota di mezza pagina a persona. | [PDF di sei pagine](output/pdf/seaclear-relazione.pdf), [due note impaginate](output/pdf/seaclear-note-individuali.pdf), [scaletta](Documenti/demo.md) e [guida ai file da consegnare](Documenti/consegna.md). |
+| Consegnare un repository o ZIP ordinato, una relazione di 6–8 pagine, una demo di circa tre minuti e una nota di mezza pagina a persona. | [PDF della relazione](output/pdf/relazione-seaclear.pdf), [due note impaginate](output/pdf/seaclear-note-individuali.pdf), [scaletta](Documenti/demo.md) e [guida ai file da consegnare](Documenti/consegna.md). |
 
 C e lo studio dell'incertezza sono approfondimenti. Il confronto che risponde alla domanda della traccia è **A contro B sul sito Lokrum**. Il prof scrive che un risultato negativo va bene se il confronto è corretto e si spiega dove il metodo sbaglia. [Traccia P12](Documenti/Progetti%20Computer%20Vision/Catalogo_progetti_Computer_Vision.md#p12-segmentare-rifiuti-marini-senza-confonderli-con-organismi-e-robot) · [Regole di consegna](Documenti/Progetti%20Computer%20Vision/Catalogo_progetti_Computer_Vision.md#cosa-consegnare).
 
@@ -144,7 +144,7 @@ La **IoU** misura quanto la zona che il programma ha colorato coincide con quell
 | C, media delle due viste | 57,07% | 87,40% | 99,56% |
 | Regola di controllo «tutto-rifiuto» | 58,20% | 100% | 100% |
 
-Gli altri numeri del confronto principale sono **Dice 73,28% per A e 73,58% per B**, **precisione 58,20% per entrambi** dopo l'arrotondamento, e **richiamo 98,91% per A e 100% per B**. La tabella completa è a pagina 3 della [relazione](output/pdf/seaclear-relazione.pdf).
+Gli altri numeri del confronto principale sono **Dice 73,28% per A e 73,58% per B**, **precisione 58,20% per entrambi** dopo l'arrotondamento, e **richiamo 98,91% per A e 100% per B**. La tabella completa è nella sezione «Valutazione e risultati» della [relazione](output/pdf/relazione-seaclear.pdf).
 
 - **B vince di poco nella IoU, di 0,37 punti percentuali.** Recupera i 39.464 pixel di rifiuto che A aveva perso e aggiunge 27.924 falsi allarmi. Sui pixel valutati la sua risposta coincide esattamente con dire «è tutto rifiuto». Quindi il punteggio più alto **non dimostra che la correzione separi meglio rifiuti, pesci e robot**.
 - **Come prova, il risultato è utile. Come strumento per il robot, è debole.** Abbiamo una risposta chiara alla domanda e sappiamo anche dove il programma sbaglia. Perfino A confonde quasi tutti i pixel validi del robot. Anche C RAW, la vista con meno falsi allarmi fra le cinque, ne fa ancora moltissimi.
@@ -196,7 +196,7 @@ Su Slano abbiamo scelto i tagli per trattenere circa **80 punti validi su 100**.
 
 ### Prima del colloquio, apri tre cose
 
-1. **[La relazione a pagina 3](output/pdf/seaclear-relazione.pdf).** È la tabella con A, B, C e «tutto-rifiuto». Pagina 1 per lo split, pagina 4 per gli errori e pagina 5 per l'incertezza.
+1. **[La relazione](output/pdf/relazione-seaclear.pdf).** Apri «Valutazione e risultati» per la tabella con A, B, C e «tutto-rifiuto». Usa l'indice per passare ai dati, agli errori o all'incertezza.
 2. **[La galleria](Documenti/evidenze/emilio/giorno-12-lokrum/galleria.jpg).** Aprila in un'altra scheda e ingrandisci le ultime due righe. Nella legenda, arancione è rifiuto, verde è negativo annotato, rosa è un falso allarme, azzurro è un rifiuto perso e grigio è una zona ignorata. In `seaclear_03560` indica i pesci in rosa. In `seaclear_03321` indica il cavo e la gamba del robot in rosa.
 3. **Il notebook già eseguito.** In VS Code usa **File → Apri file** e scegli `outputs/giorno-14-emilio-notebook/notebook-eseguito.ipynb`. È la copia di Emilio con le risposte già calcolate. Scorri fino a **Confronto con le predizioni consegnate** e cerca `PASSED`, `images: 100` e le cinque uscite. Puoi poi indicare l'ultima cella, che dice dove sono stati salvati i file. Il notebook ufficiale in `notebooks/` ha le celle da eseguire, mentre la copia in `outputs/` contiene anche il risultato della prova.
 
@@ -210,7 +210,7 @@ Spiega al prof che gli stai mostrando **una vera esecuzione fatta prima**. `PASS
 | 0:20–0:45 | Emilio | Mostra una riga della galleria. Indica foto, maschera di riferimento e risposta del programma. Spiega perché il grigio è fuori dal voto. |
 | 0:45–1:15 | Daniel | Mostra le celle con le impostazioni. «A guarda la foto originale. B guarda la stessa foto con i colori corretti. Le condizioni del confronto sono le stesse.» |
 | 1:15–1:45 | Daniel | Mostra `PASSED`, 100 foto, cinque uscite e salvataggio. «Questa è la prova dai pesi già salvati. Da una foto il programma produce la sua maschera.» |
-| 1:45–2:25 | Emilio | Torna alla tabella di pagina 3. Indica **57,83%**, **58,20%** e la riga **tutto-rifiuto**. Fai vedere i pesci e il cavo nella galleria. |
+| 1:45–2:25 | Emilio | Torna alla tabella di «Valutazione e risultati». Indica **57,83%**, **58,20%** e la riga **tutto-rifiuto**. Fai vedere i pesci e il cavo nella galleria. |
 | 2:25–2:50 | Daniel | «Abbiamo provato anche a fare la media delle due viste e a segnalare i punti incerti. Su questo test la media e i tre tagli d'incertezza non hanno dato il vantaggio sperato.» |
 | 2:50–3:00 | Entrambi | «Per capire se funziona dobbiamo guardare il voto e anche gli errori, sulle zone che possiamo davvero valutare.» |
 
