@@ -1,4 +1,5 @@
 % Compilare dalla radice con: tectonic --outdir output/pdf Documenti/relazione-seaclear.tex
+% Le figure sono incluse nel repository. Per rigenerarle si veda figure/genera_tavole.py.
 \documentclass[11pt,a4paper,twoside]{article}
 
 \usepackage{iftex}
@@ -16,10 +17,13 @@
 \usepackage{fancyhdr}
 \usepackage{xcolor}
 \usepackage[hidelinks,pdfpagelabels]{hyperref}
+\DeclareMathSizes{10.5}{10.95}{7}{5}
 
 \graphicspath{{Documenti/}{./}}
-\newcommand{\GalleryImage}{evidenze/emilio/giorno-12-lokrum/galleria.jpg}
-\newcommand{\RiskImage}{figure/lokrum-rischio-copertura.png}
+\newcommand{\grafico}[4]{%
+  \par\begingroup\centering
+  \includegraphics[width=#1\linewidth]{#2}%
+  \captionof{figure}{#3}\label{fig:#4}\par\endgroup}
 \newcommand{\IoU}{\operatorname{IoU}}
 \newcommand{\Dice}{\operatorname{Dice}}
 \newcommand{\FP}{\mathrm{FP}}
@@ -32,17 +36,6 @@
   pdfsubject={Computer Vision - Relazione di progetto}
 }
 
-\definecolor{osservazionefondo}{RGB}{239,247,244}
-\definecolor{osservazionebordo}{RGB}{81,125,110}
-\newcommand{\Osservazione}[1]{%
-  \par\smallskip\noindent
-  {\setlength{\fboxsep}{7pt}%
-   \fcolorbox{osservazionebordo}{osservazionefondo}{%
-     \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
-       \textbf{Osservazione.} #1}}}%
-  \par\smallskip
-}
-
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE,RO]{\small Università del Salento}
@@ -50,9 +43,13 @@
 \fancyfoot[LE,RO]{\thepage}
 \renewcommand{\headrulewidth}{0.5pt}
 \captionsetup{font=small,labelfont=bf,skip=4pt,hypcap=false}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.1ex plus -.2ex minus -.2ex}{.85ex plus .1ex}{\normalfont\large\bfseries}}
+\makeatother
 \setcounter{tocdepth}{1}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4pt}
 \setlength{\emergencystretch}{1.2em}
 \raggedbottom
 
@@ -81,8 +78,8 @@ in un nuovo sito di acquisizione\par}
 
 \vspace{14mm}
 {\setlength{\fboxsep}{0pt}\fbox{%
-  \includegraphics[trim=20bp 42bp 1276bp 1231bp,clip,width=.57\textwidth]{\GalleryImage}}}
-\par{\small Ritaglio del fotogramma \texttt{seaclear\_03321}, Lokrum. SeaClear, CC BY 4.0.\par}
+  \includegraphics[width=.73\textwidth]{figure/lokrum-03321.jpg}}}
+\par{\small Fotogramma \texttt{seaclear\_03321}, Lokrum. SeaClear, CC BY 4.0.\par}
 \vfill
 {\normalsize Relazione di progetto\par}
 \vspace{7mm}
@@ -90,21 +87,20 @@ in un nuovo sito di acquisizione\par}
 
 \pagenumbering{roman}
 \hypersetup{pageanchor=true}
-\tableofcontents
-\vspace{6mm}
+\begingroup\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\vspace{2mm}
 
 \section*{Sommario}
-Nelle riprese di un veicolo subacqueo comandato a distanza (ROV), il cavo
-del veicolo può avere la stessa forma di un rifiuto abbandonato. Il
-fotogramma in copertina mostra uno di questi casi. Se il sistema segnala
-come rifiuto l'intero cavo, produce un falso allarme proprio sull'attrezzatura
-usata per osservare il fondale.
+Il cavo chiaro in copertina potrebbe sembrare un oggetto abbandonato.
+Appartiene invece al veicolo subacqueo comandato a distanza (ROV).
+Segnalarlo come rifiuto significa confondere l'attrezzatura usata per
+la ripresa con un oggetto da raccogliere.
 
 \textbf{La traccia P12} chiede di localizzare i rifiuti senza confonderli
 con gli organismi e il robot, e di misurare come cambia il risultato in
 un sito mai visto. Abbiamo verificato se correggere il colore e il
-contrasto aiuti a fare questa distinzione. Confrontiamo due reti
-addestrate nelle stesse condizioni su 200 immagini di Bistrina. Usiamo
+contrasto aiuti a fare questa distinzione. Su 200 immagini di Bistrina
+addestriamo A con le foto originali e B con le foto corrette. Usiamo
 50 immagini di Slano per scegliere pesi e soglie, poi misuriamo la qualità
 delle maschere su 100 fotografie di Lokrum.
 
@@ -117,22 +113,23 @@ Per capire da dove venga il vantaggio abbiamo confrontato la rete con
 una regola che risponde sempre «rifiuto». Sulle zone valutabili di
 Lokrum le due risposte coincidono pixel per pixel.
 
-\begin{center}
-\includegraphics[trim=20bp 42bp 20bp 1231bp,clip,width=.98\linewidth]{\GalleryImage}
-\captionof{figure}{Il cavo del ROV a Lokrum, fotogramma \texttt{03321}.
-Da sinistra, originale, annotazione, A, B e C media. Il verde indica
-il robot, il rosa i falsi allarmi. La parte grigia è esclusa dalla
-valutazione. Immagine e maschere derivate da SeaClear, CC BY 4.0.}
-\end{center}
+\grafico{.89}{figure/lokrum-cavo.png}{Lokrum, cavo del ROV.
+Sotto ogni riquadro è ingrandita la zona delimitata in bianco. Nel punto
+cerchiato B assegna al rifiuto il punteggio 0,694, superiore alla soglia
+di 0,45. Il verde del robot diventa rosa, segno di un falso allarme.
+Il grigio è escluso dai conteggi. Foto e maschere derivate da
+SeaClear~\cite{seaclear}, CC BY 4.0.}{cavo}
 
-Abbiamo inoltre provato una rete che legge entrambe le versioni della
-foto e una regola per inviare a revisione i pixel più incerti. La media
-delle due risposte ottiene un'IoU inferiore a ciascuna vista singola.
-Sui pixel che il sistema decide di conservare, tutte e tre le regole
-di revisione scelte a Slano aumentano la quota di errori a Lokrum.
+Abbiamo anche mediato le risposte di una terza rete, C, che legge entrambe le
+versioni della foto. L'IoU resta inferiore a quella di ciascuna vista.
+Le tre regole scelte a Slano per escludere i pixel incerti aumentano
+la quota di errori sui pixel conservati a Lokrum.
 
 \clearpage
 \pagenumbering{arabic}
+\fontsize{10.5pt}{12.9pt}\selectfont
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
 
 \section{Dati e annotazioni}
 La segmentazione semantica assegna a ogni pixel una classe. Nel nostro
@@ -151,7 +148,7 @@ abbiamo selezionato 350 immagini secondo il profilo CPU previsto dalla P12.
 Abbiamo escluso i 20 esempi del pilota e assegnato a ciascuna telecamera
 una quota proporzionale alla disponibilità locale nel sito, con seed 42.
 
-\begin{center}
+\begingroup\centering
 \begin{tabularx}{\linewidth}{@{}l r X@{}}
 \toprule
 Sito & Foto & Uso nel protocollo \\
@@ -162,7 +159,7 @@ Lokrum & 100 & Test geografico dopo il congelamento delle scelte. \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Ripartizione per sito. L'originale e la copia corretta restano nello stesso insieme.}
-\end{center}
+\par\endgroup
 
 I manifest registrano per ogni foto identificativo, sito, telecamera e
 percorso. In assenza di un identificativo affidabile dell'immersione,
@@ -190,29 +187,33 @@ la parte dell'immagine sulla quale possiamo verificare una previsione.
 \subsection{Il controllo prima dell'addestramento completo}
 Abbiamo provato l'intera procedura su 12 foto di Bistrina e 8 di Slano.
 Dopo sei aggiornamenti nessun pixel delle otto foto raggiungeva la soglia
-di 0,50. La maschera prevista era quindi vuota. Il valutatore ha contato
-come persi tutti i 687.746 pixel di rifiuto annotati e ha restituito
-un'IoU pari a zero. Il caso ci ha permesso di verificare che una previsione
-vuota su immagini contenenti rifiuti fosse registrata come errore.
-Un denominatore nullo, invece, avrebbe lasciato la misura indefinita.
+di 0,50. Il valutatore ha contato come persi tutti i 687.746 pixel di
+rifiuto annotati e ha restituito un'IoU pari a zero. Abbiamo così
+verificato la gestione di una previsione vuota in presenza di rifiuti.
+
+\grafico{.86}{evidenze/emilio/giorno-02-pannello-checkpoint.jpg}{Prova
+pilota a Slano, fotogramma \texttt{00002}. Dal contorno sulla foto
+ricaviamo la zona di rifiuto in arancione. A destra la maschera nera
+mostra che il modello iniziale ha perso l'intera zona.}{pilota}
 
 \clearpage
 
 \section{Metodo e protocollo sperimentale}
 \subsection{Dalla fotografia alla maschera}
-Usiamo una U-Net \cite{unet} con encoder MobileNetV3-Small \cite{mobilenet}
-preaddestrato su ImageNet. L'encoder estrae caratteristiche a scale diverse.
-Il decoder combina le informazioni di contesto con i dettagli che riceve
-dalle connessioni dirette dell'encoder. Durante il training aggiorniamo
-il decoder e teniamo fissi pesi e statistiche BatchNorm dell'encoder.
+Usiamo una U-Net~\cite{unet} con encoder MobileNetV3-Small~\cite{mobilenet}
+preaddestrato su ImageNet. Ne fissiamo pesi e statistiche BatchNorm.
+Addestriamo il decoder a ricostruire i contorni usando le caratteristiche
+a scale diverse che riceve dalle connessioni dirette con l'encoder.
 
-Una fotografia di \(1920\times1080\) pixel diventa \(256\times144\).
-Aggiungiamo 56 righe sopra e sotto per ottenere un quadrato senza deformare
-gli oggetti. Usiamo l'interpolazione bilineare per le immagini e il vicino
-più prossimo per preservare le etichette delle maschere. La rete produce due
-punteggi per pixel. La softmax li converte in probabilità. Togliamo i bordi
-dalla mappa di rifiuto, la riportiamo alla risoluzione originale e classifichiamo
-come rifiuto i pixel con probabilità almeno pari alla soglia scelta.
+\grafico{.86}{figure/lokrum-geometria.png}{Riduciamo la foto da
+\(1920\times1080\) a \(256\times144\) pixel. Due fasce di 56 righe
+completano il quadrato senza deformare il rifiuto cerchiato.}{geometria}
+
+Ridimensioniamo le foto con interpolazione bilineare e le maschere con il
+vicino più prossimo per conservare le etichette. La softmax trasforma i due
+punteggi per pixel in probabilità. Rimossi i bordi, riportiamo la mappa alla
+risoluzione originale e assegniamo al rifiuto i pixel con probabilità
+almeno pari alla soglia.
 
 La Cross-Entropy penalizza gli errori sui singoli pixel e il termine soft
 Dice favorisce la sovrapposizione della regione positiva. Entrambi usano
@@ -226,28 +227,28 @@ solo i pixel validi \(V\) del batch. Con \(p_i\) probabilità di rifiuto e
 \]
 
 \subsection{Che cosa cambia fra A, B e C}
-\textbf{A RAW} è il riferimento addestrato sui JPEG originali.
-\textbf{B Enhanced} riequilibra
-le medie dei canali RGB con Gray World, limitando i guadagni fra 0,80 e
-1,25. Poi applica CLAHE al canale di luminosità di Lab. Questa operazione
-regola il contrasto locale su una griglia di \(8\times8\) zone e limita
-l'amplificazione con un parametro pari a 2. La correzione precede il
-ridimensionamento sia in addestramento sia in inferenza.
+\textbf{A RAW} usa i JPEG originali. \textbf{B Enhanced} bilancia i canali
+RGB con Gray World, con guadagni fra 0,80 e 1,25. Poi regola il contrasto
+con CLAHE sulla luminosità in Lab, con griglia \(8\times8\) e limite 2.
+In addestramento e in inferenza la correzione precede il ridimensionamento.
 
-Le tre reti partono dagli stessi pesi e usano gli stessi campioni,
-maschere e ordine dei dati. Con Adam, passo 0,001 e batch di due immagini,
-le 20 epoche producono 2.000 aggiornamenti per rete. \textbf{C} alterna
-1.000 aggiornamenti per vista. In inferenza usa gli stessi pesi per due
-passaggi e calcola anche la media 50/50 delle probabilità in
-\texttt{float32} a 256 pixel, prima della riproiezione.
+\grafico{.94}{figure/bistrina-colore.png}{Bistrina, \texttt{04310}.
+Il bilanciamento attenua il verde, il contrasto evidenzia la traccia
+curva nel cerchio. A riceve la prima foto e B la terza, con la stessa
+maschera di riferimento.}{colore}
+
+Le reti condividono pesi iniziali, dati, maschere e ordine dei campioni.
+Con Adam, passo 0,001 e batch di due foto, ogni rete esegue 2.000
+aggiornamenti in 20 epoche. \textbf{C} alterna 1.000 aggiornamenti per
+vista. In inferenza usa gli stessi pesi per due passaggi e media le
+probabilità in \texttt{float32} a 256 pixel prima della riproiezione.
 
 \subsection{Scelta dei pesi prima del test}
-Su Slano scegliamo l'epoca con IoU massima a soglia 0,50, usando per C
-la media delle viste. Sui pesi scelti ottimizziamo poi ciascuna soglia
-da 0,05 a 0,95 a passi di 0,05. A parità scegliamo l'epoca più precoce
-e la soglia più vicina a 0,50, poi la più bassa.
+Su Slano scegliamo la prima epoca con IoU massima a soglia 0,50, per C
+sulla media. Poi ottimizziamo le soglie da 0,05 a 0,95 a passi di 0,05.
+A parità scegliamo quella più vicina a 0,50 e poi la più bassa.
 
-\begin{center}
+\begingroup\centering
 \begin{tabular}{@{}lccccc@{}}
 \toprule
  & A RAW & B Enhanced & C RAW & C Enhanced & C media \\
@@ -257,22 +258,15 @@ Soglia di rifiuto & 0,45 & 0,45 & 0,50 & 0,30 & 0,45 \\
 \bottomrule
 \end{tabular}
 \captionof{table}{Pesi e soglie fissati prima di aprire Lokrum.}
-\end{center}
-
-Nel fotogramma \texttt{04682} di Lokrum, sul contenitore in basso,
-il pixel di colonna 1.355 e riga 1.004, contando da zero, riceve un
-punteggio di 0,352 da A e di 0,555 da B. Alla soglia comune di 0,45
-solo B lo assegna al rifiuto. È uno dei recuperi visibili nella
-prima riga della figura~2.
+\par\endgroup
 
 \clearpage
 \section{Valutazione e risultati}
 \subsection{Come calcoliamo le metriche}
-Per ogni foto confrontiamo la maschera prevista con il riferimento.
-Fra i pixel validi contiamo i rifiuti trovati (\(\TP\)), i negativi
-segnalati come rifiuto (\(\FP\)) e i rifiuti persi (\(\FN\)).
-Sommiamo i conteggi delle foto prima di calcolare i rapporti. Le scene
-con più pixel annotati hanno quindi un peso maggiore sul risultato.
+Fra i pixel validi contiamo i rifiuti trovati (\(\TP\)), i falsi
+allarmi (\(\FP\)) e i rifiuti persi (\(\FN\)). Sommiamo i conteggi di tutte
+le foto prima di calcolare i rapporti. Le scene con più pixel annotati
+hanno quindi un peso maggiore.
 \[
   \IoU=\frac{\TP}{\TP+\FP+\FN},\qquad
   \Dice=\frac{2\TP}{2\TP+\FP+\FN}.
@@ -284,8 +278,7 @@ Il richiamo \(\TP/(\TP+\FN)\) misura quanta parte del rifiuto annotato
 abbiamo recuperato. Con denominatore nullo lasciamo la misura indefinita.
 
 \subsection{Che cosa cambia tra Slano e Lokrum}
-{\small\setlength{\tabcolsep}{4.2pt}
-\begin{center}
+{\small\setlength{\tabcolsep}{4.2pt}\centering
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
 Uscita & IoU Slano & IoU Lokrum & Dice & Prec. & Richiamo & FP bio & FP robot \\
@@ -300,14 +293,13 @@ Tutto-rifiuto & 0,9379 & 0,5820 & 0,7358 & 0,5820 & 1,0000 & 100,00\% & 100,00\%
 \end{tabular}
 \captionof{table}{IoU di sviluppo e di test. Le altre colonne si riferiscono a Lokrum.
 I tassi di falso positivo usano il totale dei pixel validi di ciascun gruppo.}
-\end{center}
+\par
 }
 
-Su Slano il 93,79\% dei pixel validi appartiene a rifiuti e mancano
-pixel validi di robot. A Lokrum la quota di rifiuto scende al 58,20\%.
-La regola \emph{tutto-rifiuto} classifica come positivi tutti i pixel e
-ottiene esattamente queste due IoU. Il cambiamento nella composizione
-delle annotazioni spiega quindi una parte del divario fra siti.
+Su Slano il 93,79\% dei pixel validi è rifiuto e mancano pixel validi
+di robot. A Lokrum il rifiuto scende al 58,20\%. La regola che risponde
+sempre «rifiuto» ottiene proprio queste due IoU. Il divario fra siti
+dipende quindi anche dalla composizione delle annotazioni.
 
 \subsection{Perché B guadagna 0,3738 punti percentuali di IoU}
 Su Lokrum A individua 3.590.774 pixel di rifiuto, ne perde 39.464 e
@@ -325,16 +317,19 @@ Il richiamo raggiunge il 100\% perché B assegna la classe rifiuto
 all'intera regione valutabile. Lo confermano insieme i conteggi di zero
 falsi negativi e zero veri negativi.
 
-\Osservazione{C RAW riduce i falsi allarmi rispetto ad A in entrambi i
-gruppi, ma perde 91.063 pixel di rifiuto. La media di C raggiunge
-il 57,07\% di IoU, sotto il 57,26\% della vista originale e il
-57,98\% della vista corretta.}
+\grafico{.94}{figure/lokrum-falsi-allarmi.png}{Percentuale di pixel
+scambiati per rifiuto su Lokrum. C RAW riduce i falsi allarmi rispetto
+ad A in entrambi i gruppi, ma perde 91.063 pixel di rifiuto.}{allarmi}
+
+\grafico{.89}{figure/lokrum-viste-c.png}{Contenitore \texttt{04682}.
+In arancione i pixel recuperati su 12.164, in azzurro quelli persi.
+Su tutto il test C media raggiunge il 57,07\% di IoU, sotto il 57,26\%
+della vista originale e il 57,98\% della corretta.}{viste}
 
 \clearpage
 \section{Analisi degli errori}
 \subsection{Telecamera e dimensione apparente}
-\begin{center}
-\small
+\begingroup\small\centering
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Telecamera & Frame & Pixel validi & Bio & Robot & IoU A & IoU B \\
@@ -345,7 +340,7 @@ SIP-E323CV & 36 & 2.252.089 & 0 & 0 & 0,9988 & 1,0000 \\
 \bottomrule
 \end{tabular}
 \captionof{table}{Supporto annotato e IoU per telecamera su Lokrum.}
-\end{center}
+\par\endgroup
 
 Sulla SIP-E323CV tutti i pixel validi sono rifiuti. Il 100\% di B
 misura quindi solo il recupero dei positivi. Sulla Bluerobotics HD,
@@ -362,34 +357,45 @@ l'IoU include anche 1.857.716 pixel segnalati in eccesso.
 
 \subsection{Un recupero corretto e un falso allarme}
 \begingroup\centering
-\includegraphics[height=95mm,width=.95\linewidth,keepaspectratio]{\GalleryImage}
-\captionof{figure}{Sei casi di Lokrum. Da sinistra, foto, riferimento,
-A, B e C media. Arancione e verde indicano rifiuti e negativi.
-L'azzurro indica i rifiuti persi, il rosa i falsi allarmi. SeaClear, CC BY 4.0.}
+\includegraphics[width=.96\linewidth]{figure/lokrum-contenitore.png}\par
+\includegraphics[width=.96\linewidth]{figure/lokrum-robot.png}
+\captionof{figure}{Due casi dalla
+\href{https://github.com/daniel-spdy/Progetto-CV---SeaClear/blob/main/Documenti/evidenze/emilio/giorno-12-lokrum/galleria.jpg}{galleria dei sei esempi di Lokrum}.
+Ogni coppia di righe mostra la foto intera e il dettaglio del rettangolo
+bianco. I numeri sopra A e B sono le probabilità di rifiuto nel punto
+cerchiato. In entrambi i casi solo B supera la soglia di 0,45.}\label{fig:confronto}
 \par\endgroup
 
-Nel primo caso B recupera i 2.806 pixel del contenitore persi da A.
-L'IoU passa da \(9.358/12.164=76{,}93\%\) al \(100\%\).
-Nel secondo entrambe trovano tutti i 6.284 pixel di rifiuto, ma B include
-3.351 pixel di robot in più. L'IoU della foto scende dal 23,70\% al 21,04\%.
-Nel quinto caso A, B e C media scambiano per rifiuto tutti i 48.022
-pixel di pesce. Nell'ultimo B sbaglia tutti i 118.366 pixel del ROV.
+Nel fotogramma \texttt{04682}, sul contenitore alla colonna 1.355 e
+riga 1.004, A assegna un punteggio di 0,352 e B di 0,555. Il centro
+azzurro è rifiuto perso da A. B lo riconosce in arancione, recupera
+2.806 pixel e porta l'IoU da
+\(9.358/12.164=76{,}93\%\) al \(100\%\).
+
+Nel fotogramma \texttt{03460} la zona verde appartiene al robot.
+Con B diventa rosa. Le due reti trovano tutti i 6.284 pixel di rifiuto,
+ma B aggiunge 3.351 falsi allarmi e l'IoU scende dal 23,70\% al 21,04\%.
+Nel caso del cavo in figura~\ref{fig:cavo}, B sbaglia tutti i 118.366
+pixel del ROV.
 
 \clearpage
 \section{Incertezza e trasferimento tra siti}
 \subsection{Possiamo individuare i pixel da rivedere?}
-Un operatore potrebbe voler controllare solo le zone nelle quali il
-modello rischia di sbagliare. Per verificare questa possibilità teniamo
-fissa la maschera di C media a soglia 0,45 e proviamo tre modi per
-ordinare i pixel. L'entropia binaria è alta quando la probabilità di
-rifiuto si avvicina a 0,50. Il disaccordo misura la differenza assoluta
-tra le probabilità delle viste RAW ed Enhanced riportate alla risoluzione
-originale. Il terzo indicatore è la media dei primi due.
+Per aiutare un operatore a individuare gli errori, ordiniamo i pixel di
+C media a soglia 0,45 con tre indicatori. L'entropia cresce quando la
+probabilità si avvicina a 0,50. Il disaccordo è la differenza assoluta
+fra le probabilità delle due viste alla risoluzione originale. Il terzo
+indicatore è la media dei primi due.
 
-Nel fotogramma dei pesci, alla colonna 662 e riga 551 contando da zero,
-le probabilità delle due viste sono circa 0,902 e 0,886. La loro
-differenza è appena 0,016. Entrambe indicano rifiuto su un pixel di
-organismo. Un accordo elevato può quindi accompagnare un errore comune.
+\grafico{.97}{figure/lokrum-pesci.png}{Dettaglio di Lokrum,
+fotogramma \texttt{03560}. Sul pesce cerchiato, alla colonna 662 e
+riga 551 contando da zero, i due punteggi differiscono di appena
+0,016. Il verde del riferimento diventa rosa in entrambe le viste.
+Le due risposte concordano e sbagliano.}{pesce}
+
+La media dei punteggi sul pixel cerchiato è 0,894, ben oltre la soglia
+di 0,45. In questa foto A, B e C media scambiano per rifiuto tutti i
+48.022 pixel di pesce annotati.
 
 \subsection{Quanto rischio resta dopo la selezione}
 La \emph{copertura} è la frazione di pixel validi che conserviamo.
@@ -397,8 +403,8 @@ Il \emph{rischio} è la quota di errori tra quelli conservati. A Slano
 abbiamo scelto i tagli per trattenere circa l'80\% dei pixel. Con
 l'entropia il rischio passava dal 5,95\% all'1,62\%. Abbiamo applicato
 gli stessi tagli a Lokrum, senza ricalibrarli.
-{\small
-\begin{center}
+
+{\small\centering
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Indicatore & AUROC Slano & AUROC Lokrum & AURC Lokrum & Copertura & Rischio \\
@@ -411,14 +417,11 @@ Casuale atteso& 0,5000 & 0,5000 & 0,4277 & 80,00\% & 42,77\% \\
 \end{tabular}
 \captionof{table}{I tagli scelti a Slano danno coperture effettive diverse a Lokrum.
 La riga casuale indica l'attesa teorica all'80\% di copertura.}
-\end{center}
+\par
 }
-\begingroup\centering
-\includegraphics[width=.73\linewidth]{\RiskImage}
-\captionof{figure}{C media su Lokrum. I simboli segnano i punti operativi
-ottenuti con i tagli scelti a Slano. La linea orizzontale rappresenta
-il rischio atteso da una selezione casuale.}
-\par\endgroup
+\grafico{.79}{figure/lokrum-rischio-annotato.png}{C media su Lokrum.
+Dal punto 1 al punto 2 il rischio sale. La linea orizzontale indica
+il rischio atteso da una selezione casuale.}{rischio}
 
 A copertura piena C media commette 2.584.150 falsi positivi e 83.526
 falsi negativi. I 2.667.676 errori su 6.237.332 pixel danno un rischio del
@@ -426,11 +429,10 @@ falsi negativi. I 2.667.676 errori su 6.237.332 pixel danno un rischio del
 L'entropia, per esempio, mantiene il 72,47\% dei pixel con un rischio
 del 44,36\%.
 
-L'AUROC misura la capacità di ordinare gli errori prima dei casi
-corretti. L'AURC riassume il rischio lungo l'intera curva. L'entropia
-ha un'AURC inferiore al riferimento casuale grazie anche ai valori bassi
-alle piccole coperture. Al punto operativo scelto il rischio resta
-superiore al riferimento.
+L'AUROC misura la capacità di ordinare gli errori prima delle risposte
+corrette. L'AURC riassume il rischio lungo tutta la curva. Alle basse
+coperture l'entropia riduce l'area sotto la curva, ma nel punto scelto
+il rischio resta superiore al riferimento casuale.
 
 \clearpage
 \section{Riproducibilità, limiti e conclusioni}
@@ -464,10 +466,13 @@ fissato lascia intatta la separazione fra sviluppo e test.
 La \href{https://github.com/daniel-spdy/Progetto-CV---SeaClear/blob/main/GUIDA-TEST-SEACLEAR.md}{guida di esecuzione nel repository}
 riporta comandi e percorsi per entrambe le prove.
 
-Sui 100 fotogrammi la prima inferenza CPU con due thread ha richiesto
-12,01 s per A, 37,11 s per B e 49,23 s per C a due viste. I tempi comprendono
-lettura, preparazione ed esportazione. Con il caricamento e la verifica
-dei pesi l'intera prova ha richiesto 100,46 s.
+\grafico{.94}{figure/lokrum-tempi.png}{Prima inferenza a Lokrum su CPU
+con due thread. I tempi comprendono lettura, preparazione, inferenza
+ed esportazione. C elabora entrambe le versioni di ciascuna foto.}{tempi}
+
+Nella stessa prova B impiega circa 3,1 volte il tempo di A e C circa
+4,1 volte. Con il caricamento e la verifica dei pesi, l'intera esecuzione
+richiede 100,46 secondi. Questi tempi dipendono dall'ambiente di prova.
 
 \subsection{Portata dei risultati}
 La prova riguarda un solo sito finale, un solo seed e il 3,01\% dei
