@@ -498,7 +498,7 @@ Evidenze: [bozza della relazione](relazione-bozza.md), [prova del notebook e che
 
 **Emilio**
 
-- [x] Chiudere relazione di sei pagine, figure e nota individuale impaginata.
+- [x] Chiudere relazione, figure e nota individuale impaginata. La versione LaTeX attuale ha otto pagine totali, di cui sei numerate di contenuto.
 - [x] Verificare spiegazione di metodo, split e metrica, con risposte controllate e tempi misurati tramite lettura sintetica.
 
 **Daniel**
@@ -513,6 +513,8 @@ Evidenze: [bozza della relazione](relazione-bozza.md), [prova del notebook e che
 Evidenze: [chiusura dei materiali di Emilio](evidenze/emilio/giorno-15-chiusura.md), [relazione finale](../output/pdf/seaclear-relazione.pdf), [note individuali](../output/pdf/seaclear-note-individuali.pdf), [chiusura dei materiali di Daniel](evidenze/daniel/giorno-15-chiusura-materiali.md), [guida di consegna](consegna.md) e [scaletta della demo](demo.md). [Revisione dei PDF](evidenze/daniel/giorno-15-revisione-emilio.md) superata: sei pagine A4 e note complete nelle rispettive metà pagina. Anche [ricezione dei target e ricalcolo finale di Daniel](evidenze/daniel/giorno-15-ricezione-valutazione.md) sono completati; ZIP e SHA già condivisi in Git. Restano la prova effettiva della demo con entrambi e il controllo finale comune.
 
 Collaudo aggiuntivo del 19 dicembre: [feedback sulla guida in parole semplici](evidenze/daniel/feedback-guida-parole-semplici.md). Ricomposizione dei pacchetti, ricalcolo in un ambiente dati nuovo ed esecuzione delle sei celle in un kernel CPU locale nuovo verificati. Non costituisce una demo congiunta o un nuovo avvio Colab.
+
+Revisione del 31 dicembre: [nuovi commit, relazione LaTeX e preparazione all'esame](evidenze/daniel/revisione-pre-esame-20261231.md). Relazione attuale di otto pagine, esempi numerici e undici figure verificati. Sistemate le istruzioni per la copia di Daniel; restano demo con entrambi e verifica dell'accesso del destinatario.
 
 | Periodo | Ore Emilio | Ore Daniel |
 |---|---:|---:|

@@ -1,0 +1,51 @@
+{
+  "status": "PASSED",
+  "responsabile": "Daniel Spedicato",
+  "timestamp_utc": "2026-12-31T13:28:05.498616+00:00",
+  "python": "3.13.14",
+  "git_base": "8c71e97fd8d5b7dabcf92f047f50214f1d8b9ee2",
+  "main_table_rows_checked": 6,
+  "peer_artifact_hashes_checked": 7,
+  "latex_main_table_rows_checked": 6,
+  "notebook_code_cells_parsed": 6,
+  "packaged_notebook_matches_source": true,
+  "local_links_checked": 93,
+  "new_inference": false,
+  "new_training": false,
+  "individual_note_word_count": 268,
+  "planned_demo_seconds": 180,
+  "joint_demo_performed": false,
+  "final_page_count_checked": true,
+  "pdf_checks": {
+    "reader": "PyMuPDF",
+    "version": "2.3",
+    "report_pages": 8,
+    "report_path": "output/pdf/relazione-seaclear.pdf",
+    "notes_pages": 1,
+    "each_note_matches_source_in_own_half": {
+      "emilio": true,
+      "daniel": true
+    }
+  },
+  "limits": [
+    "La nuova esecuzione nel kernel è attestata dal rapporto di Emilio, non rieseguita da Daniel",
+    "Conferme personali e prova effettiva della demo non certificate da questo controllo"
+  ],
+  "pdf_artifact_sha256": {
+    "output/pdf/relazione-seaclear.pdf": "8e093eefb217bb1dfb54097eec24d26b08a5ffb3886a20c6dd49666f092b3a88",
+    "output/pdf/seaclear-note-individuali.pdf": "57539e5ea320644ee74889ea5ff5b22dacb1458ea1fc2c97c54220113ec58d9a",
+    "Documenti/figure/lokrum-rischio-copertura.png": "0ea00a7c706d181b2c277e73b277775ffd7dc8d6099735389d271894367d60a0"
+  },
+  "sha256_LF": {
+    "Documenti/relazione-bozza.md": "64f5c47ec6deedb385ed2dec85f8884da75b5f1f9a0947bdb10736c63aa30dab",
+    "README.md": "50d7308f1857ae1cabcca9f05de73bec061784828115cba6e942a16e821a1eb7",
+    "Documenti/evidenze/emilio/giorno-14-prova-notebook.md": "43de8af741f1408aaa6a2caf3dec4ddc5046967ca60d3d5fa9570383836b9932",
+    "Documenti/consegna.md": "fb85e8c13be553e7f8497fd37b7bbd33e1001e646f9e76fe55d853877cd54ade",
+    "Documenti/demo.md": "a8747bd6a794d1fb97c7ceb12157780317f2816f147dbf8746454916b3292357",
+    "Documenti/evidenze/daniel/nota-individuale.md": "57655b21aacf8c59cb16077ca7af655f6fe0e399c989de98c60900b663451b94",
+    "Documenti/relazione-seaclear.tex": "89aa45be8f449cad44c1e02d444309ff5e30ba027ad2298501ef96d30f7d8206",
+    "Documenti/evidenze/emilio/giorno-14-notebook-verifica.json": "e70555dacfca00cbf333ec4ff2a4ebcf44eac1915a8d1d1e31dfdaa4053b677a",
+    "notebooks/seaclear_lokrum.ipynb": "816bf6efbec60da87bc7db423455fe97f8bea732cd2a6f2cb43d964b8807f07f",
+    "scripts/check_final_documents.py": "b38e6875f41549b7dca0e9bf7c332839a41b88d270db757fc4659c385a8a0728"
+  }
+}

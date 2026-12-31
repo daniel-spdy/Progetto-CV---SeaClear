@@ -1638,3 +1638,25 @@ demo con entrambi e accesso dell'account del docente restano aperti.
 [Rapporto del collaudo](daniel/verifica-guida-parole-semplici.json).
 Riproduzione della stessa campagna, nessuna nuova selezione o modifica dei
 pesi e zero aggiornamenti. Budget di addestramento invariato 5/6.
+
+## Revisione della documentazione pre-esame — 31 dicembre 2026
+
+Daniel ha letto i cinque commit successivi a `34cb31b`, fino a `8c71e97`:
+guida ai test, relazione LaTeX, guida illustrata e nuove figure. Nessuna
+modifica ai sorgenti scientifici; i 28 file congelati corrispondono agli hash.
+La relazione attuale ha otto pagine A4 totali, la guida di ripasso 33 e
+le note individuali una. Tabelle ed esempi puntuali verificati sulle
+predizioni e maschere originali. Rigenerate in isolamento le undici figure:
+pixel identici ai materiali pubblicati. Nessun PDF originale sovrascritto.
+
+Sistemate le istruzioni iniziali che presumevano nome della cartella e
+presenza di `.venv-data`; verificata la sintassi di otto blocchi PowerShell
+e il comando Jupyter con l'interprete di Daniel. Il controllo dei documenti
+ora verifica anche la tabella LaTeX e il PDF attualmente indicato per l'invio.
+Precisata la distinzione fra relazione attuale, PDF storico e guida di ripasso.
+
+[Esito, precisazioni e preparazione orale](daniel/revisione-pre-esame-20261231.md) ·
+[Controllo documentale](daniel/revisione-documentazione-20261231.json) ·
+[Riscontri numerici e figure](daniel/riscontri-pre-esame-20261231.json).
+Non ripetuti training o inferenza; budget sempre 5/6. Restano da registrare
+la demo con entrambi e l'effettivo accesso del destinatario alla consegna.

@@ -14,14 +14,14 @@ In tutte le prove si usano i **pesi già addestrati**, cioè i numeri salvati de
 
 ## 1. In VS Code, prepara i file da portare su Colab
 
-1. Apri la cartella del progetto in VS Code. Nel menu **Terminale**, apri un nuovo terminale PowerShell. Esegui `Get-Location` e controlla che il percorso finisca con `Progetto-CV---SeaClear`. Nella cartella devi vedere `README.md`, `scripts` e `notebooks`.
+1. Apri la cartella del progetto in VS Code. Nel menu **Terminale**, apri un nuovo terminale PowerShell. Esegui `Get-Location` e controlla di essere nella radice: devi vedere `README.md`, `scripts` e `notebooks`. Il nome della cartella può essere diverso fra i due computer, per esempio `Progetto CV - SeaClear`.
 2. Ricomponi il pacchetto di avvio. Il repository salva lo ZIP in più pezzi e questo comando li riunisce. Se lo ZIP esiste già, lo script controlla che sia quello giusto e ti stampa il percorso.
 
    ```powershell
-   .\.venv-data\Scripts\python.exe scripts/colab_archive_parts.py restore outputs/colab/avvio-lokrum-ABC.zip.parts.json
+   python scripts/colab_archive_parts.py restore outputs/colab/avvio-lokrum-ABC.zip.parts.json
    ```
 
-   Sulla tua copia `.venv-data` è già presente. Su una copia nuova puoi usare `python` al posto del percorso fino a `python.exe`, se hai installato Python. Per ricomporre lo ZIP bastano i componenti inclusi in Python.
+   Per ricomporre lo ZIP bastano i componenti inclusi in Python. Se `python` non è disponibile ma hai già l'ambiente del progetto, usa `.\.venv\Scripts\python.exe`. Non occorre creare `.venv-data` prima di questo punto: l'ambiente dati si prepara al punto 4.
 3. Tieni a portata di mano questi **tre file**. Puoi usare la ricerca file di VS Code o aprire le due cartelle in Esplora file.
 
    | File | Dove lo usi |
@@ -116,6 +116,14 @@ In questa prova fai rifare la **correzione del compito**. Prendi le risposte ori
    | `q3-sintesi.csv` e `q3-curve.csv` | Sono la prova dei punti incerti. `coverage` dice quanti punti sono stati tenuti. `risk` dice quanti dei punti tenuti sono errori. |
 
 ### Come capire il voto in un minuto
+
+**Se confronti gli hash dei risultati:** non è necessario ottenere otto
+impronte uguali su qualunque computer. I terminatori di riga dei CSV,
+l'hash del sorgente nel rapporto e le ultime cifre delle tre average
+precision possono differire come nelle verifiche già registrate.
+Conteggi, soglie, campioni e conclusioni devono coincidere; non cambiare
+parametri per ottenere un confronto favorevole.
+[Differenze documentate nel ricalcolo di Daniel](Documenti/evidenze/daniel/giorno-15-ricezione-valutazione.md).
 
 | Metodo a Lokrum | IoU | Organismi chiamati rifiuto | Parti del robot chiamate rifiuto |
 | --- | ---: | ---: | ---: |

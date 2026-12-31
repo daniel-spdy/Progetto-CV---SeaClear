@@ -20,6 +20,14 @@ e il controllo finale della consegna devono ancora essere registrati.
 | Verifiche e rigenerazione dei PDF | [Verifica congiunta del Giorno 14](evidenze/emilio/giorno-14-verifica-congiunta.md) · [Impaginazione e figure](evidenze/emilio/giorno-15-chiusura.md) |
 | Stato e responsabilità | [Piano operativo](piano-operativo.md) |
 
+Per l'invio usare `output/pdf/relazione-seaclear.pdf`: la versione attuale
+conta otto pagine totali, con copertina, indice/sommario e sei pagine numerate
+di contenuto. `output/pdf/seaclear-relazione.pdf` conserva la precedente
+versione ed è un riferimento storico delle verifiche. La
+[guida illustrata di 33 pagine](../output/pdf/seaclear-guida-esame.pdf)
+serve al ripasso e alla proiezione delle tavole; è separata dalla relazione
+di 6–8 pagine richiesta per la consegna.
+
 ## Compilazione della relazione
 
 Dalla radice del repository, con Tectonic installato, eseguire il comando

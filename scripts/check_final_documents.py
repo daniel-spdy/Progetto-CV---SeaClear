@@ -96,6 +96,25 @@ def main():
         checked += 1
     require(checked == 6, "Tabella principale della bozza incompleta")
 
+    latex = ROOT / "Documenti/relazione-seaclear.tex"
+    latex_checked = 0
+    if latex.exists():
+        for line in latex.read_text(encoding="utf-8").splitlines():
+            if "&" not in line:
+                continue
+            cells = [part.strip().replace("\\%", "%") for part in line.removesuffix("\\\\").strip().split("&")]
+            # La tabella principale ha otto colonne; le altre tabelle non
+            # vanno confuse con il confronto scientifico A/B/C completo.
+            if len(cells) != 8 or cells[0] not in names:
+                continue
+            method = names[cells[0]]
+            expected = [f"{float(validation[method]['iou']):.4f}"]
+            expected += [f"{float(test[method][key]):.4f}" for key in ("iou", "dice", "precision", "recall")]
+            expected += [f"{100 * float(test[method][key]):.2f}%" for key in ("bio_fp_rate", "robot_fp_rate")]
+            require(cells[1:] == [item.replace(".", ",") for item in expected], f"Tabella LaTeX diversa: {method}")
+            latex_checked += 1
+        require(latex_checked == 6, "Tabella principale LaTeX incompleta")
+
     docs = [draft, ROOT / "README.md", EVIDENCE / "emilio/giorno-14-prova-notebook.md"]
     final_docs = [ROOT / "Documenti/consegna.md", ROOT / "Documenti/demo.md", EVIDENCE / "daniel/nota-individuale.md"]
     # La revisione del giorno 14 resta utilizzabile anche in un checkout
@@ -129,7 +148,7 @@ def main():
         sys.path.insert(0, str((ROOT / args.pdf_tools).resolve()))
         import pymupdf
 
-        report_path = ROOT / "output/pdf/seaclear-relazione.pdf"
+        report_path = ROOT / "output/pdf/relazione-seaclear.pdf" if latex.exists() else ROOT / "output/pdf/seaclear-relazione.pdf"
         notes_path = ROOT / "output/pdf/seaclear-note-individuali.pdf"
         normalize = lambda value: " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", value).casefold()))
         with pymupdf.open(report_path) as document:
@@ -152,6 +171,7 @@ def main():
                 require(matched, f"Nota incompleta o fuori dalla propria metà pagina: {person}")
                 notes_match[person] = matched
         pdf_info = {"reader": "PyMuPDF", "version": pymupdf.__version__, "report_pages": report_pages,
+                    "report_path": report_path.relative_to(ROOT).as_posix(),
                     "notes_pages": 1, "each_note_matches_source_in_own_half": notes_match}
         pdf_paths = [report_path, notes_path, ROOT / "Documenti/figure/lokrum-rischio-copertura.png"]
     output = (ROOT / args.output).resolve()
@@ -160,6 +180,7 @@ def main():
         "timestamp_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
         "git_base": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "main_table_rows_checked": checked, "peer_artifact_hashes_checked": 7,
+        "latex_main_table_rows_checked": latex_checked,
         "notebook_code_cells_parsed": len(code), "packaged_notebook_matches_source": True,
         "local_links_checked": links, "new_inference": False, "new_training": False,
         "individual_note_word_count": note_words, "planned_demo_seconds": demo_seconds,
@@ -170,7 +191,7 @@ def main():
         "pdf_artifact_sha256": {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
                                 for path in pdf_paths},
         "sha256_LF": {path.relative_to(ROOT).as_posix(): sha_lf(path) for path in
-            [*docs, peer_path, notebook_path, Path(__file__)]}}
+            [*docs, *([latex] if latex.exists() else []), peer_path, notebook_path, Path(__file__)]}}
     output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"PASSED: {output.relative_to(ROOT).as_posix()}")
 

@@ -1,0 +1,204 @@
+{
+  "status": "PASSED",
+  "responsabile": "Daniel Spedicato",
+  "date_utc": "2026-12-31T13:28:04.884779+00:00",
+  "head_reviewed": "8c71e97fd8d5b7dabcf92f047f50214f1d8b9ee2",
+  "commits_reviewed": [
+    "ec9673737a611a5013131d943f5b7faeb15d6cfd Spiegazione Semplice Avvio",
+    "6dfb76c979887a56c9bec05a3a5c6707b7f6512e dOC",
+    "a243354662a46a92dd566c842bedd2d14e2ef29c dOC",
+    "9782a2b73093fc4b1cfc6626aa917c8069bc99cb dOC",
+    "8c71e97fd8d5b7dabcf92f047f50214f1d8b9ee2 dOC"
+  ],
+  "changed_files_reviewed": [
+    "Documenti/consegna.md",
+    "Documenti/demo.md",
+    "Documenti/figure/bistrina-colore.png",
+    "Documenti/figure/genera_tavole.py",
+    "Documenti/figure/lokrum-03321.jpg",
+    "Documenti/figure/lokrum-cavo.png",
+    "Documenti/figure/lokrum-contenitore.png",
+    "Documenti/figure/lokrum-falsi-allarmi.png",
+    "Documenti/figure/lokrum-geometria.png",
+    "Documenti/figure/lokrum-pesci.png",
+    "Documenti/figure/lokrum-rischio-annotato.png",
+    "Documenti/figure/lokrum-robot.png",
+    "Documenti/figure/lokrum-tempi.png",
+    "Documenti/figure/lokrum-viste-c.png",
+    "Documenti/relazione-seaclear.tex",
+    "GUIDA-TEST-SEACLEAR.md",
+    "README.md",
+    "SEACLEAR-IN-PAROLE-SEMPLICI.md",
+    "output/pdf/relazione-seaclear.pdf",
+    "output/pdf/seaclear-guida-esame.pdf"
+  ],
+  "scientific_code_changes": [],
+  "frozen_files_verified": 28,
+  "pdf_checks": {
+    "relazione-seaclear.pdf": {
+      "pages": 8,
+      "text_outside_page": []
+    },
+    "seaclear-guida-esame.pdf": {
+      "pages": 33,
+      "text_outside_page": []
+    },
+    "seaclear-note-individuali.pdf": {
+      "pages": 1,
+      "text_outside_page": []
+    }
+  },
+  "new_point_examples": {
+    "status": "PASSED",
+    "point_checks": [
+      {
+        "sample_id": "seaclear_04682",
+        "xy": [
+          1355,
+          1004
+        ],
+        "valid": true,
+        "target": true,
+        "probabilities": {
+          "A_RAW": 0.3522748053073883,
+          "B_ENHANCED": 0.5554268956184387
+        }
+      },
+      {
+        "sample_id": "seaclear_03460",
+        "xy": [
+          1763,
+          992
+        ],
+        "valid": true,
+        "target": false,
+        "probabilities": {
+          "A_RAW": 0.31768858432769775,
+          "B_ENHANCED": 0.6063363552093506
+        }
+      },
+      {
+        "sample_id": "seaclear_03321",
+        "xy": [
+          853,
+          400
+        ],
+        "valid": true,
+        "target": false,
+        "probabilities": {
+          "B_ENHANCED": 0.6942485570907593
+        }
+      },
+      {
+        "sample_id": "seaclear_03560",
+        "xy": [
+          662,
+          551
+        ],
+        "valid": true,
+        "target": false,
+        "probabilities": {
+          "C_RAW": 0.9017136693000793,
+          "C_ENHANCED": 0.8864337205886841,
+          "C_MEAN": 0.8940736651420593
+        }
+      }
+    ],
+    "grid_center_C_03560": {
+      "C_RAW": 0.8104979991912842,
+      "C_ENHANCED": 0.9041938781738281,
+      "C_MEAN": 0.8573459386825562
+    },
+    "C_container_tp": {
+      "C_RAW": 3826,
+      "C_ENHANCED": 10005,
+      "C_MEAN": 4635
+    }
+  },
+  "reproduced_figures": {
+    "status": "PASSED",
+    "figures": {
+      "bistrina-colore.png": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "0b147b4d6224c9aa58ddee1e2055d100bfacffc2b568c4ab8a38c2b1d5d5bdcb"
+      },
+      "lokrum-03321.jpg": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "521d18444b01cc226a7cc8ffb172be7491752593ff3a6e2a999acb7298785ec5"
+      },
+      "lokrum-cavo.png": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "2ccc0cce5519b9bcc8ee4adae7b7f481d9514449ae2a821d9e880b21d9ac5275"
+      },
+      "lokrum-contenitore.png": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "81530244bf5b5393f7b8b7b073ec1cea0fabff045dc1dc5b5fa9f908df4cdd27"
+      },
+      "lokrum-falsi-allarmi.png": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "adec2adfa39c106e4a31eb8fee356deee045d16d7f6c651cadacf6f182b83645"
+      },
+      "lokrum-geometria.png": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "5ec6b31bf4c11a29f8608dcbeb08468e5457f486e01219f25b3fe1a556052b49"
+      },
+      "lokrum-pesci.png": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "3c0354251e2215b14f5046d9c9725c63fc3e8d644c99ec8f048be728471ebddb"
+      },
+      "lokrum-rischio-annotato.png": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "b80d117d4780a07aa8e6af31615edec281105bc0294823cf920eb67c5b0915be"
+      },
+      "lokrum-robot.png": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "4b3d0f033c1a7e540c2e6501dba993ed019c9e177f80ff43fad607047aa06891"
+      },
+      "lokrum-tempi.png": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "6646a18ad2808c3528685359ff9edc8d4907910098e22e3bd03919f601813764"
+      },
+      "lokrum-viste-c.png": {
+        "pixels_identical": true,
+        "bytes_identical": true,
+        "sha256": "c13780742e500bb2c942f3bcb3cc783bd347019fa90df936ec5211e9de4104ee"
+      }
+    }
+  },
+  "figure_reproduction_versions": {
+    "reportlab": "5.2.0",
+    "pypdfium2": "5.15.2"
+  },
+  "jupyter_cli_uses_project_interpreter": true,
+  "powershell_code_blocks_parsed": 8,
+  "new_inference": false,
+  "new_training": false,
+  "latex_recompiled": false,
+  "tectonic_available_on_this_machine": false,
+  "joint_demo_confirmed": false,
+  "teacher_account_access_checked": false,
+  "training_budget_used": 5,
+  "training_budget_limit": 6,
+  "current_source_sha256_LF": {
+    "Documenti/relazione-seaclear.tex": "89aa45be8f449cad44c1e02d444309ff5e30ba027ad2298501ef96d30f7d8206",
+    "Documenti/figure/genera_tavole.py": "a7be4e1174b74b9f6a2ae0e313e25ccaf82aba7ae04159583f3162e728b3db77",
+    "GUIDA-TEST-SEACLEAR.md": "c2669687d50d4c15d3b174babe895da5d893e6d28e8f7ed03dcd5a14147ddde0",
+    "Documenti/consegna.md": "fb85e8c13be553e7f8497fd37b7bbd33e1001e646f9e76fe55d853877cd54ade",
+    "scripts/check_final_documents.py": "b38e6875f41549b7dca0e9bf7c332839a41b88d270db757fc4659c385a8a0728"
+  },
+  "pdf_sha256": {
+    "relazione-seaclear.pdf": "8e093eefb217bb1dfb54097eec24d26b08a5ffb3886a20c6dd49666f092b3a88",
+    "seaclear-guida-esame.pdf": "c46c7d3a76d6d9dd8199de3dc8f7222f1b605888cf2249f97f7398275948abef",
+    "seaclear-note-individuali.pdf": "57539e5ea320644ee74889ea5ff5b22dacb1458ea1fc2c97c54220113ec58d9a"
+  }
+}

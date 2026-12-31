@@ -5,6 +5,7 @@
 - [Istruzioni attuali e materiali da consegnare](Documenti/consegna.md)
 - [Notebook della campagna finale](notebooks/seaclear_lokrum.ipynb)
 - [Scaletta della demo](Documenti/demo.md)
+- [Guida illustrata per preparare l'orale](output/pdf/seaclear-guida-esame.pdf)
 - [Nota individuale di Daniel Spedicato](Documenti/evidenze/daniel/nota-individuale.md)
 
 ## Documentazione
